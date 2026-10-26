@@ -29,7 +29,7 @@ Steganography/
 │   │   └── solve.py
 │   ├── 03-emperors-permissions/
 │   │   ├── challenge.yml
-│   │   ├── image_3.jpg
+│   │   ├── image_3.bmp
 │   │   └── solve.py
 │   └── 04-pharaohs-code/
 │       ├── challenge.yml

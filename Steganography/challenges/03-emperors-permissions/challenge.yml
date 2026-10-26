@@ -15,7 +15,7 @@ description: >
   **Your objective:** Follow the clues, identify the traitor, and submit the flag.
 
   ---
-  **Attachment:** Download `image_3.jpg` below.
+  **Attachment:** Download `image_3.bmp` below.
 value: 150
 type: standard
 state: visible
@@ -39,4 +39,4 @@ hints:
     cost: 15
 
 files:
-  - "image_3.jpg"
+  - "image_3.bmp"

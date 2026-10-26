@@ -76,7 +76,7 @@ STEG_CHALLENGES = [
             "<p>A suspicious image recovered from the royal archive may contain evidence that reveals what happened.</p>"
             "<p>Investigate the image, uncover the hidden message, and use the evidence to identify the individual responsible.</p>"
             "<p><strong>Your objective:</strong> Follow the clues, identify the traitor, and submit the flag.</p>"
-            "<hr><strong>Attachment:</strong> Download <code>image_3.jpg</code> below."
+            "<hr><strong>Attachment:</strong> Download <code>image_3.bmp</code> below."
         ),
         "flags": [
             "flag{administrator}",
@@ -93,7 +93,7 @@ STEG_CHALLENGES = [
             {"content": "The four key roles are Archivist, Guard, Treasurer, Administrator. Identify which title matches the unauthorized access.", "cost": 15}
         ],
         "dir": "03-emperors-permissions",
-        "file": "image_3.jpg"
+        "file": "image_3.bmp"
     },
     {
         "name": "The Pharaoh's Code",
@@ -184,6 +184,12 @@ def run_import():
                 file_sha1 = hashlib.sha1(content_bytes).hexdigest()
 
                 existing_cf = ChallengeFiles.query.filter_by(challenge_id=chall.id).first()
+                if existing_cf and not existing_cf.location.endswith("/" + data["file"]):
+                    print(f"    [*] Removing old attachment: {existing_cf.location}")
+                    db.session.delete(existing_cf)
+                    db.session.commit()
+                    existing_cf = None
+
                 if not existing_cf:
                     folder_hash = hashlib.md5(content_bytes).hexdigest()
                     target_dir = os.path.join(uploads_base, folder_hash)
