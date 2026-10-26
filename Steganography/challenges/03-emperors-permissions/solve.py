@@ -7,15 +7,13 @@ import os
 
 def solve():
     print("[*] Role analysis from the imperial archive:")
-    print("    - Archivist: Custodian of manuscripts")
+    print("    - Archivist: Custodian of royal manuscripts who had direct access to the files")
     print("    - Guard: Physical security of the gate")
     print("    - Treasurer: Financial ledgers and vault")
-    print("    - Administrator: System-wide royal permissions and overrides")
-    print("[+] Evidence identifies the unauthorized access tied to administrative privilege.")
-    print("[+] Accepted Flags:")
-    print("    - flag{administrator}")
-    print("    - flag{the_administrator}")
-    return "flag{administrator}"
+    print("    - Administrator: System-wide royal permissions")
+    print("[+] Evidence identifies the unauthorized access tied to the Archivist.")
+    print("[+] Flag: flag{archivist}")
+    return "flag{archivist}"
 
 if __name__ == "__main__":
     solve()

@@ -21,14 +21,7 @@ type: standard
 state: visible
 
 flags:
-  - "flag{administrator}"
-  - "flag{the_administrator}"
   - "flag{archivist}"
-  - "flag{the_archivist}"
-  - "flag{treasurer}"
-  - "flag{the_treasurer}"
-  - "flag{guard}"
-  - "flag{the_guard}"
 
 tags: []
 

@@ -78,16 +78,7 @@ STEG_CHALLENGES = [
             "<p><strong>Your objective:</strong> Follow the clues, identify the traitor, and submit the flag.</p>"
             "<hr><strong>Attachment:</strong> Download <code>image_3.bmp</code> below."
         ),
-        "flags": [
-            "flag{administrator}",
-            "flag{the_administrator}",
-            "flag{archivist}",
-            "flag{the_archivist}",
-            "flag{treasurer}",
-            "flag{the_treasurer}",
-            "flag{guard}",
-            "flag{the_guard}"
-        ],
+        "flags": ["flag{archivist}"],
         "hints": [
             {"content": "Examine the parchment, wax seals, and administrative signatures closely.", "cost": 0},
             {"content": "The four key roles are Archivist, Guard, Treasurer, Administrator. Identify which title matches the unauthorized access.", "cost": 15}
@@ -153,13 +144,12 @@ def run_import():
             # Ensure no unwanted tags
             Tags.query.filter_by(challenge_id=chall.id).delete()
 
-            # Flags
-            existing_flags = [f.content for f in Flags.query.filter_by(challenge_id=chall.id).all()]
+            # Replace with exact flags (only 1 flag per challenge)
+            Flags.query.filter_by(challenge_id=chall.id).delete()
             for f_text in data["flags"]:
-                if f_text not in existing_flags:
-                    print(f"    [+] Adding flag: {f_text}")
-                    flag_obj = Flags(challenge_id=chall.id, content=f_text, type="static")
-                    db.session.add(flag_obj)
+                print(f"    [+] Setting flag: {f_text}")
+                flag_obj = Flags(challenge_id=chall.id, content=f_text, type="static")
+                db.session.add(flag_obj)
             db.session.commit()
 
             # Hints

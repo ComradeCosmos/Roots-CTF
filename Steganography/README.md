@@ -8,7 +8,7 @@ This directory contains the **Steganography** challenge category for the Roots C
 |---|---|---|---|---|
 | 1 | **Secrets of the Ancient Archive** | Easy (50 pts) | Appended text hidden after JPEG EOF delimiter (`0xFF 0xD9`) | `flag{secrets_of_the_first_scribes}` |
 | 2 | **The Hidden Door** | Medium (100 pts) | Password-protected data hidden via Steghide (Passphrase riddle: `wall`) | `flag{secrets_behind_the_wall}` |
-| 3 | **The Emperor's Hidden Permissions** | Medium-Hard (150 pts) | Forensic inspection of royal decree and privilege hierarchy | `flag{administrator}` / `flag{the_administrator}` |
+| 3 | **The Emperor's Hidden Permissions** | Medium-Hard (150 pts) | Forensic inspection of royal decree and privilege hierarchy | `flag{archivist}` |
 | 4 | **The Pharaoh's Code** | Medium (100 pts) | Image metadata analysis and hexadecimal decoding | `flag{secrets_of_the_pharaoh}` |
 
 ## Directory Structure
