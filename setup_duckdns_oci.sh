@@ -63,19 +63,19 @@ sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT || tru
 sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT || true
 
 echo "[*] Step 5: Configuring Nginx Reverse Proxy for ${DOMAIN}..."
-sudo cat <<EOF > /etc/nginx/sites-available/${DOMAIN}
+sudo tee /etc/nginx/sites-available/${DOMAIN} > /dev/null << 'EOF'
 server {
     listen 80;
-    server_name ${DOMAIN};
+    server_name flagfallctf.duckdns.org;
 
     client_max_body_size 50M;
 
     location / {
         proxy_pass http://127.0.0.1:8000;
-        proxy_set_header Host \$host;
-        proxy_set_header X-Real-IP \$remote_addr;
-        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
         proxy_read_timeout 90;
     }
 }
@@ -87,11 +87,11 @@ sudo nginx -t && sudo systemctl reload nginx
 echo "[+] Nginx reverse proxy configured."
 
 echo "[*] Step 6: Starting CTFd via Docker Compose..."
-SCRIPT_DIR="\$(cd "\$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
-if [ -d "\$SCRIPT_DIR/CTFd" ]; then
-    cd "\$SCRIPT_DIR/CTFd"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -d "$SCRIPT_DIR/CTFd" ]; then
+    cd "$SCRIPT_DIR/CTFd"
 else
-    cd "\$SCRIPT_DIR"
+    cd "$SCRIPT_DIR"
 fi
 
 if [ -f "docker-compose.yml" ]; then
@@ -112,6 +112,6 @@ fi
 
 echo ""
 echo "===================================================================="
-echo "    [✔] DEPLOYMENT COMPLETE!                                        "
+echo "    [+] DEPLOYMENT COMPLETE!                                        "
 echo "    Your CTF is now live at: https://${DOMAIN}                     "
 echo "===================================================================="
