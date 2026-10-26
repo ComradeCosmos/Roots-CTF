@@ -1,0 +1,42 @@
+name: "The Emperor's Hidden Permissions"
+author: "Roots CTF"
+category: "Steganography"
+description: >
+  ### Historical Story: Royal Secrets and Betrayal
+
+  The Emperor entrusted four individuals with the kingdom's most confidential affairs: the **Archivist**, the **Guard**, the **Treasurer**, and the **Administrator**.
+
+  Recently, three confidential royal files were accessed without authorization. Suspicious activity has raised concerns that one of the Emperor's trusted individuals may have misused their permissions.
+
+  A suspicious image recovered from the royal archive may contain evidence that reveals what happened.
+
+  Investigate the image, uncover the hidden message, and use the evidence to identify the individual responsible.
+
+  **Your objective:** Follow the clues, identify the traitor, and submit the flag.
+
+  ---
+  **Attachment:** Download `image_3.jpg` below.
+value: 150
+type: standard
+state: visible
+
+flags:
+  - "flag{administrator}"
+  - "flag{the_administrator}"
+  - "flag{archivist}"
+  - "flag{the_archivist}"
+  - "flag{treasurer}"
+  - "flag{the_treasurer}"
+  - "flag{guard}"
+  - "flag{the_guard}"
+
+tags: []
+
+hints:
+  - content: "Examine the parchment, wax seals, and administrative signatures closely."
+    cost: 0
+  - content: "The four key roles are Archivist, Guard, Treasurer, Administrator. Identify which title matches the unauthorized access."
+    cost: 15
+
+files:
+  - "image_3.jpg"
