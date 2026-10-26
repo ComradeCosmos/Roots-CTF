@@ -17,7 +17,6 @@ This directory contains the **Steganography** challenge category for the Roots C
 Steganography/
 ├── README.md
 ├── setup_ctfd.py
-├── Challenge 1 Secrets of the Ancient.txt
 ├── challenges/
 │   ├── 01-ancient-archive/
 │   │   ├── challenge.yml
