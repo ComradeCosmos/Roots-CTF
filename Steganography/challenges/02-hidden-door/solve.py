@@ -15,7 +15,7 @@ def solve():
     steghide_bin = shutil.which("steghide")
     if not steghide_bin:
         # Check custom scratch tools path
-        alt_path = os.path.abspath(os.path.join(script_dir, "..", "..", "tools", "steghide", "steghide", "steghide.exe"))
+        alt_path = os.path.abspath(os.path.join(script_dir, "..", "..", "..", "tools", "steghide", "steghide", "steghide.exe"))
         if os.path.exists(alt_path):
             steghide_bin = alt_path
 
