@@ -1,0 +1,10 @@
+admin
+login
+dashboard
+vault
+config
+uploads
+secret
+panel
+manage
+api

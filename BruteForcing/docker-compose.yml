@@ -1,0 +1,64 @@
+version: "3.8"
+
+# ============================================================
+#  CTF Directory Brute-Forcing — Docker Compose
+# ============================================================
+#  Setup:
+#    1. cp .env.example .env
+#    2. Edit .env with your own flags
+#    3. docker-compose up --build -d
+# ============================================================
+
+services:
+  landing:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: python3 landing/app.py
+    ports:
+      - "5003:5003"
+    restart: unless-stopped
+
+  challenge1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: python3 challenge1/app.py
+    ports:
+      - "5004:5004"
+    environment:
+      - FLAG_1=${FLAG_1}
+    restart: unless-stopped
+
+  challenge2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: python3 challenge2/app.py
+    ports:
+      - "5005:5005"
+    environment:
+      - FLAG_2=${FLAG_2}
+    restart: unless-stopped
+
+  challenge3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: python3 challenge3/app.py
+    ports:
+      - "5006:5006"
+    environment:
+      - FLAG_3=${FLAG_3}
+    restart: unless-stopped
+
+  challenge4:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: python3 challenge4/app.py
+    ports:
+      - "5007:5007"
+    environment:
+      - FLAG_4=${FLAG_4}
+    restart: unless-stopped
