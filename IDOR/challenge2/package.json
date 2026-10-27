@@ -1,0 +1,8 @@
+{
+  "name": "challenge2",
+  "version": "1.0.0",
+  "main": "servertwo.js",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
