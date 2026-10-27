@@ -1,0 +1,15 @@
+txt
+html
+php
+bak
+zip
+pdf
+old
+json
+xml
+csv
+log
+sql
+conf
+ini
+doc
