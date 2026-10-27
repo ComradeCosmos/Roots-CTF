@@ -2,7 +2,6 @@ name: "The Forgotten Backup"
 author: "Roots CTF"
 category: "Brute Forcing"
 description: >
-  ### Era II: The Settlement — The Forgotten Backup
 
   The settlement's trade guild maintained extensive ledgers of goods, grain, and copper transactions. Before decommissioning an old server, an administrator created an archive backup and forgot to remove it.
 

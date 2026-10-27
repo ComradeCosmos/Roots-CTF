@@ -18,7 +18,7 @@ HOME_HTML = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Settlement Ledger</title>
+    <title>The Lost Extension</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -87,16 +87,12 @@ HOME_HTML = """
 </head>
 <body>
     <div class="container">
-        <div class="badge">CHALLENGE 4 &bull; 175 PTS &bull; HARDER SETTLEMENT</div>
-        <h1>&#x1F4DC; The Settlement Ledger</h1>
-        <p class="subtitle">Era II: The Settlement</p>
-        <div class="story">
-            "We know the settlement's master ledger is stored in the root folder,
-            and we know the file is called <strong>ledger</strong>. However, we
-            don't know what format the scribes saved it in."
+        <div class="badge">CHALLENGE 4 &bull; 175 PTS &bull; HARD</div>
+        <h1>&#x1F4DC; The Lost Extension</h1>
+                        <div class="story">
+            When the settlement's treasury was audited, officials knew the critical record was stored in a file named <code>ledger</code>. To evade scrutiny, an archivist changed the file extension to an unusual or retired format.
             <br><br>
-            Your mission: The filename is known, but the extension is not.
-            Fuzz the file extension to find and download the ledger.
+            You know the resource is located at <code>/ledger.[ext]</code>. Fuzz the file extension using the provided <code>extensions.txt</code> dictionary to recover the original file and claim the flag.
         </div>
         <div class="known-info">
             <strong>&#x2139; Intel:</strong><br>
@@ -120,7 +116,7 @@ FLAG_HTML = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ledger Found — FLAG!</title>
+    <title>The Lost Extension</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -172,7 +168,7 @@ FLAG_HTML = """
 <body>
     <div class="container">
         <div class="trophy">&#x1F3C6;</div>
-        <h1>The Lost Ledger!</h1>
+        <h1>&#x1F4DC; The Lost Extension</h1>
         <div class="flag-box">
             <p class="flag-label">YOUR FLAG:</p>
             <p class="flag">{{ flag }}</p>

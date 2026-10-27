@@ -2,7 +2,6 @@ name: "The Lost Extension"
 author: "Roots CTF"
 category: "Brute Forcing"
 description: >
-  ### Era II: The Settlement — The Lost Extension
 
   When the settlement's treasury was audited, officials knew the critical record was stored in a file named `ledger`. To evade scrutiny, an archivist changed the file extension to an unusual or retired format.
 

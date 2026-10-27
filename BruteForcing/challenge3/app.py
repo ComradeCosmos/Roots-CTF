@@ -19,7 +19,7 @@ HOME_HTML = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settlement Trade Server</title>
+    <title>The Forgotten Backup</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -79,16 +79,12 @@ HOME_HTML = """
 </head>
 <body>
     <div class="container">
-        <div class="badge">CHALLENGE 3 &bull; 150 PTS &bull; SETTLEMENT</div>
-        <h1>&#x1F4E6; Settlement Trade Server</h1>
-        <p class="subtitle">Era II: The Settlement</p>
-        <div class="story">
-            "Every civilization creates records, and eventually, they need to back
-            them up. Someone copied the trade database to an unprotected folder
-            on the web server."
+        <div class="badge">CHALLENGE 3 &bull; 150 PTS &bull; MEDIUM</div>
+        <h1>&#x1F4E6; The Forgotten Backup</h1>
+                        <div class="story">
+            The settlement's trade guild maintained extensive ledgers of goods, grain, and copper transactions. Before decommissioning an old server, an administrator created an archive backup and forgot to remove it.
             <br><br>
-            Your mission: Use a standard brute-forcing tool with a default wordlist
-            to discover the forgotten backup directory.
+            Perform a directory brute-force scan using standard wordlists to identify the exposed backup directory and examine its contents to retrieve the flag.
         </div>
         <div class="cmd-box">
             <span style="color:#888;"># Example commands:</span><br>
@@ -107,7 +103,7 @@ BACKUP_HTML = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Index of /backup</title>
+    <title>The Forgotten Backup</title>
     <style>
         body {
             font-family: monospace;
@@ -126,7 +122,7 @@ BACKUP_HTML = """
     </style>
 </head>
 <body>
-    <h1>Index of /backup</h1>
+    <h1>&#x1F4E6; The Forgotten Backup</h1>
     <hr>
     <table>
         <tr>
@@ -162,7 +158,7 @@ FLAG_PAGE_HTML = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flag — Backup Found!</title>
+    <title>The Forgotten Backup</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -203,7 +199,7 @@ FLAG_PAGE_HTML = """
 <body>
     <div class="container">
         <div class="trophy">&#x1F3C6;</div>
-        <h1>Backup Exposed!</h1>
+        <h1>&#x1F4E6; The Forgotten Backup</h1>
         <div class="flag-box">
             <p class="flag-label">YOUR FLAG:</p>
             <p class="flag">{{ flag }}</p>

@@ -39,16 +39,7 @@ LANDING_HTML = """
             margin-bottom: 40px;
             font-size: 1.1em;
         }
-        .era-banner {
-            text-align: center;
-            background: linear-gradient(90deg, transparent, rgba(0,255,65,0.1), transparent);
-            padding: 15px;
-            margin-bottom: 30px;
-            border-top: 1px solid #00ff41;
-            border-bottom: 1px solid #00ff41;
-            font-size: 1.3em;
-            letter-spacing: 3px;
-        }
+        
         .challenge-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -190,7 +181,6 @@ LANDING_HTML = """
     <div class="container">
         <h1>&#x1F6E1; CTF: BRUTE FORCE</h1>
         <p class="subtitle">Directory Brute-Forcing Challenge Series</p>
-        <div class="era-banner">ERA II: THE SETTLEMENT</div>
 
         <div class="challenge-grid">
             <!-- Challenge 1 -->
@@ -200,8 +190,8 @@ LANDING_HTML = """
                     <span class="points">75 PTS</span>
                 </div>
                 <span class="tier lite">LITE TIER</span>
-                <p class="story">"The first trust systems required administrators to manage them. The settlement's leaders hid their private ledger, but they used the most predictable folder name possible."</p>
-                <p class="task"><strong>Task:</strong> Manually guess the most common administrative directory name. No tools needed — just your browser URL bar.</p>
+                <p class="story">The first trust systems required administrators to manage records and ledgers. The settlement's leaders concealed their private ledger behind a door, but they relied on the most predictable administrative directory name possible.</p>
+                <p class="task"><strong>Task:</strong> Find the administration panel. No automated tools are required — consider common administrative directory conventions.</p>
                 <p class="tools">&#x1F6E0; Tools: Browser URL bar only</p>
                 <a href="http://localhost:5004" target="_blank" class="challenge-link">LAUNCH &#x2192; :5004</a>
             </div>
@@ -212,9 +202,9 @@ LANDING_HTML = """
                     <span class="challenge-name">2. The Builder's Dictionary</span>
                     <span class="points">150 PTS</span>
                 </div>
-                <span class="tier medium">SETTLEMENT</span>
-                <p class="story">"We know the architects left an exposed admin path. Our scouts recovered a scrap of parchment with 10 words on it — one of them is the secret path."</p>
-                <p class="task"><strong>Task:</strong> Download the provided wordlist.txt (10 entries). Use Gobuster, Dirb, or FFuf with this micro-wordlist to discover the hidden directory.</p>
+                <span class="tier medium">MEDIUM TIER</span>
+                <p class="story">As the settlement expanded, the master architect constructed a secure storage chamber. Unlike the leaders, the architect did not choose an obvious path like /admin, but selected a title recorded in the settlement's architectural wordlist.</p>
+                <p class="task"><strong>Task:</strong> Download the provided wordlist and use directory brute-forcing tools (such as gobuster, dirb, or ffuf) to discover the architect's chamber.</p>
                 <p class="tools">&#x1F6E0; Tools: Gobuster / Dirb / FFuf</p>
                 <a href="http://localhost:5005" target="_blank" class="challenge-link">LAUNCH &#x2192; :5005</a>
             </div>
@@ -225,9 +215,9 @@ LANDING_HTML = """
                     <span class="challenge-name">3. The Forgotten Backup</span>
                     <span class="points">150 PTS</span>
                 </div>
-                <span class="tier medium">SETTLEMENT</span>
-                <p class="story">"Every civilization creates records, and eventually, they need to back them up. Someone copied the trade database to an unprotected folder on the web server."</p>
-                <p class="task"><strong>Task:</strong> Use a standard brute-forcing tool with a default wordlist (like dirb's common.txt) to discover the exposed backup directory.</p>
+                <span class="tier medium">MEDIUM TIER</span>
+                <p class="story">The settlement's trade guild maintained extensive ledgers of goods, grain, and copper transactions. Before decommissioning an old server, an administrator created an archive backup and forgot to remove it.</p>
+                <p class="task"><strong>Task:</strong> Perform a directory brute-force scan using standard wordlists to identify the exposed backup directory and examine its contents to retrieve the flag.</p>
                 <p class="tools">&#x1F6E0; Tools: Gobuster / Dirb (with default wordlists)</p>
                 <a href="http://localhost:5006" target="_blank" class="challenge-link">LAUNCH &#x2192; :5006</a>
             </div>
@@ -238,9 +228,9 @@ LANDING_HTML = """
                     <span class="challenge-name">4. The Lost Extension</span>
                     <span class="points">175 PTS</span>
                 </div>
-                <span class="tier hard">HARDER SETTLEMENT</span>
-                <p class="story">"We know the settlement's master ledger is stored in the root folder, and we know the file is called <em>ledger</em>. However, we don't know what format the scribes saved it in."</p>
-                <p class="task"><strong>Task:</strong> Instead of brute-forcing a directory name, fuzz the file extension for the known file name 'ledger' (e.g., .txt, .bak, .zip, .pdf, .old).</p>
+                <span class="tier hard">HARD TIER</span>
+                <p class="story">When the settlement's treasury was audited, officials knew the critical record was stored in a file named ledger. To evade scrutiny, an archivist changed the file extension to an unusual or retired format.</p>
+                <p class="task"><strong>Task:</strong> Fuzz the file extension using the provided extensions.txt dictionary to recover the original file and claim the flag.</p>
                 <p class="tools">&#x1F6E0; Tools: FFuf / Gobuster</p>
                 <a href="http://localhost:5007" target="_blank" class="challenge-link">LAUNCH &#x2192; :5007</a>
             </div>
@@ -268,7 +258,7 @@ LANDING_HTML = """
         </div>
 
         <div class="footer">
-            <p>CTF: BRUTE FORCE — Era II: The Settlement &mdash; Directory Brute-Forcing</p>
+            <p>CTF: BRUTE FORCE — Directory Brute-Forcing</p>
         </div>
     </div>
 </body>

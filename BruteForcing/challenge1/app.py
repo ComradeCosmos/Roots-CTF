@@ -18,7 +18,7 @@ HOME_HTML = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settlement Trust System</title>
+    <title>The Obvious Door</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -73,16 +73,11 @@ HOME_HTML = """
 <body>
     <div class="container">
         <div class="badge">CHALLENGE 1 &bull; 75 PTS &bull; LITE</div>
-        <h1>&#x1F3DB; Settlement Trust System</h1>
-        <p class="subtitle">Era II: The Settlement</p>
-        <div class="story">
-            "The first trust systems required administrators to manage them.
-            The settlement's leaders hid their private ledger behind a door,
-            but they used the most predictable folder name possible."
+        <h1>&#x1F3DB; The Obvious Door</h1>
+                        <div class="story">
+            The first trust systems required administrators to manage records and ledgers. The settlement's leaders concealed their private ledger behind a door, but they relied on the most predictable administrative directory name possible.
             <br><br>
-            Your mission: Find the administration panel.
-            No tools are needed — just think about what the most common
-            admin directory names might be.
+            Your objective is to find the administration panel. No automated tools are required — consider common administrative directory conventions.
         </div>
         <p class="hint">&#x1F4A1; Hint: What's the first thing you'd try if you wanted to find a website's admin panel?</p>
     </div>
@@ -96,7 +91,7 @@ ADMIN_HTML = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel — FLAG FOUND!</title>
+    <title>The Obvious Door</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -141,7 +136,7 @@ ADMIN_HTML = """
 <body>
     <div class="container">
         <div class="trophy">&#x1F3C6;</div>
-        <h1>Admin Panel Discovered!</h1>
+        <h1>&#x1F3DB; The Obvious Door</h1>
         <div class="flag-box">
             <p class="flag-label">YOUR FLAG:</p>
             <p class="flag">{{ flag }}</p>

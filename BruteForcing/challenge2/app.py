@@ -18,7 +18,7 @@ HOME_HTML = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Architect's Server</title>
+    <title>The Builder's Dictionary</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -78,16 +78,12 @@ HOME_HTML = """
 </head>
 <body>
     <div class="container">
-        <div class="badge">CHALLENGE 2 &bull; 150 PTS &bull; SETTLEMENT</div>
-        <h1>&#x1F3D7; The Architect's Server</h1>
-        <p class="subtitle">Era II: The Settlement</p>
-        <div class="story">
-            "We know the architects left an exposed admin path. Our scouts
-            recovered a scrap of parchment with 10 words on it — one of them
-            is the secret path."
+        <div class="badge">CHALLENGE 2 &bull; 150 PTS &bull; MEDIUM</div>
+        <h1>&#x1F3D7; The Builder's Dictionary</h1>
+                        <div class="story">
+            As the settlement expanded, the master architect constructed a secure storage chamber. Unlike the leaders, the architect did not choose an obvious path like <code>/admin</code>, but selected a title recorded in the settlement's architectural wordlist.
             <br><br>
-            Your mission: Download the provided <strong>wordlist.txt</strong> from the
-            landing page and use a directory brute-forcing tool to find the hidden path.
+            Download the provided wordlist and use directory brute-forcing tools (such as <code>gobuster</code>, <code>dirb</code>, or <code>ffuf</code>) to discover the architect's chamber.
         </div>
         <div class="cmd-box">
             <span style="color:#888;"># Example command:</span><br>
@@ -105,7 +101,7 @@ VAULT_HTML = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Vault — FLAG FOUND!</title>
+    <title>The Builder's Dictionary</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -146,7 +142,7 @@ VAULT_HTML = """
 <body>
     <div class="container">
         <div class="trophy">&#x1F3C6;</div>
-        <h1>The Vault is Open!</h1>
+        <h1>&#x1F3D7; The Builder's Dictionary</h1>
         <div class="flag-box">
             <p class="flag-label">YOUR FLAG:</p>
             <p class="flag">{{ flag }}</p>

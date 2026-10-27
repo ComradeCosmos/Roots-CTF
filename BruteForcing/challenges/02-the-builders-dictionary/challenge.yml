@@ -2,7 +2,6 @@ name: "The Builder's Dictionary"
 author: "Roots CTF"
 category: "Brute Forcing"
 description: >
-  ### Era II: The Settlement — The Builder's Dictionary
 
   As the settlement expanded, the master architect constructed a secure storage chamber. Unlike the leaders, the architect did not choose an obvious path like `/admin`, but selected a title recorded in the settlement's architectural wordlist.
 

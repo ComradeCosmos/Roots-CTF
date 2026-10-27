@@ -32,7 +32,7 @@ BRUTE_CHALLENGES = [
         "type": "standard",
         "state": "visible",
         "description": (
-            "<h3>Era II: The Settlement — The Obvious Door</h3>"
+            ""
             "<p>The first trust systems required administrators to manage records and ledgers. The settlement's leaders concealed their private ledger behind a door, but they relied on the most predictable administrative directory name possible.</p>"
             "<p>Your objective is to find the administration panel. No automated tools are required — consider common administrative directory conventions.</p>"
             "<hr>"
@@ -54,7 +54,7 @@ BRUTE_CHALLENGES = [
         "type": "standard",
         "state": "visible",
         "description": (
-            "<h3>Era II: The Settlement — The Builder's Dictionary</h3>"
+            ""
             "<p>As the settlement expanded, the master architect constructed a secure storage chamber. Unlike the leaders, the architect did not choose an obvious path like <code>/admin</code>, but selected a title recorded in the settlement's architectural wordlist.</p>"
             "<p>Download the provided wordlist and use directory brute-forcing tools (such as <code>gobuster</code>, <code>dirb</code>, or <code>ffuf</code>) to discover the architect's chamber.</p>"
             "<hr>"
@@ -77,7 +77,7 @@ BRUTE_CHALLENGES = [
         "type": "standard",
         "state": "visible",
         "description": (
-            "<h3>Era II: The Settlement — The Forgotten Backup</h3>"
+            ""
             "<p>The settlement's trade guild maintained extensive ledgers of goods, grain, and copper transactions. Before decommissioning an old server, an administrator created an archive backup and forgot to remove it.</p>"
             "<p>Perform a directory brute-force scan using standard wordlists to identify the exposed backup directory and examine its contents to retrieve the flag.</p>"
             "<hr>"
@@ -100,7 +100,7 @@ BRUTE_CHALLENGES = [
         "type": "standard",
         "state": "visible",
         "description": (
-            "<h3>Era II: The Settlement — The Lost Extension</h3>"
+            ""
             "<p>When the settlement's treasury was audited, officials knew the critical record was stored in a file named <code>ledger</code>. To evade scrutiny, an archivist changed the file extension to an unusual or retired format.</p>"
             "<p>You know the resource is located at <code>/ledger.[ext]</code>. Fuzz the file extension using the provided <code>extensions.txt</code> dictionary to recover the original file and claim the flag.</p>"
             "<hr>"

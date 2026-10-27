@@ -2,7 +2,6 @@ name: "The Obvious Door"
 author: "Roots CTF"
 category: "Brute Forcing"
 description: >
-  ### Era II: The Settlement — The Obvious Door
 
   The first trust systems required administrators to manage records and ledgers. The settlement's leaders concealed their private ledger behind a door, but they relied on the most predictable administrative directory name possible.
 
