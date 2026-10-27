@@ -13,12 +13,11 @@ FlagFall weaves an overarching historical narrative spanning the development of 
 - **Brute Forcing Landing Portal**: `http://flagfallctf.duckdns.org:5003`
 - **SQL Injection Challenge Service**: `http://flagfallctf.duckdns.org:5008`
 - **IDOR Target Services**: `http://flagfallctf.duckdns.org:5009`, `:5010`, `:5011`
-- **Privilege Escalation Service**: `http://flagfallctf.duckdns.org:5012`
 - **Flag Format**: `flagfall{<flag_content>}`
 
 ---
 
-## 📊 Challenge Matrix (21 Challenges • 2,900 Total Points)
+## 📊 Challenge Matrix (20 Challenges • 2,750 Total Points)
 
 | # | Category | Challenge Name | Points | Type / Delivery | Technique / Description |
 |:---:|:---|:---|:---:|:---|:---|
@@ -42,7 +41,6 @@ FlagFall weaves an overarching historical narrative spanning the development of 
 | **18** | IDOR | **The Land Registry** | 100 | Live Web Service (`:5009`) | Mass assignment exploitation via JSON body merge (`/api/claim-plot`) |
 | **19** | IDOR | **The Lost Directives** | 150 | Live Web Service (`:5010`) | UUID enumeration via debug comments in frontend scripts (`/js/app.js`) |
 | **20** | IDOR | **The Blueprint Vault** | 150 | Live Web Service (`:5011`) | File download parameter tampering to extract confidential schematics |
-| **21** | Privilege Escalation | **High Council Sanctum** | 150 | Live Web Service (`:5012`) | Base64 cookie tampering & role forgery (`session_token`) |
 
 ---
 
@@ -182,8 +180,6 @@ sudo systemctl status sqlinjection-challenge.service
 # IDOR Target Cluster (ports 5009, 5010, 5011)
 sudo systemctl status idor-challenges.service
 
-# Privilege Escalation Target Service (port 5012)
-sudo systemctl status privesc-challenges.service
 ```
 
 ### Firewall & Port Configuration
@@ -199,9 +195,8 @@ The target challenge services listen directly on public TCP ports:
 - `5009` — Challenge: The Land Registry (IDOR)
 - `5010` — Challenge: The Lost Directives (IDOR)
 - `5011` — Challenge: The Blueprint Vault (IDOR)
-- `5012` — Challenge: High Council Sanctum (Privilege Escalation)
 
-Ensure the Oracle Cloud **VCN Ingress Security Rules** permit TCP traffic on ports `80`, `443`, and `5003-5012`.
+Ensure the Oracle Cloud **VCN Ingress Security Rules** permit TCP traffic on ports `80`, `443`, and `5003-5011`.
 
 ---
 
