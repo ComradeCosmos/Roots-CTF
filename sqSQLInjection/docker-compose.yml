@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  cybervault:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cybervault-challenge
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_SECRET_KEY=cybervault_prod_secure_key_change_in_production_89412
+      - CHALLENGE_FLAG=CTF{sql1_un54f3_qu3ry_byp4ss_2026}
+      - LOGIN_ROUTE=/supersecret1337xhackerpath
+      - RATE_LIMIT_GLOBAL=300
+      - RATE_LIMIT_AUTH=120
+      - RATE_LIMIT_REPAIR=120
+      - RATE_LIMIT_RESET=10
+      - MAX_CONTENT_LENGTH=16384
+
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - cybervault-net
+
+networks:
+  cybervault-net:
+    driver: bridge
