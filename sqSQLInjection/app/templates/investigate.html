@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Investigation Terminal // CyberVault Logs{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumb-bar">
+  <a href="{{ url_for('main.index') }}" class="back-link">
+    &larr; Back to Home
+  </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="cyber-card highlight">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+    <div>
+      <h2 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Vault System Investigation</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
+        Review system audit trails and database records for clues on how the login operates.
+      </p>
+    </div>
+
+    <!-- Search Form -->
+    <form method="GET" action="{{ url_for('archive.investigate') }}" style="display: flex; gap: 0.5rem;">
+      <input 
+        type="text" 
+        name="q" 
+        class="form-input" 
+        placeholder="Filter logs (e.g. SELECT, CRITICAL)..." 
+        value="{{ search }}" 
+        style="width: 220px; padding: 0.45rem 0.75rem; font-size: 0.85rem;"
+      >
+      <button type="submit" class="btn btn-secondary" style="padding: 0.45rem 0.75rem; font-size: 0.85rem;">Filter</button>
+      {% if search %}
+        <a href="{{ url_for('archive.investigate') }}" class="btn btn-secondary" style="padding: 0.45rem 0.65rem; font-size: 0.85rem;">Reset</a>
+      {% endif %}
+    </form>
+  </div>
+
+  <!-- Plain English Explainer for Beginners -->
+  <div style="background: var(--bg-subtle); border-left: 3px solid var(--accent-cyan); border-radius: 4px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-size: 0.88rem;">
+    <strong style="color: #fff;">Beginner Guide &mdash; Two-Stage Investigation Briefing</strong>
+    <ul style="margin: 0.5rem 0 0 1.25rem; color: var(--text-muted); line-height: 1.5;">
+      <li><strong>Stage 1 (Find the Gateway):</strong> The standard <code>/login</code> path was relocated. Examine router and daemon audit traces above to discover where the authentication gateway was moved.</li>
+      <li><strong>Stage 2 (Analyze the Query):</strong> Notice how the server constructs SQL queries from user input. Look at how single quotes (<code>'...'</code>) enclose parameters.</li>
+      <li><strong>Investigation Tip:</strong> Use the search filter to inspect routing traces (e.g. <code>ROUTER</code>, <code>DAEMON</code>, <code>HTTP</code>, <code>SELECT</code>) and assemble the hidden ingress path!</li>
+    </ul>
+  </div>
+
+  <!-- Audit Logs Table -->
+  <div class="table-container">
+    <table class="cyber-table">
+      <thead>
+        <tr>
+          <th style="width: 140px;">TIME</th>
+          <th style="width: 110px;">SEVERITY</th>
+          <th>AUDIT MESSAGE / EVENT TRACE</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+          <tr>
+            <td style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim); white-space: nowrap;">
+              {{ log.timestamp }}
+            </td>
+            <td>
+              {% if log.severity == 'CRITICAL' %}
+                <span class="badge badge-admin">CRITICAL</span>
+              {% elif log.severity == 'WARN' %}
+                <span class="badge" style="background: rgba(210, 153, 34, 0.2); color: var(--warning-text);">WARN</span>
+              {% elif log.severity == 'DEBUG' %}
+                <span class="badge badge-cyan">DEBUG</span>
+              {% else %}
+                <span class="badge badge-guest">INFO</span>
+              {% endif %}
+            </td>
+            <td style="font-family: var(--font-mono); font-size: 0.84rem; color: {% if 'SELECT' in log.message or 'formatting' in log.message %}#fca5a5{% else %}var(--text-main) {% endif %};">
+              {{ log.message }}
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">
+              No audit logs matched your search filter.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Relevant Archive Documents Overview -->
+<div class="cyber-card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+    <h3 style="font-size: 1.15rem; color: #fff;">Archive Documents (Level 1&ndash;3)</h3>
+    <span style="font-size: 0.8rem; color: var(--text-muted);">TOP SECRET SECTOR ARC-999 LOCKED</span>
+  </div>
+  <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">
+    Ordinary staff can only view public guides. The restricted flag is stored inside confidential sector <strong>ARC-999</strong>, which requires Administrator (Level 5) clearance.
+  </p>
+
+  <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+    {% for record in records %}
+      <div style="background: var(--bg-subtle); border: 1px solid var(--border-dim); border-radius: 6px; padding: 0.85rem 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <code style="color: var(--accent-cyan); font-weight: bold;">[{{ record.record_code }}]</code>
+            <strong style="color: #fff; font-size: 0.92rem;">{{ record.title }}</strong>
+          </div>
+          <span class="badge badge-guest">LEVEL {{ record.required_clearance }}</span>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+          {{ record.content }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Investigation Objective Card -->
+<div class="next-action-card">
+  <div class="next-action-info">
+    <h4>Objective: Discover the Relocated Ingress Route</h4>
+    <p>
+      Find the complete gateway path in the audit logs. In a new tab, type this site's address followed by that path. For this session, the full address to enter is shown below. It is plain text, not a link.
+    </p>
+    <code style="display: inline-block; margin-top: 0.5rem; padding: 0.4rem 0.65rem; color: var(--accent-cyan); background: var(--bg-subtle); border: 1px solid var(--border-dim); border-radius: 4px; overflow-wrap: anywhere;">
+      {{ site_origin }}{{ login_route }}
+    </code>
+  </div>
+  <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan); background: var(--bg-subtle); padding: 0.5rem 0.85rem; border-radius: 4px; border: 1px solid var(--border-dim);">
+    Hint: Look for ROUTER & AUTH entries
+  </div>
+</div>
+{% endblock %}

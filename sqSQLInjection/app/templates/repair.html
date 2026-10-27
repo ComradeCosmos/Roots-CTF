@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}Educational Remediation Guide // CyberVault{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumb-bar">
+  <div style="display: flex; gap: 0.75rem;">
+    <a href="{{ url_for('archive.vault') }}" class="back-link">&larr; Back to Classified Vault</a>
+    <a href="{{ url_for('main.index') }}" class="back-link">&larr; Back to Home</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Educational Lab Banner -->
+<div class="edu-suite-banner">
+  <div style="display: flex; align-items: center; gap: 0.6rem;">
+    <span class="badge badge-cyan">EDUCATIONAL LAB MODE</span>
+    <span>Stage 4: Learn how SQL injection happens and how to fix it in code.</span>
+  </div>
+</div>
+
+<div class="cyber-card highlight">
+  <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">
+    SQL Injection Anatomy & Parameterized Repair
+  </h2>
+  <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0; line-height: 1.5;">
+    Understand why the login gateway failed and how modern web applications protect against SQL injection using parameterized queries.
+  </p>
+</div>
+
+<!-- Plain English Explanation Cards -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+  <div class="cyber-card" style="margin-bottom: 0;">
+    <h3 style="font-size: 1.05rem; color: #f87171; margin-bottom: 0.5rem;">
+      1. What went wrong?
+    </h3>
+    <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; margin: 0;">
+      The original login constructed SQL commands by stitching raw user input directly into a string:
+      <code style="display: block; margin-top: 0.4rem; padding: 0.4rem; background: var(--bg-subtle); border-radius: 4px; color: #fca5a5; font-size: 0.8rem;">
+        f"SELECT * FROM users WHERE username = '{username}'"
+      </code>
+      User input was confused with SQL code!
+    </p>
+  </div>
+
+  <div class="cyber-card" style="margin-bottom: 0;">
+    <h3 style="font-size: 1.05rem; color: #fbbf24; margin-bottom: 0.5rem;">
+      2. Why is this dangerous?
+    </h3>
+    <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; margin: 0;">
+      Attackers can enter quotes to close the string field, add a condition like <code>OR '1'='1'</code> that is always true, and use <code>--</code> to comment out the password check. The server logs in the first account without a password!
+    </p>
+  </div>
+
+  <div class="cyber-card" style="margin-bottom: 0;">
+    <h3 style="font-size: 1.05rem; color: #34d399; margin-bottom: 0.5rem;">
+      3. How do parameterized queries fix it?
+    </h3>
+    <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; margin: 0;">
+      Parameterized queries separate SQL structure from data using placeholders (<code>?</code>). The database pre-compiles the query and treats user input strictly as plain text, completely neutralizing the exploit!
+    </p>
+  </div>
+</div>
+
+<!-- Side-by-Side Code Comparison -->
+<div class="cyber-card">
+  <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 0.75rem;">Side-by-Side Code Comparison</h3>
+
+  <div class="comparison-grid">
+    <!-- Unsafe -->
+    <div style="background: var(--bg-subtle); border: 1px solid rgba(218, 54, 51, 0.4); border-radius: 6px; padding: 1rem;">
+      <div style="color: var(--danger-text); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem;">
+        &times; UNSAFE: DYNAMIC STRING FORMATTING
+      </div>
+      <pre style="color: #fca5a5; font-size: 0.8rem; overflow-x: auto; line-height: 1.4;"><code>{{ vulnerable_code }}</code></pre>
+      <div style="margin-top: 0.75rem; font-size: 0.8rem; color: var(--text-muted);">
+        <strong>Flaw:</strong> User input directly alters SQL execution logic.
+      </div>
+    </div>
+
+    <!-- Secure -->
+    <div style="background: var(--bg-subtle); border: 1px solid rgba(35, 134, 54, 0.4); border-radius: 6px; padding: 1rem;">
+      <div style="color: var(--success-text); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem;">
+        &check; SECURE: PARAMETERIZED QUERY (PREPARED)
+      </div>
+      <pre style="color: #6ee7b7; font-size: 0.8rem; overflow-x: auto; line-height: 1.4;"><code>{{ repaired_code }}</code></pre>
+      <div style="margin-top: 0.75rem; font-size: 0.8rem; color: var(--text-muted);">
+        <strong>Defense:</strong> The database engine treats input strictly as literal text data.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Automated Security Test Suite -->
+<div class="cyber-card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
+    <div>
+      <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 0.2rem;">Automated Security Regression Suite</h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
+        Live verification of security assertions across both implementations.
+      </p>
+    </div>
+    <button type="button" id="btn-run-suite" class="btn btn-primary" onclick="runSecurityTestSuite()" style="padding: 0.45rem 1rem; font-size: 0.85rem;">
+      Run Security Verification Tests
+    </button>
+  </div>
+
+  <div id="security-tests-output">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-dim); font-size: 0.85rem;">
+      <div>
+        <span style="color: var(--text-muted);">STATUS:</span>
+        <strong style="color: var(--success-text); margin-left: 0.35rem;">ALL TESTS PASSED (4/4)</strong>
+      </div>
+      <span class="badge" style="background: rgba(35, 134, 54, 0.2); color: var(--success-text); border: 1px solid var(--success);">100% SECURE</span>
+    </div>
+
+    <div class="table-container">
+      <table class="cyber-table">
+        <thead>
+          <tr>
+            <th>TEST</th>
+            <th>PAYLOAD / VECTOR</th>
+            <th>VULNERABLE ENGINE</th>
+            <th>REPAIRED ENGINE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight: 600; color: var(--accent-cyan);">SEC-01</td>
+            <td>
+              <strong>Tautology Bypass (' OR '1'='1' --)</strong>
+              <div style="font-size: 0.78rem; color: var(--text-dim);">Evaluates if condition bypasses password check</div>
+            </td>
+            <td><span class="badge badge-admin">VULNERABLE (Bypassed)</span></td>
+            <td><span class="badge" style="background: rgba(35, 134, 54, 0.2); color: var(--success-text);">PASS (Neutralized)</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600; color: var(--accent-cyan);">SEC-02</td>
+            <td>
+              <strong>Comment Truncation (sysadmin_vault' --)</strong>
+              <div style="font-size: 0.78rem; color: var(--text-dim);">Evaluates if comment discards password check</div>
+            </td>
+            <td><span class="badge badge-admin">VULNERABLE (Bypassed)</span></td>
+            <td><span class="badge" style="background: rgba(35, 134, 54, 0.2); color: var(--success-text);">PASS (Neutralized)</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600; color: var(--accent-cyan);">SEC-03</td>
+            <td>
+              <strong>Syntax Fault Handling (admin')</strong>
+              <div style="font-size: 0.78rem; color: var(--text-dim);">Tests if unclosed quote is safely handled</div>
+            </td>
+            <td><span class="badge badge-guest">CRASH / SYNTAX ERROR</span></td>
+            <td><span class="badge" style="background: rgba(35, 134, 54, 0.2); color: var(--success-text);">PASS (Bound as Literal)</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600; color: var(--accent-cyan);">SEC-04</td>
+            <td>
+              <strong>Legitimate Login (guest_viewer)</strong>
+              <div style="font-size: 0.78rem; color: var(--text-dim);">Ensures legitimate credentials still succeed</div>
+            </td>
+            <td><span class="badge badge-cyan">AUTHENTICATED</span></td>
+            <td><span class="badge" style="background: rgba(35, 134, 54, 0.2); color: var(--success-text);">PASS (Authenticated)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Participant Completion Card -->
+<div class="next-action-card">
+  <div class="next-action-info">
+    <h4>Challenge Complete</h4>
+    <p>
+      {% if ctf_platform_url %}
+        Make sure to submit your flag on the external CTF platform to earn your points!
+      {% else %}
+        Remember to submit your acquired flag token to your CTF platform to earn your points!
+      {% endif %}
+    </p>
+  </div>
+  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+    {% if ctf_platform_url %}
+      <a href="{{ ctf_platform_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 0.85rem;">
+        Return to CTF Platform &rarr;
+      </a>
+    {% endif %}
+    <a href="{{ url_for('main.index') }}" class="btn btn-secondary" style="font-size: 0.85rem;">
+      Return to Home
+    </a>
+  </div>
+</div>
+{% endblock %}

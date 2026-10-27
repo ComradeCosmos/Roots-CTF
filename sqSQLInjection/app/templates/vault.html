@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Classified Archive Vault // CyberVault{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumb-bar">
+
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="cyber-card highlight">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+    <div>
+      <h2 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Classified Archive Vault</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
+        Viewing archive partitions unlocked for your clearance level.
+      </p>
+    </div>
+
+    <div>
+      <span class="badge {% if user.clearance >= 5 %}badge-admin{% else %}badge-guest{% endif %}">
+        {{ user.username }} (Level {{ user.clearance }})
+      </span>
+    </div>
+  </div>
+
+  {% if is_challenge_solved and flag_record %}
+    <!-- CHALLENGE COMPLETED CONGRATULATIONS SCREEN -->
+    <div class="flag-container">
+      <div class="celebration-glow"></div>
+      
+      <!-- Subtle Decorative Confetti Effect -->
+      <div class="confetti-container" aria-hidden="true">
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+      </div>
+
+      <div style="position: relative; z-index: 2;">
+        <div style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--success-text); background: rgba(35, 134, 54, 0.2); border: 1px solid var(--success); padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">
+          <span>&#9733;</span>
+          <span>CHALLENGE COMPLETED</span>
+        </div>
+
+        <h3 style="color: #fff; font-size: 1.6rem; margin-bottom: 0.6rem; font-weight: 700;">
+          🎉 Congratulations! Flag Captured!
+        </h3>
+
+        <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 620px; margin: 0 auto 0.75rem auto; line-height: 1.5;">
+          Excellent work! You've successfully uncovered the vulnerability in the Archive Gateway and recovered the restricted archive flag.
+        </p>
+
+        <div>
+          <span id="flag-text" class="flag-token">{{ flag_record.content.replace('Flag token verified: ', '') }}</span>
+        </div>
+
+        <div style="display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin-top: 0.5rem; flex-wrap: wrap;">
+          <button 
+            id="copy-flag-btn" 
+            class="btn btn-primary" 
+            style="padding: 0.55rem 1.4rem; font-size: 0.9rem;"
+            onclick="copyToClipboard('flag-text', 'copy-flag-feedback')"
+          >
+            <span id="copy-flag-feedback">Copy Flag</span>
+          </button>
+
+          <a href="{{ url_for('repair.repair') }}" class="btn btn-secondary" style="padding: 0.55rem 1.4rem; font-size: 0.9rem;">
+            Learn How to Fix It &rarr;
+          </a>
+        </div>
+
+        <!-- External CTF Platform Submission Guidance -->
+        <div style="margin-top: 1.5rem; padding: 0.85rem 1.25rem; background: rgba(35, 134, 54, 0.12); border: 1px solid var(--success); border-radius: 6px; max-width: 580px; margin-left: auto; margin-right: auto; text-align: left;">
+          <div style="font-size: 0.82rem; font-weight: 700; color: var(--success-text); margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.4rem;">
+            <span>&#9432;</span>
+            <span>FLAG SUBMISSION INSTRUCTIONS</span>
+          </div>
+          <p style="font-size: 0.86rem; color: var(--text-main); margin: 0; line-height: 1.45;">
+            Copy this flag token and submit it on your external CTF challenge platform to receive your points.
+          </p>
+          {% if ctf_platform_url %}
+            <div style="margin-top: 0.75rem;">
+              <a href="{{ ctf_platform_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 0.84rem; padding: 0.4rem 1rem;">
+                Return to CTF Platform &rarr;
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Educational Fix Recommendation Card -->
+    <div class="next-action-card">
+      <div class="next-action-info">
+        <h4>Defensive Security Phase: Learn the Remediation</h4>
+        <p>
+          Understand why dynamic string interpolation enabled this exploit and inspect how parameterized prepared statements prevent SQL injection.
+        </p>
+      </div>
+      <div>
+        <a href="{{ url_for('repair.repair') }}" class="btn btn-primary" style="padding: 0.65rem 1.35rem;">
+          Learn How to Fix It &rarr;
+        </a>
+      </div>
+    </div>
+  {% else %}
+    <!-- CLEARANCE INSUFFICIENT -->
+    <div style="background: rgba(210, 153, 34, 0.1); border: 1px solid var(--warning); border-radius: 6px; padding: 1.25rem; margin-top: 1rem;">
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+        <span class="badge" style="background: rgba(210, 153, 34, 0.2); color: var(--warning-text);">
+          INSUFFICIENT CLEARANCE
+        </span>
+        <strong style="color: #fff;">Sector ARC-999 (Master Flag) Locked</strong>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; margin: 0.5rem 0;">
+        You are authenticated as <strong>{{ user.username }}</strong> with Level 1 clearance. 
+        Sector ARC-999 requires <strong>Clearance Level 5 (System Administrator)</strong>. 
+        Return to the login page and use SQL injection to authenticate as administrator!
+      </p>
+      <div style="margin-top: 0.75rem;">
+        <a href="{{ url_for('secret_login') }}" class="btn btn-secondary">Return to Gateway Login</a>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<!-- Unlocked Archive Documents -->
+<div class="cyber-card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h3 style="font-size: 1.15rem; color: #fff;">Authorized Archive Records</h3>
+    <span style="font-size: 0.8rem; color: var(--text-muted);">{{ records|length }} RECORDS ACCESSIBLE</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+    {% for record in records %}
+      <div style="background: var(--bg-subtle); border: 1px solid var(--border-dim); border-radius: 6px; padding: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <code style="color: var(--accent-cyan); font-weight: bold;">[{{ record.record_code }}]</code>
+            <strong style="color: #fff; font-size: 0.95rem;">{{ record.title }}</strong>
+          </div>
+          <span class="badge {% if record.required_clearance >= 5 %}badge-admin{% else %}badge-guest{% endif %}">
+            LEVEL {{ record.required_clearance }}
+          </span>
+        </div>
+        <div style="font-size: 0.88rem; color: var(--text-main); line-height: 1.5;">
+          {{ record.content }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

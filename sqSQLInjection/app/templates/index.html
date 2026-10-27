@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}CyberVault: The Broken Archive{% endblock %}
+
+{% block content %}
+<div class="cyber-card highlight" style="text-align: center; padding: 2.5rem 1.5rem; max-width: 680px; margin: 2rem auto;">
+  <div style="margin-bottom: 1rem;">
+    <span class="badge badge-cyan" style="font-size: 0.85rem; padding: 0.3rem 0.75rem;">
+      Beginner SQL Injection Challenge
+    </span>
+  </div>
+
+  <h1 style="font-size: 2rem; margin-bottom: 1rem;">
+    CyberVault: The Broken Archive
+  </h1>
+
+  <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.6; margin-bottom: 1.75rem;">
+    An old archive server on the campus network has reported suspicious login activity. The security team suspects a weakness in the legacy gateway, but the cause is still unknown. Investigate the challenge, test the login system, and recover the restricted archive flag.
+  </p>
+
+  <div style="background: var(--bg-subtle); border: 1px solid var(--border-dim); border-radius: 6px; padding: 1rem; margin-bottom: 2rem;">
+    <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+      Mission Overview
+    </div>
+    <div style="font-size: 0.95rem; font-weight: 500; color: #fff;">
+      Investigate &rarr; Test the Login &rarr; Find the Flag
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+    <a href="{{ url_for('archive.investigate') }}" class="btn btn-primary" style="font-size: 1rem; padding: 0.75rem 2rem; width: 100%; max-width: 280px;">
+      Start Investigation &rarr;
+    </a>
+    <a href="{{ url_for('repair.repair') }}" style="font-size: 0.88rem; color: var(--text-muted);">
+      How SQL Injection Works &rarr;
+    </a>
+  </div>
+</div>
+{% endblock %}

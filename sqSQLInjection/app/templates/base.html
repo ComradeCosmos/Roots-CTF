@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberVault: The Broken Archive - An educational cybersecurity CTF challenge exploring SQL injection vulnerabilities and secure query remediation.">
+  <title>{% block title %}CyberVault: The Broken Archive{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300f0ff'><path d='M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V13H5V8.26l7-3.89v8.62z'/></svg>">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg class="brand-icon" viewBox="0 0 24 24">
+        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12v5.7c0 4.53-3.08 8.78-7 9.9-3.92-1.12-7-5.37-7-9.9V6.3l7-3.12zM12 7a4 4 0 0 0-4 4c0 1.61.96 3 2.34 3.65L9 18h6l-1.34-3.35A3.994 3.994 0 0 0 16 11a4 4 0 0 0-4-4z"/>
+      </svg>
+      <a href="{{ url_for('main.index') }}" style="color: #fff; text-decoration: none;">CYBERVAULT</a>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="{{ url_for('main.index') }}" class="nav-link {% if request.endpoint == 'main.index' %}active{% endif %}">Home</a></li>
+      <li><a href="{{ url_for('archive.investigate') }}" class="nav-link {% if request.endpoint in ['archive.investigate', 'archive.vault'] %}active{% endif %}">Challenge</a></li>
+      <li><a href="{{ url_for('repair.repair') }}" class="nav-link {% if request.endpoint == 'repair.repair' %}active{% endif %}">How it Works</a></li>
+    </ul>
+
+    {% if session.get('username') %}
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span class="badge {% if session.get('clearance', 1) >= 5 %}badge-admin{% else %}badge-guest{% endif %}">{{ session.get('username') }}</span>
+      <a href="{{ url_for('auth.logout') }}" class="btn btn-secondary" style="padding: 0.25rem 0.6rem; font-size: 0.8rem;">Disconnect</a>
+    </div>
+    {% endif %}
+  </nav>
+
+  <!-- Main Container -->
+  <main class="main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category if category != 'message' else 'info' }}">
+              <span>{{ message }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block breadcrumbs %}{% endblock %}
+
+    {% block tracker %}
+      {% if request.endpoint != 'main.index' %}
+        <div class="progress-bar-container" role="navigation" aria-label="Challenge Progress">
+          <a href="{{ url_for('archive.investigate') }}" class="progress-step {% if request.endpoint == 'archive.investigate' %}active{% elif request.endpoint in ['archive.vault', 'repair.repair'] %}completed{% endif %}">
+  <span class="step-circle">{% if request.endpoint in ['archive.vault', 'repair.repair'] %}&check;{% else %}1{% endif %}</span>
+  <span>1. Investigate</span>
+</a>
+<span class="progress-arrow">&rarr;</span>
+<div class="progress-step {% if request.endpoint == 'archive.vault' %}active{% elif request.endpoint == 'repair.repair' and session.get('clearance', 0) >= 5 %}completed{% endif %}">
+  <span class="step-circle">{% if request.endpoint == 'repair.repair' and session.get('clearance', 0) >= 5 %}&check;{% else %}2{% endif %}</span>
+  <span>2. Test Login</span>
+</div>
+          {% if session.get('user_id') %}
+            <span class="progress-arrow">&rarr;</span>
+            <a href="{{ url_for('archive.vault') }}" class="progress-step {% if request.endpoint == 'archive.vault' %}active{% elif request.endpoint == 'repair.repair' and session.get('clearance', 0) >= 5 %}completed{% endif %}">
+              <span class="step-circle">{% if request.endpoint == 'repair.repair' and session.get('clearance', 0) >= 5 %}&check;{% else %}3{% endif %}</span>
+              <span>3. Find Flag</span>
+            </a>
+            <span class="progress-arrow">&rarr;</span>
+            <a href="{{ url_for('repair.repair') }}" class="progress-step {% if request.endpoint == 'repair.repair' %}active{% endif %}">
+              <span class="step-circle">4</span>
+              <span>4. Learn the Fix</span>
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endblock %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div>CyberVault: The Broken Archive &bull; College CTF Educational Challenge</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/terminal.js') }}"></script>
+</body>
+</html>
