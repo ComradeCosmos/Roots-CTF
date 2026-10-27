@@ -1,0 +1,33 @@
+name: "The Forgotten Backup"
+author: "Roots CTF"
+category: "Brute Forcing"
+description: >
+  ### Era II: The Settlement — The Forgotten Backup
+
+  The settlement's trade guild maintained extensive ledgers of goods, grain, and copper transactions. Before decommissioning an old server, an administrator created an archive backup and forgot to remove it.
+
+  Perform a directory brute-force scan using standard wordlists to identify the exposed backup directory and examine its contents to retrieve the flag.
+
+  ---
+  **Target Service:** [http://flagfallctf.duckdns.org:5006](http://flagfallctf.duckdns.org:5006)
+
+  **Attachment:** Download `common.txt` below.
+value: 150
+type: standard
+state: visible
+
+flags:
+  - "flag{forgotten_settlement_backup_recovered}"
+
+tags:
+  - "web"
+  - "brute-force"
+
+hints:
+  - content: "Common backup folder names include backup, backups, bak, or archive. Use the attached common.txt wordlist."
+    cost: 0
+  - content: "Navigate to /backup to view the open directory index and download the backup file."
+    cost: 25
+
+files:
+  - "common.txt"

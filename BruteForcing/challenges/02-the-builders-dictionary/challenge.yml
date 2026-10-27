@@ -1,0 +1,33 @@
+name: "The Builder's Dictionary"
+author: "Roots CTF"
+category: "Brute Forcing"
+description: >
+  ### Era II: The Settlement — The Builder's Dictionary
+
+  As the settlement expanded, the master architect constructed a secure storage chamber. Unlike the leaders, the architect did not choose an obvious path like `/admin`, but selected a title recorded in the settlement's architectural wordlist.
+
+  Download the provided wordlist and use directory brute-forcing tools (such as `gobuster`, `dirb`, or `ffuf`) to discover the architect's chamber.
+
+  ---
+  **Target Service:** [http://flagfallctf.duckdns.org:5005](http://flagfallctf.duckdns.org:5005)
+
+  **Attachment:** Download `wordlist.txt` below.
+value: 150
+type: standard
+state: visible
+
+flags:
+  - "flag{builders_vault_discovered}"
+
+tags:
+  - "web"
+  - "brute-force"
+
+hints:
+  - content: "Use gobuster with the attached wordlist: gobuster dir -u http://flagfallctf.duckdns.org:5005 -w wordlist.txt"
+    cost: 0
+  - content: "The hidden route is /vault. Visit it in your browser to retrieve the flag."
+    cost: 25
+
+files:
+  - "wordlist.txt"

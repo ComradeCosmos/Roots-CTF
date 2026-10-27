@@ -1,0 +1,33 @@
+name: "The Lost Extension"
+author: "Roots CTF"
+category: "Brute Forcing"
+description: >
+  ### Era II: The Settlement — The Lost Extension
+
+  When the settlement's treasury was audited, officials knew the critical record was stored in a file named `ledger`. To evade scrutiny, an archivist changed the file extension to an unusual or retired format.
+
+  You know the resource is located at `/ledger.[ext]`. Fuzz the file extension using the provided `extensions.txt` dictionary to recover the original file and claim the flag.
+
+  ---
+  **Target Service:** [http://flagfallctf.duckdns.org:5007](http://flagfallctf.duckdns.org:5007)
+
+  **Attachment:** Download `extensions.txt` below.
+value: 175
+type: standard
+state: visible
+
+flags:
+  - "flag{lost_ledger_extension_uncovered}"
+
+tags:
+  - "web"
+  - "brute-force"
+
+hints:
+  - content: "Use ffuf or gobuster to fuzz the extension: ffuf -u http://flagfallctf.duckdns.org:5007/ledger.FUZZ -w extensions.txt"
+    cost: 0
+  - content: "The valid extension is .old (http://flagfallctf.duckdns.org:5007/ledger.old)."
+    cost: 30
+
+files:
+  - "extensions.txt"
