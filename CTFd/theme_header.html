@@ -26,6 +26,16 @@
       localStorage.setItem('theme', theme);
     } catch(e) {}
 
+    // Switch home page banner logo between dark mode and light mode
+    var homeLogos = document.querySelectorAll('#ctf-home-logo, img[src*="img/logo"]');
+    homeLogos.forEach(function(img) {
+      if (theme === 'light') {
+        img.src = '/themes/core/static/img/logo.png';
+      } else {
+        img.src = '/themes/core/static/img/logo-dark.png';
+      }
+    });
+
     // Update navbar icons
     var icons = document.querySelectorAll('.theme-switch i.fas');
     icons.forEach(function(icon) {
@@ -145,11 +155,69 @@ html[data-bs-theme="light"] {
 }
 
 /* 1. Global Background (Dark default) */
+html {
+  scrollbar-gutter: stable;
+  overflow-y: scroll !important;
+}
+
 html, body, main, .container {
   background-color: var(--canvas-bg) !important;
   color: var(--text-main) !important;
   font-family: 'DM Mono', monospace !important;
   font-weight: 300;
+}
+
+/* Zero Layout Shift: Lock theme switch button and FontAwesome icon dimensions */
+.theme-switch,
+.theme-switch button,
+button.theme-switch,
+.nav-link.theme-switch {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 4px !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+}
+
+.theme-switch i,
+.theme-switch i.fas,
+.theme-switch .fas {
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  line-height: 16px !important;
+  text-align: center !important;
+  display: inline-block !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+/* Home logo aspect ratio lock to eliminate image layout shifts */
+#ctf-home-logo,
+.ctf-home-logo,
+img[src*="img/logo"] {
+  aspect-ratio: 767 / 263 !important;
+  max-width: 500px !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  box-sizing: border-box !important;
+}
+
+/* Smooth Theme Transitions across both modes (colors only, no layout shifts) */
+html, body, main, .container, .navbar, nav.navbar, .card, .modal-content, footer, .footer, .challenge-button, .nav-link {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease !important;
+}
+
+#ctf-home-logo, img[src*="img/logo"] {
+  transition: opacity 0.2s ease;
 }
 
 body {
@@ -189,7 +257,12 @@ html.theme-light nav.navbar,
 html[data-bs-theme="light"] nav.navbar {
   background-color: #FFFFFF !important;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  min-height: 64px !important;
+  height: 64px !important;
+  max-height: 64px !important;
+  padding: 6px 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
 }
 
 html.theme-light .navbar-brand,
@@ -324,14 +397,30 @@ h1, h2, h3, h4, h5, h6,
 a { color: var(--brand-green-bright); text-decoration: none; }
 a:hover { color: var(--brand-gold); }
 
+/* Home Banner / CTFd Logo Theme Switching */
+html:not([data-bs-theme="light"]) #ctf-home-logo,
+html:not([data-bs-theme="light"]) img[src*="img/logo.png"] {
+  content: url("/themes/core/static/img/logo-dark.png");
+}
+
+html[data-bs-theme="light"] #ctf-home-logo,
+html.theme-light #ctf-home-logo,
+html[data-bs-theme="light"] img[src*="img/logo-dark.png"],
+html.theme-light img[src*="img/logo-dark.png"] {
+  content: url("/themes/core/static/img/logo.png") !important;
+}
+
 /* 2. Fixed & Balanced Navbar (Dark default) */
 .navbar, nav.navbar {
   background-color: rgba(20, 23, 30, 0.96) !important;
   border-bottom: 1px solid var(--surface-border) !important;
   backdrop-filter: blur(12px) !important;
   min-height: 64px !important;
+  height: 64px !important;
+  max-height: 64px !important;
   padding: 6px 0 !important;
   box-shadow: none !important;
+  box-sizing: border-box !important;
 }
 
 .navbar-brand {
@@ -527,7 +616,7 @@ table, .table {
 .challenge-button .challenge-inner span {
   color: var(--brand-green-bright) !important;
   font-family: 'DM Mono', monospace !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   font-size: 0.95rem !important;
 }
 
