@@ -34,6 +34,7 @@ SQLI_CHALLENGES = [
             "<p><strong>Target Service:</strong> <a href=\"http://flagfallctf.duckdns.org:5008\" target=\"_blank\"><code>http://flagfallctf.duckdns.org:5008</code></a></p>"
         ),
         "flags": [
+            "flagfall{sql1_un54f3_qu3ry_byp4ss_2026}",
             "flag{sql1_un54f3_qu3ry_byp4ss_2026}",
             "CTF{sql1_un54f3_qu3ry_byp4ss_2026}"
         ],
@@ -113,3 +114,4 @@ def setup_challenges():
 
 if __name__ == "__main__":
     setup_challenges()
+

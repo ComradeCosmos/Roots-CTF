@@ -21,6 +21,7 @@ type: standard
 state: visible
 
 flags:
+  - "flagfall{archivist}"
   - "flag{archivist}"
 
 tags: []

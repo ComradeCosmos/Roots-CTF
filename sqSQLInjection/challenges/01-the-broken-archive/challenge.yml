@@ -13,6 +13,7 @@ type: standard
 state: visible
 
 flags:
+  - "flagfall{sql1_un54f3_qu3ry_byp4ss_2026}"
   - "flag{sql1_un54f3_qu3ry_byp4ss_2026}"
   - "CTF{sql1_un54f3_qu3ry_byp4ss_2026}"
 
@@ -27,3 +28,4 @@ hints:
     cost: 20
 
 files: []
+

@@ -19,6 +19,7 @@ type: standard
 state: visible
 
 flags:
+  - "flagfall{secrets_of_the_first_scribes}"
   - "flag{secrets_of_the_first_scribes}"
 
 tags: []

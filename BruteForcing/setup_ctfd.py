@@ -38,7 +38,7 @@ BRUTE_CHALLENGES = [
             "<hr>"
             "<p><strong>Target Service:</strong> <a href=\"http://flagfallctf.duckdns.org:5004\" target=\"_blank\"><code>http://flagfallctf.duckdns.org:5004</code></a></p>"
         ),
-        "flags": ["flag{the_obvious_door_unlocked}"],
+        "flags": ["flagfall{the_obvious_door_unlocked}", "flag{the_obvious_door_unlocked}"],
         "tags": ["web", "brute-force"],
         "hints": [
             {"content": "Think about what path an administrator would use to log into a web service.", "cost": 0},
@@ -61,7 +61,7 @@ BRUTE_CHALLENGES = [
             "<p><strong>Target Service:</strong> <a href=\"http://flagfallctf.duckdns.org:5005\" target=\"_blank\"><code>http://flagfallctf.duckdns.org:5005</code></a></p>"
             "<p><strong>Attachment:</strong> Download <code>wordlist.txt</code> below.</p>"
         ),
-        "flags": ["flag{builders_vault_discovered}"],
+        "flags": ["flagfall{builders_vault_discovered}", "flag{builders_vault_discovered}"],
         "tags": ["web", "brute-force"],
         "hints": [
             {"content": "Use gobuster with the attached wordlist: gobuster dir -u http://flagfallctf.duckdns.org:5005 -w wordlist.txt", "cost": 0},
@@ -84,7 +84,7 @@ BRUTE_CHALLENGES = [
             "<p><strong>Target Service:</strong> <a href=\"http://flagfallctf.duckdns.org:5006\" target=\"_blank\"><code>http://flagfallctf.duckdns.org:5006</code></a></p>"
             "<p><strong>Attachment:</strong> Download <code>common.txt</code> below.</p>"
         ),
-        "flags": ["flag{forgotten_settlement_backup_recovered}"],
+        "flags": ["flagfall{forgotten_settlement_backup_recovered}", "flag{forgotten_settlement_backup_recovered}"],
         "tags": ["web", "brute-force"],
         "hints": [
             {"content": "Common backup folder names include backup, backups, bak, or archive. Use the attached common.txt wordlist.", "cost": 0},
@@ -107,7 +107,7 @@ BRUTE_CHALLENGES = [
             "<p><strong>Target Service:</strong> <a href=\"http://flagfallctf.duckdns.org:5007\" target=\"_blank\"><code>http://flagfallctf.duckdns.org:5007</code></a></p>"
             "<p><strong>Attachment:</strong> Download <code>extensions.txt</code> below.</p>"
         ),
-        "flags": ["flag{lost_ledger_extension_uncovered}"],
+        "flags": ["flagfall{lost_ledger_extension_uncovered}", "flag{lost_ledger_extension_uncovered}"],
         "tags": ["web", "brute-force"],
         "hints": [
             {"content": "Use ffuf or gobuster to fuzz the extension: ffuf -u http://flagfallctf.duckdns.org:5007/ledger.FUZZ -w extensions.txt", "cost": 0},

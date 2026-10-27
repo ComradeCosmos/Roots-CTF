@@ -16,6 +16,7 @@ type: standard
 state: visible
 
 flags:
+  - "flagfall{forgotten_settlement_backup_recovered}"
   - "flag{forgotten_settlement_backup_recovered}"
 
 tags:

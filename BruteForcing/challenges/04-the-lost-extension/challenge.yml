@@ -16,6 +16,7 @@ type: standard
 state: visible
 
 flags:
+  - "flagfall{lost_ledger_extension_uncovered}"
   - "flag{lost_ledger_extension_uncovered}"
 
 tags:

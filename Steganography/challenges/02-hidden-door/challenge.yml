@@ -23,6 +23,7 @@ type: standard
 state: visible
 
 flags:
+  - "flagfall{secrets_behind_the_wall}"
   - "flag{secrets_behind_the_wall}"
 
 tags: []

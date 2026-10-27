@@ -16,6 +16,7 @@ type: standard
 state: visible
 
 flags:
+  - "flagfall{builders_vault_discovered}"
   - "flag{builders_vault_discovered}"
 
 tags:
