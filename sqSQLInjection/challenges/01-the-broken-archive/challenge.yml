@@ -1,0 +1,29 @@
+name: "The Broken Archive"
+author: "Roots CTF"
+category: "SQL Injection"
+description: >
+  In the late digital age, automated storage facilities known as CyberVaults safeguarded critical municipal archives. Following an infrastructure migration, operators reported authentication anomalies and database syntax faults within the legacy gateway.
+
+  Investigate the archive system logs, discover the relocated administration gateway, and exploit the vulnerable database query to bypass authentication and recover the Archon Master Flag from Sector ARC-999.
+
+  ---
+  **Target Service:** [http://flagfallctf.duckdns.org:5008](http://flagfallctf.duckdns.org:5008)
+value: 150
+type: standard
+state: visible
+
+flags:
+  - "flag{sql1_un54f3_qu3ry_byp4ss_2026}"
+  - "CTF{sql1_un54f3_qu3ry_byp4ss_2026}"
+
+tags:
+  - "web"
+  - "sql-injection"
+
+hints:
+  - content: "Review the system audit logs on the /investigate page to locate the relocated login path."
+    cost: 0
+  - content: "The login query uses string concatenation: SELECT * FROM users WHERE username = '...' AND password = '...'. Use an SQL injection tautology like ' OR '1'='1' -- in the username field."
+    cost: 20
+
+files: []
