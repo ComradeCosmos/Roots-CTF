@@ -1,6 +1,6 @@
 const express = require('express');
 const app = express();
-const PORT = 3004;
+const PORT = process.env.PORT || 5012;
 
 app.use(express.json());
 
@@ -46,7 +46,7 @@ app.get('/', (req, res) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Era II: High Council Sanctum</title>
+        <title>High Council Sanctum</title>
         <style>
             * { box-sizing: border-box; }
             body { 
@@ -204,7 +204,7 @@ app.get('/', (req, res) => {
 
         <!-- MAIN CARD -->
         <div class="card">
-            <span class="badge">🏛️ Era II Governance Network</span>
+            <span class="badge">🏛️ High Council Governance Network</span>
             <h2>High Council Sanctum</h2>
             
             <div class="story-box">
@@ -220,7 +220,7 @@ app.get('/', (req, res) => {
             ${isArchon ? `
                 <div class="flag-box">
                     🏛️ ARCHON ACCESS GRANTED<br><br>
-                    FLAG: CTF{b4s3n_c00k13_t4mp3r1ng_p3rv1l3g3_2026}
+                    FLAG: flagfall{b4s3n_c00k13_t4mp3r1ng_p3rv1l3g3_2026}
                 </div>
             ` : `
                 <div class="lock-box">

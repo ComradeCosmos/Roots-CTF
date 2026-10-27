@@ -1,0 +1,31 @@
+name: "High Council Sanctum"
+author: "Roots CTF"
+category: "Privilege Escalation"
+description: >
+  Deep within the settlement lies the High Council Sanctum, where executive directives are locked behind automated access gates. The entry system checks an active session token cookie to determine whether a visitor holds citizen or Archon authority.
+
+  Inspect your active browser session cookie (`session_token`), decode the client-side session payload, tamper with your assigned role to claim Archon status, and refresh the chamber to unlock the high council flag.
+
+  ---
+  **Target Service:** [http://flagfallctf.duckdns.org:5012](http://flagfallctf.duckdns.org:5012)
+value: 150
+type: standard
+state: visible
+
+flags:
+  - "flagfall{b4s3n_c00k13_t4mp3r1ng_p3rv1l3g3_2026}"
+  - "flag{b4s3n_c00k13_t4mp3r1ng_p3rv1l3g3_2026}"
+  - "CTF{b4s3n_c00k13_t4mp3r1ng_p3rv1l3g3_2026}"
+
+tags:
+  - "web"
+  - "privilege-escalation"
+  - "cookie-tampering"
+
+hints:
+  - content: "Open your browser's Developer Tools (Application / Storage tab) and inspect the `session_token` cookie."
+    cost: 0
+  - content: "The cookie is a Base64-encoded JSON string: `{\"user\":\"Settler_104\",\"role\":\"Citizen\"}`. Decode it, change your role to `Archon`, re-encode it in Base64, and update your cookie."
+    cost: 20
+
+files: []

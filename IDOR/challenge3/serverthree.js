@@ -1,12 +1,12 @@
 const express = require('express');
 const app = express();
-const PORT = 3003;
+const PORT = process.env.PORT || 5011;
 
 app.use(express.json());
 
 // Simulated File Storage
 const archiveFiles = {
-    "public_blueprint.txt": `=== CIVILIZATION ARCHIVES: ERA II ===
+    "public_blueprint.txt": `=== CIVILIZATION ARCHIVES: SETTLEMENT ERA ===
 Status: Public Record
 Title: Settlement Water Mill Schematic
 Author: Archon Scribe
@@ -14,13 +14,13 @@ Author: Archon Scribe
 SECURITY NOTICE:
 All public files are logged under standard naming conventions.
 
-FLAG: CTF{n3v3r_g0nn4_g1v3_y0u_up_2026}`,
+FLAG: flagfall{n3v3r_g0nn4_g1v3_y0u_up_2026}`,
 
-    "classified_blueprint.txt": `=== CIVILIZATION ARCHIVES: ERA II ===
+    "classified_blueprint.txt": `=== CIVILIZATION ARCHIVES: SETTLEMENT ERA ===
 Status: TOP SECRET / ARCHON EYES ONLY
 Title: Real Settlement Defense Plan
 
-FLAG: CTF{d1r3ct0ry_tr4v3rs4l_f1l3_l34k_2026}`
+FLAG: flagfall{d1r3ct0ry_tr4v3rs4l_f1l3_l34k_2026}`
 };
 
 // 1. FRONTEND UI & PRANK MODAL
@@ -31,7 +31,7 @@ app.get('/', (req, res) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Era II: Blueprint Vault</title>
+        <title>The Blueprint Vault</title>
         <style>
             * { box-sizing: border-box; }
             body { 
@@ -282,7 +282,7 @@ app.get('/', (req, res) => {
 
         <!-- MAIN CARD -->
         <div class="card">
-            <span class="badge">📂 Era II Archive Vault</span>
+            <span class="badge">📂 Blueprint Vault</span>
             <h2>Blueprint Vault</h2>
             
             <div class="story-box">
@@ -328,10 +328,10 @@ app.get('/', (req, res) => {
             function verifyFlag() {
                 const flag = document.getElementById('flagInput').value.trim();
                 
-                if (flag === "CTF{n3v3r_g0nn4_g1v3_y0u_up_2026}") {
+                if (flag === "flagfall{n3v3r_g0nn4_g1v3_y0u_up_2026}") {
                     // Trigger the meme modal popup!
                     document.getElementById('prankModal').style.display = 'flex';
-                } else if (flag === "CTF{d1r3ct0ry_tr4v3rs4l_f1l3_l34k_2026}") {
+                } else if (flag === "flagfall{d1r3ct0ry_tr4v3rs4l_f1l3_l34k_2026}") {
                     alert("🎉 CONGRATULATIONS! You solved the challenge!");
                 } else {
                     alert("❌ Incorrect flag. Try again!");

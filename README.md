@@ -12,11 +12,13 @@ FlagFall weaves an overarching historical narrative spanning the development of 
 - **Live Scoreboard**: [https://flagfallctf.duckdns.org/scoreboard](https://flagfallctf.duckdns.org/scoreboard)
 - **Brute Forcing Landing Portal**: `http://flagfallctf.duckdns.org:5003`
 - **SQL Injection Challenge Service**: `http://flagfallctf.duckdns.org:5008`
+- **IDOR Target Services**: `http://flagfallctf.duckdns.org:5009`, `:5010`, `:5011`
+- **Privilege Escalation Service**: `http://flagfallctf.duckdns.org:5012`
 - **Flag Format**: `flagfall{<flag_content>}`
 
 ---
 
-## 📊 Challenge Matrix (17 Challenges • 2,400 Total Points)
+## 📊 Challenge Matrix (21 Challenges • 2,900 Total Points)
 
 | # | Category | Challenge Name | Points | Type / Delivery | Technique / Description |
 |:---:|:---|:---|:---:|:---|:---|
@@ -36,7 +38,11 @@ FlagFall weaves an overarching historical narrative spanning the development of 
 | **14** | Brute Forcing | **The Builder's Dictionary** | 150 | Live Web Service (`:5005`) | Directory discovery using target-specific architectural wordlists |
 | **15** | Brute Forcing | **The Forgotten Backup** | 150 | Live Web Service (`:5006`) | Unprotected backup directory and archive artifact identification |
 | **16** | Brute Forcing | **The Lost Extension** | 175 | Live Web Service (`:5007`) | Known-stem file discovery using extension fuzzing (`/ledger.EXT`) |
-| **17** | SQL Injection | **The Broken Archive** | 250 | Live Web Service (`:5008`) | Auth bypass via SQLi (`' OR '1'='1' --`) to extract Level 5 record `ARC-999` |
+| **17** | SQL Injection | **The Broken Archive** | 150 | Live Web Service (`:5008`) | Auth bypass via SQLi (`' OR '1'='1' --`) to extract Level 5 record `ARC-999` |
+| **18** | IDOR | **The Land Registry** | 100 | Live Web Service (`:5009`) | Mass assignment exploitation via JSON body merge (`/api/claim-plot`) |
+| **19** | IDOR | **The Lost Directives** | 150 | Live Web Service (`:5010`) | UUID enumeration via debug comments in frontend scripts (`/js/app.js`) |
+| **20** | IDOR | **The Blueprint Vault** | 150 | Live Web Service (`:5011`) | File download parameter tampering to extract confidential schematics |
+| **21** | Privilege Escalation | **High Council Sanctum** | 150 | Live Web Service (`:5012`) | Base64 cookie tampering & role forgery (`session_token`) |
 
 ---
 
@@ -172,6 +178,12 @@ sudo systemctl status bruteforce-challenges.service
 
 # SQL Injection Target Service (port 5008)
 sudo systemctl status sqlinjection-challenge.service
+
+# IDOR Target Cluster (ports 5009, 5010, 5011)
+sudo systemctl status idor-challenges.service
+
+# Privilege Escalation Target Service (port 5012)
+sudo systemctl status privesc-challenges.service
 ```
 
 ### Firewall & Port Configuration
@@ -179,13 +191,17 @@ sudo systemctl status sqlinjection-challenge.service
 The target challenge services listen directly on public TCP ports:
 - `80`, `443` — CTFd Web Platform (Nginx Reverse Proxy)
 - `5003` — Brute Forcing Landing Portal & Wordlist Server
-- `5004` — Challenge 1: The Obvious Door
-- `5005` — Challenge 2: The Builder's Dictionary
-- `5006` — Challenge 3: The Forgotten Backup
-- `5007` — Challenge 4: The Lost Extension
-- `5008` — Challenge 5: The Broken Archive (SQL Injection)
+- `5004` — Challenge: The Obvious Door
+- `5005` — Challenge: The Builder's Dictionary
+- `5006` — Challenge: The Forgotten Backup
+- `5007` — Challenge: The Lost Extension
+- `5008` — Challenge: The Broken Archive (SQL Injection)
+- `5009` — Challenge: The Land Registry (IDOR)
+- `5010` — Challenge: The Lost Directives (IDOR)
+- `5011` — Challenge: The Blueprint Vault (IDOR)
+- `5012` — Challenge: High Council Sanctum (Privilege Escalation)
 
-Ensure the Oracle Cloud **VCN Ingress Security Rules** permit TCP traffic on ports `80`, `443`, and `5003-5008`.
+Ensure the Oracle Cloud **VCN Ingress Security Rules** permit TCP traffic on ports `80`, `443`, and `5003-5012`.
 
 ---
 

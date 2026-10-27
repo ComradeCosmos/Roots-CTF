@@ -1,6 +1,6 @@
 const express = require('express');
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 5009;
 
 app.use(express.json());
 
@@ -13,7 +13,7 @@ app.get('/', (req, res) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Era II: Settlement Land Registry</title>
+        <title>The Land Registry</title>
         <style>
             * { box-sizing: border-box; }
             body { 
@@ -176,7 +176,7 @@ app.get('/', (req, res) => {
 
         <!-- MAIN CARD -->
         <div class="card">
-            <span class="badge">🏛️ Era II Governance Network</span>
+            <span class="badge">🏛️ Settlement Governance Network</span>
             <h2>Land Registry Vault</h2>
             
             <div class="story-box">
@@ -243,7 +243,7 @@ app.post('/api/claim-plot', (req, res) => {
         return res.json({
             status: "Success",
             message: `Plot '${plotRecord.plotName}' granted under Council Authority! Access elevated.`,
-            flag: "CTF{m4ss_4ss1gnm3nt_c0unc1l_cl41m_2026}"
+            flag: "flagfall{m4ss_4ss1gnm3nt_c0unc1l_cl41m_2026}"
         });
     }
 
@@ -254,5 +254,5 @@ app.post('/api/claim-plot', (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`[+] Era II Challenge server running on http://localhost:${PORT}`);
+    console.log(`[+] The Land Registry server running on http://localhost:${PORT}`);
 });

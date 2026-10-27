@@ -1,6 +1,6 @@
 const express = require('express');
 const app = express();
-const PORT = 3002;
+const PORT = process.env.PORT || 5010;
 
 app.use(express.json());
 
@@ -14,7 +14,7 @@ const database = {
     "archon_7710a-f9e8-2d1c": {
         role: "Archon",
         username: "High_Council_Archon",
-        record: "CLASSIFIED COUNCIL DIRECTIVE: CTF{uu1d_l34k_j5_r3c0n_2026}"
+        record: "CLASSIFIED COUNCIL DIRECTIVE: flagfall{uu1d_l34k_j5_r3c0n_2026}"
     }
 };
 
@@ -26,7 +26,7 @@ app.get('/', (req, res) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Era II: Settlement Archives</title>
+        <title>The Lost Directives</title>
         <style>
             * { box-sizing: border-box; }
             body { 
@@ -193,7 +193,7 @@ app.get('/', (req, res) => {
 
         <!-- MAIN CARD -->
         <div class="card">
-            <span class="badge">📜 Era II Records Vault</span>
+            <span class="badge">📜 Settlement Records Vault</span>
             <h2>Civilization Archives</h2>
             
             <div class="story-box">

@@ -1,0 +1,31 @@
+name: "The Blueprint Vault"
+author: "Roots CTF"
+category: "IDOR"
+description: >
+  The master architect stores municipal schematics and classified settlement defense plans in an automated document vault. While public water mill schematics are available for download, restricted blueprints are hidden under confidential naming conventions.
+
+  Analyze the file download mechanism (`/download?file=...`) to bypass the public schematic download and retrieve the restricted defense plan (`classified_blueprint.txt`) to extract the authentic flag.
+
+  ---
+  **Target Service:** [http://flagfallctf.duckdns.org:5011](http://flagfallctf.duckdns.org:5011)
+value: 150
+type: standard
+state: visible
+
+flags:
+  - "flagfall{d1r3ct0ry_tr4v3rs4l_f1l3_l34k_2026}"
+  - "flag{d1r3ct0ry_tr4v3rs4l_f1l3_l34k_2026}"
+  - "CTF{d1r3ct0ry_tr4v3rs4l_f1l3_l34k_2026}"
+
+tags:
+  - "web"
+  - "idor"
+  - "path-traversal"
+
+hints:
+  - content: "Notice the `file` query parameter in the download link: `/download?file=public_blueprint.txt`."
+    cost: 0
+  - content: "Public documents use the prefix `public_`. What happens if you request `classified_blueprint.txt`?"
+    cost: 20
+
+files: []

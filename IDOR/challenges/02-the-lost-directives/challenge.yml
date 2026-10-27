@@ -1,0 +1,31 @@
+name: "The Lost Directives"
+author: "Roots CTF"
+category: "IDOR"
+description: >
+  The civilization's historical archive stores citizen logs and secret Archon directives indexed by unique record identifiers. Scribes believed standard citizens could never guess the randomized UUID keys securing high council directives.
+
+  Examine the archive application's client assets to discover a leaked internal Archon identifier, then query the archive endpoint (`/api/archive?uuid=...`) to retrieve the classified directive and recover the flag.
+
+  ---
+  **Target Service:** [http://flagfallctf.duckdns.org:5010](http://flagfallctf.duckdns.org:5010)
+value: 150
+type: standard
+state: visible
+
+flags:
+  - "flagfall{uu1d_l34k_j5_r3c0n_2026}"
+  - "flag{uu1d_l34k_j5_r3c0n_2026}"
+  - "CTF{uu1d_l34k_j5_r3c0n_2026}"
+
+tags:
+  - "web"
+  - "idor"
+  - "recon"
+
+hints:
+  - content: "Inspect the frontend source code and loaded scripts (such as `/js/app.js`) for lingering developer comments or test credentials."
+    cost: 0
+  - content: "The script reveals the debug Archon UUID: `archon_7710a-f9e8-2d1c`. Query the archive with this identifier to view the classified record."
+    cost: 20
+
+files: []
