@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Importer script for OSINT Challenges into CTFd
-Uses CTFd models and application context to directly populate database and file attachments.
+Synchronized directly from CTFd platform state.
 """
 import os
 import sys
@@ -27,16 +27,13 @@ except ImportError:
 
 CHALLENGES = [
     {
-        "name": "The Nexus Breakout (NexusVibe OSINT)",
+        "name": "The Nexus Breakout",
         "category": "OSINT",
         "description": (
             "A stealthy AI/tech startup named **NexusVibe** recently went offline overnight, and its elusive founder has vanished. "
             "Rumors are swirling across underground channels that their developer recovery scheme was accidentally exposed through their public digital footprint.\n\n"
             "Word on the underground forum is that the recovery credentials to their internal developer dashboard are hidden across their public social media presence. "
-            "Can you piece together the breadcrumbs, track down their official Instagram page, and breach the developer portal to retrieve the company's ultimate secret?\n\n"
-            "---\n"
-            "**Target Service / Developer Portal:** [http://flagfallctf.duckdns.org:5014](http://flagfallctf.duckdns.org:5014)\n"
-            "*(Reconnaissance Note: Inspect the portal carefully for hints and trails pointing toward the startup's public social footprint.)*"
+            "Can you piece together the breadcrumbs, track down their official Instagram page, and breach the developer portal to retrieve the company's ultimate secret?"
         ),
         "value": 150,
         "type": "standard",
@@ -59,15 +56,12 @@ CHALLENGES = [
         ]
     },
     {
-        "name": "The Royal Hearth (Geo-OSINT)",
+        "name": "The Royal Hearth",
         "category": "OSINT",
         "description": (
             "Since the earliest dawns of human civilization, communities have gathered around the glowing embers of charcoal hearths—sharing bread, roasting meats, and forging unbreakable alliances over the fire. As tribal fire pits evolved through millennia into bustling city bazaars, the sacred ritual of the communal feast never died.\n\n"
             "Even in modern cyber enclaves, when midnight strikes and screens go dark, exhausted operatives leave their terminals behind to embark on a sacred culinary pilgrimage. Rumor has it that local developers and university hackers frequent a legendary roadside kitchen renowned for its fiery charcoal hearth, rich Mughlai feasts, and midnight tandoori delicacies.\n\n"
-            "An operative on a midnight food run snapped this street-level reconnaissance photo outside their favorite dining sanctuary, but the establishment's signboard has been blurred to protect the operative's drop point!\n\n"
-            "Inspect the surrounding visual cues—the iconic green-and-yellow transport, the neighboring food stalls, and the distant skyline—to track down this royal culinary haven. What is the full name of the blurred restaurant?\n\n"
-            "---\n"
-            "**Flag Format:** `flagfall{restaurant_name}` (lowercase, words separated by underscores, e.g. `flagfall{shahi_sigdi}`)\n\n"
+            "---\n\n"
             "**Attachment:** Download `evidence.png` below."
         ),
         "value": 100,
@@ -83,11 +77,11 @@ CHALLENGES = [
         "tags": ["osint", "geolocation", "geoguessr", "food"],
         "hints": [
             {
-                "content": "Examine the three-wheeler in the foreground and the vendor sign ('JADEJA\\'S') on the far left. Which state and city are known for this style of transport and cuisine?",
+                "content": "Examine the foreground and the vendor sign  on the far left.",
                 "cost": 10
             },
             {
-                "content": "The location is near a prominent technological university in Gandhinagar, Gujarat along the PDPU / Raysan corridor.",
+                "content": "This location is near PDEU / Raysan area.",
                 "cost": 25
             }
         ],
@@ -103,7 +97,7 @@ def setup_challenges():
 
         for ch_data in CHALLENGES:
             print(f"[*] Processing: {ch_data['name']}")
-            chal = Challenges.query.filter_by(name=ch_data["name"]).first()
+            chal = Challenges.query.filter(Challenges.name.like(f"{ch_data['name']}%")).first()
             if not chal:
                 chal = Challenges(
                     name=ch_data["name"],

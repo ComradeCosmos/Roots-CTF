@@ -45,8 +45,8 @@ FlagFall weaves an overarching historical narrative spanning the development of 
 | **20** | IDOR | **The Blueprint Vault** | 150 | Live Web Service (`:5011`) | File download parameter tampering to extract confidential schematics |
 | **21** | Privilege Escalation | **High Council Sanctum** | 150 | Live Web Service (`:5012`) | Base64 cookie tampering & role forgery (`session_token`) |
 | **22** | Privilege Escalation | **Vault Authorization Node** | 175 | Live Web Service (`:5013`) | JWT `alg: "none"` signature bypass (`jwt_session`) |
-| **23** | OSINT | **The Nexus Breakout (NexusVibe OSINT)** | 150 | Live Web Service (`:5014`) | Reconnaissance across startup social footprint (@nexusvibe.ai) to recover root credentials |
-| **24** | OSINT | **The Royal Hearth (Geo-OSINT)** | 100 | Downloadable Artifact | Geolocation and environmental visual intelligence to identify a blurred establishment |
+| **23** | OSINT | **The Nexus Breakout** | 150 | Live Web Service (`:5014`) | Reconnaissance across startup social footprint (@nexusvibe.ai) to recover root credentials |
+| **24** | OSINT | **The Royal Hearth** | 100 | Downloadable Artifact | Geolocation and environmental visual intelligence to identify a blurred establishment |
 
 ---
 

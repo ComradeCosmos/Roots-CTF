@@ -1,14 +1,10 @@
-name: "The Nexus Breakout (NexusVibe OSINT)"
+name: "The Nexus Breakout"
 author: "Roots CTF"
 category: "OSINT"
 description: >
   A stealthy AI/tech startup named **NexusVibe** recently went offline overnight, and its elusive founder has vanished. Rumors are swirling across underground channels that their developer recovery scheme was accidentally exposed through their public digital footprint.
 
   Word on the underground forum is that the recovery credentials to their internal developer dashboard are hidden across their public social media presence. Can you piece together the breadcrumbs, track down their official Instagram page, and breach the developer portal to retrieve the company's ultimate secret?
-
-  ---
-  **Target Service / Developer Portal:** [http://flagfallctf.duckdns.org:5014](http://flagfallctf.duckdns.org:5014)  
-  *(Reconnaissance Note: Inspect the portal carefully for hints and trails pointing toward the startup's public social footprint.)*
 value: 150
 type: standard
 state: visible

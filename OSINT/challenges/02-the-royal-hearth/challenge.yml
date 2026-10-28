@@ -1,4 +1,4 @@
-name: "The Royal Hearth (Geo-OSINT)"
+name: "The Royal Hearth"
 author: "Roots CTF"
 category: "OSINT"
 description: >
@@ -6,12 +6,9 @@ description: >
 
   Even in modern cyber enclaves, when midnight strikes and screens go dark, exhausted operatives leave their terminals behind to embark on a sacred culinary pilgrimage. Rumor has it that local developers and university hackers frequent a legendary roadside kitchen renowned for its fiery charcoal hearth, rich Mughlai feasts, and midnight tandoori delicacies.
 
-  An operative on a midnight food run snapped this street-level reconnaissance photo outside their favorite dining sanctuary, but the establishment's signboard has been blurred to protect the operative's drop point!
-
-  Inspect the surrounding visual cues—the iconic green-and-yellow transport, the neighboring food stalls, and the distant skyline—to track down this royal culinary haven. What is the full name of the blurred restaurant?
-
   ---
-  **Flag Format:** `flagfall{restaurant_name}` (lowercase, words separated by underscores, e.g. `flagfall{shahi_sigdi}`)
+
+  **Attachment:** Download `evidence.png` below.
 value: 100
 type: standard
 state: visible
@@ -30,9 +27,9 @@ tags:
   - "food"
 
 hints:
-  - content: "Examine the three-wheeler in the foreground and the vendor sign ('JADEJA'S') on the far left. Which state and city are known for this style of transport and cuisine?"
+  - content: "Examine the foreground and the vendor sign  on the far left."
     cost: 10
-  - content: "The location is near a prominent technological university in Gandhinagar, Gujarat along the PDPU / Raysan corridor."
+  - content: "This location is near PDEU / Raysan area."
     cost: 25
 
 files:
