@@ -14,7 +14,7 @@ Modern CTFs suffer from contestants copy-pasting challenge prompts into ChatGPT,
 |---|---|---|
 | **Non-Standard Prime Moduli & Base37** (`a-z0-9_`, $m=37$) | LLMs assume standard 26-letter English alphabet; fail modular arithmetic with symbols and digits. | Simple 5-line Python loop with `ALPHABET.index(c)`. |
 | **Stateful Autokey Feedback** | LLMs cannot maintain a dynamic keystream where each decrypted plaintext character becomes future key bytes. | Standard sequential decryption loop in Python. |
-| **Recurrence Relations / PRNGs (LCG)** | LLMs cannot mentally compute bitwise operations and modulo-256 state transitions across 32 bytes without hallucinating. | Brute-forcing all 256 possible seeds ($0 \le S_0 \le 255$) takes $< 1$ ms in Python. |
+| **Recurrence Relations / PRNGs (LCG)** | LLMs cannot mentally compute bitwise operations and modulo-256 state transitions across 32 bytes without hallucinating. | Brute-forcing all 256 possible seeds ($0 \le S_0 \le 255$) takes under 1 ms in Python. |
 | **Anti-Memorization (Novel Scenarios)** | AI web-search and training memory cannot find the plaintexts because they were freshly authored for this track. | Classic known-prefix crib dragging (`OPERATION CIPHERFALL: `) immediately yields the key. |
 | **Cryptographic Hash Functions (SHA-256 KDF)** | LLMs cannot compute SHA-256 digest bytes in zero-shot text completion. | Built-in `hashlib.sha256(str(S).encode()).digest()`. |
 | **Big-Integer Exact Discriminants** | LLMs hallucinate precision when computing integer square roots of 512-bit numbers ($\sqrt{S^2 - 4N}$). | Pure 3-line high-school quadratic formula with Python's built-in `math.isqrt`. |
@@ -83,7 +83,7 @@ This section provides the full mathematical specification for all challenges, de
 
 ---
 
-### Challenge 03: Civilization: The Granary Ledger (Affine-37)
+### Challenge 03: The Granary Ledger (Affine-37)
 - **Alphabet ($A$):** `abcdefghijklmnopqrstuvwxyz0123456789_`
 - **Modulus ($m$):** $37$ (Prime number)
 - **Multiplier Key ($a$):** $a = 11$ ($\gcd(11, 37) = 1$)
@@ -112,7 +112,7 @@ This section provides the full mathematical specification for all challenges, de
 
 ---
 
-### Challenge 05: Civilization: The Transatlantic Cable (OTP Key Reuse)
+### Challenge 05: The Transatlantic Cable (OTP Key Reuse)
 - **Known Protocol Header:** `"OPERATION CIPHERFALL: "` (22 bytes)
 - **Message 1 ($P_1$):** `"OPERATION CIPHERFALL: AGENT VANCE ESCAPED VIA SECTOR 04!"` (56 bytes)
 - **Message 2 ($P_2$):** `"COMMAND CONFIRMED: LOCK DOWN ALL PERIMETER AIRLOCK GATE!"` (56 bytes)
@@ -142,7 +142,7 @@ This section provides the full mathematical specification for all challenges, de
 
 ---
 
-### Challenge 07: Civilization: The Digital Gold Vault (RSA Sum of Primes)
+### Challenge 07: The Digital Gold Vault (RSA Sum of Primes)
 - **Modulus ($N$):**  
   `4500791071531510688079140697614838981415165766485854432963406849723114644459783150792858825530803956365710192774976102022390436576313738093223835732784243`
 - **Prime Sum ($S = p + q$):**  
@@ -184,7 +184,7 @@ This section provides the full mathematical specification for all challenges, de
 Deploy all 8 challenges, descriptions, attachments, tiered hints, point values, and flags in seconds:
 
 1. Log into your CTFd instance as Admin.
-2. Go to **Settings** $\to$ **Access Tokens** and generate an API Token.
+2. Go to **Settings** → **Access Tokens** and generate an API Token.
 3. Run the deployment script from this directory:
    ```bash
    python setup_ctfd.py --url http://<YOUR_CTFD_IP>:8000 --token <YOUR_ACCESS_TOKEN>
@@ -210,7 +210,7 @@ ctf challenge sync
 ---
 
 ### Method 3: CTFd Web Admin Interface (Manual)
-1. Navigate to **Admin Panel** $\to$ **Challenges** $\to$ **New Challenge**.
+1. Navigate to **Admin Panel** → **Challenges** → **New Challenge**.
 2. Select **Standard Challenge**.
 3. Copy **Name**, **Category** (`Cryptography`), **Value**, and **Description** from `challenge.yml`.
 4. Under **Flags**, enter the static flag string.
@@ -220,7 +220,7 @@ ctf challenge sync
 ---
 
 ### Method 4: Bulk CSV Import
-Navigate to **Admin Panel** $\to$ **Config** $\to$ **Backup / Import** and import [`ctfd_challenges.csv`](file:///C:/Users/alkes/.gemini/antigravity-ide/scratch/ctfd-crypto-challenges/ctfd_challenges.csv).
+Navigate to **Admin Panel** → **Config** → **Backup / Import** and import [`ctfd_challenges.csv`](file:///C:/Users/alkes/.gemini/antigravity-ide/scratch/ctfd-crypto-challenges/ctfd_challenges.csv).
 
 ---
 
