@@ -98,11 +98,12 @@ def setup_challenges():
             db.session.commit()
 
             # Refresh Hints
-            Hints.query.filter_by(challenge_id=chal.id).delete()
+            db.session.query(Hints).filter_by(challenge_id=chal.id).delete(synchronize_session=False)
             db.session.commit()
             for h in ch_data.get("hints", []):
                 hint = Hints(
                     challenge_id=chal.id,
+                    type="standard",
                     content=h["content"],
                     cost=h.get("cost", 0)
                 )
