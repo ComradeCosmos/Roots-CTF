@@ -62,12 +62,12 @@ CHALLENGES = [
         "name": "The Royal Hearth (Geo-OSINT)",
         "category": "OSINT",
         "description": (
-            "An anonymous whistleblower transmitted a single ground-level reconnaissance snapshot capturing a covert meeting spot outside an academic enclave. "
-            "Before transmission, field censors redacted the prominent sign above the main entrance.\n\n"
-            "Your task is to identify the location using surrounding environmental visual clues—including the local vehicle model, adjacent vendor signs, and surrounding construction landmarks. "
-            "What is the full name of the redacted establishment?\n\n"
+            "Since the earliest dawns of human civilization, communities have gathered around the glowing embers of charcoal hearths—sharing bread, roasting meats, and forging unbreakable alliances over the fire. As tribal fire pits evolved through millennia into bustling city bazaars, the sacred ritual of the communal feast never died.\n\n"
+            "Even in modern cyber enclaves, when midnight strikes and screens go dark, exhausted operatives leave their terminals behind to embark on a sacred culinary pilgrimage. Rumor has it that local developers and university hackers frequent a legendary roadside kitchen renowned for its fiery charcoal hearth, rich Mughlai feasts, and midnight tandoori delicacies.\n\n"
+            "An operative on a midnight food run snapped this street-level reconnaissance photo outside their favorite dining sanctuary, but Google Street View's privacy algorithm automatically blurred out the establishment's signboard!\n\n"
+            "Inspect the surrounding visual cues—the iconic green-and-yellow transport, the neighboring food stalls, and the distant skyline—to track down this royal culinary haven. What is the full name of the blurred restaurant?\n\n"
             "---\n"
-            "**Flag Format:** `flagfall{establishment_name}` (all lowercase, words separated by underscores, e.g. `flagfall{shahi_sigdi}`)\n\n"
+            "**Flag Format:** `flagfall{restaurant_name}` (lowercase, words separated by underscores, e.g. `flagfall{shahi_sigdi}`)\n\n"
             "**Attachment:** Download `evidence.png` below."
         ),
         "value": 100,
@@ -80,7 +80,7 @@ CHALLENGES = [
             "flag{shahi_sigdi}",
             "flagfall{shahi_sigdi_restaurant}"
         ],
-        "tags": ["osint", "geolocation", "geoguessr"],
+        "tags": ["osint", "geolocation", "geoguessr", "food"],
         "hints": [
             {
                 "content": "Examine the three-wheeler in the foreground and the vendor sign ('JADEJA\\'S') on the far left. Which state and city are known for this style of transport and cuisine?",
@@ -98,7 +98,6 @@ CHALLENGES = [
 def setup_challenges():
     app = create_app()
     with app.app_context():
-        # Locate uploads directory
         uploads_base = os.path.join(app.root_path, "uploads")
         os.makedirs(uploads_base, exist_ok=True)
 
@@ -153,18 +152,17 @@ def setup_challenges():
             db.session.commit()
 
             # Tags
+            Tags.query.filter_by(challenge_id=chal.id).delete()
             for t in ch_data.get("tags", []):
-                existing_tag = Tags.query.filter_by(challenge_id=chal.id, value=t).first()
-                if not existing_tag:
-                    tag = Tags(
-                        challenge_id=chal.id,
-                        value=t
-                    )
-                    db.session.add(tag)
-                    print(f"    [+] Adding tag: {t}")
+                tag = Tags(
+                    challenge_id=chal.id,
+                    value=t
+                )
+                db.session.add(tag)
+                print(f"    [+] Adding tag: {t}")
             db.session.commit()
 
-            # File Attachment (if specified)
+            # File Attachment (always update if modified)
             if "file" in ch_data and os.path.exists(ch_data["file"]):
                 fname = os.path.basename(ch_data["file"])
                 with open(ch_data["file"], "rb") as fp:
@@ -172,23 +170,23 @@ def setup_challenges():
                 file_sha1 = hashlib.sha1(content_bytes).hexdigest()
                 folder_hash = hashlib.md5(content_bytes).hexdigest()
 
-                existing_cf = ChallengeFiles.query.filter_by(challenge_id=chal.id).first()
-                if not existing_cf:
-                    target_dir = os.path.join(uploads_base, folder_hash)
-                    os.makedirs(target_dir, exist_ok=True)
-                    shutil.copyfile(ch_data["file"], os.path.join(target_dir, fname))
-                    db_loc = f"{folder_hash}/{fname}"
-                    cf = ChallengeFiles(
-                        challenge_id=chal.id,
-                        location=db_loc,
-                        type="challenge",
-                        sha1sum=file_sha1
-                    )
-                    db.session.add(cf)
-                    db.session.commit()
-                    print(f"    [+] Attached file: {fname} -> {db_loc}")
-                else:
-                    print(f"    [*] File already attached: {existing_cf.location}")
+                # Clean up existing files
+                ChallengeFiles.query.filter_by(challenge_id=chal.id).delete()
+                db.session.commit()
+
+                target_dir = os.path.join(uploads_base, folder_hash)
+                os.makedirs(target_dir, exist_ok=True)
+                shutil.copyfile(ch_data["file"], os.path.join(target_dir, fname))
+                db_loc = f"{folder_hash}/{fname}"
+                cf = ChallengeFiles(
+                    challenge_id=chal.id,
+                    location=db_loc,
+                    type="challenge",
+                    sha1sum=file_sha1
+                )
+                db.session.add(cf)
+                db.session.commit()
+                print(f"    [+] Attached updated file: {fname} -> {db_loc}")
 
         print("\n[+] OSINT challenges successfully synchronized in CTFd!")
 

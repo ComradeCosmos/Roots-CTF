@@ -2,12 +2,16 @@ name: "The Royal Hearth (Geo-OSINT)"
 author: "Roots CTF"
 category: "OSINT"
 description: >
-  An anonymous whistleblower transmitted a single ground-level reconnaissance snapshot capturing a covert meeting spot outside an academic enclave. Before transmission, field censors redacted the prominent sign above the main entrance.
+  Since the earliest dawns of human civilization, communities have gathered around the glowing embers of charcoal hearths—sharing bread, roasting meats, and forging unbreakable alliances over the fire. As tribal fire pits evolved through millennia into bustling city bazaars, the sacred ritual of the communal feast never died.
 
-  Your task is to identify the location using surrounding environmental visual clues—including the local vehicle model, adjacent vendor signs, and surrounding construction landmarks. What is the full name of the redacted establishment?
+  Even in modern cyber enclaves, when midnight strikes and screens go dark, exhausted operatives leave their terminals behind to embark on a sacred culinary pilgrimage. Rumor has it that local developers and university hackers frequent a legendary roadside kitchen renowned for its fiery charcoal hearth, rich Mughlai feasts, and midnight tandoori delicacies.
+
+  An operative on a midnight food run snapped this street-level reconnaissance photo outside their favorite dining sanctuary, but Google Street View's privacy algorithm automatically blurred out the establishment's signboard!
+
+  Inspect the surrounding visual cues—the iconic green-and-yellow transport, the neighboring food stalls, and the distant skyline—to track down this royal culinary haven. What is the full name of the blurred restaurant?
 
   ---
-  **Flag Format:** `flagfall{establishment_name}` (all lowercase, words separated by underscores, e.g. `flagfall{shahi_sigdi}`)
+  **Flag Format:** `flagfall{restaurant_name}` (lowercase, words separated by underscores, e.g. `flagfall{shahi_sigdi}`)
 value: 100
 type: standard
 state: visible
@@ -23,6 +27,7 @@ tags:
   - "osint"
   - "geolocation"
   - "geoguessr"
+  - "food"
 
 hints:
   - content: "Examine the three-wheeler in the foreground and the vendor sign ('JADEJA'S') on the far left. Which state and city are known for this style of transport and cuisine?"
