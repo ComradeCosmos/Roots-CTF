@@ -153,3 +153,30 @@ PORT=5014 node server.js
 python setup_ctfd.py
 ```
 
+
+
+---
+
+## 💻 Challenge 3: The Phantom Commit (Git Trace)
+
+| Property | Value |
+|---|---|
+| **Challenge Name** | The Phantom Commit |
+| **Category** | OSINT (Open Source Intelligence) |
+| **Difficulty** | Easy – Medium |
+| **Points** | 100 pts |
+| **Target Profile** | [https://github.com/Yashasvi1202](https://github.com/Yashasvi1202) |
+| **Target Repository** | [https://github.com/Yashasvi1202/OSINT](https://github.com/Yashasvi1202/OSINT) |
+| **Target Flag** | lagfall{F0UNd_THE_FL@G_GFhvfywdvGDyajnr} |
+
+### Narrative & Storyline
+Yash, a student developer, was working late into the night building a utility application for a campus project. After finalizing the features, he pushed a major code refactor to his public repository and announced that the tool was ready for deployment. On the surface, the repository appears clean, well-structured, and production-ready.
+
+### Walkthrough & Architecture
+1. **Search Developer Profile**: Navigate to developer profile (https://github.com/Yashasvi1202).
+2. **Locate Target Repository**: Inspect repositories and find OSINT.
+3. **Inspect Repository**: Review repository files (id_password.c, quadratic.c).
+4. **Access Commit History**: Click on 'Commits' or browse git commit log.
+5. **Analyze Deleted / Early Commits**: Inspect commit 77b43d (quadratic.c).
+6. **Retrieve Flag**: Extract the leaked flag comment from line 37:
+   lagfall{F0UNd_THE_FL@G_GFhvfywdvGDyajnr}

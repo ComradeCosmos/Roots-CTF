@@ -1,0 +1,30 @@
+name: "The Phantom Commit"
+author: "Roots CTF"
+category: "OSINT"
+description: >
+  Yash, a student developer, was working late into the night building a utility application for a campus project. After finalizing the features, he pushed a major code refactor to his public repository and announced that the tool was ready for deployment. On the surface, the repository appears clean, well-structured, and production-ready.
+
+  However, in the world of version control, nothing is truly erased. Can you trace the developer's digital footprint across GitHub, investigate the project's commit history, and uncover the secret that was accidentally pushed?
+
+  ---
+
+  **Developer Profile:** [https://github.com/Yashasvi1202](https://github.com/Yashasvi1202)
+value: 100
+type: standard
+state: visible
+
+flags:
+  - "flagfall{F0UNd_THE_FL@G_GFhvfywdvGDyajnr}"
+  - "flag{F0UNd_THE_FL@G_GFhvfywdvGDyajnr}"
+
+tags:
+  - "osint"
+  - "git"
+  - "github"
+  - "reconnaissance"
+
+hints:
+  - content: "Locate the target repository ('OSINT') under Yash's GitHub profile."
+    cost: 10
+  - content: "Check the commit history of the repository and view the diff of the early commits to spot the leaked flag."
+    cost: 25
