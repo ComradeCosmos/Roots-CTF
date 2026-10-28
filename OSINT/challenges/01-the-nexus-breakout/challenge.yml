@@ -1,0 +1,34 @@
+name: "The Nexus Breakout (NexusVibe OSINT)"
+author: "Roots CTF"
+category: "OSINT"
+description: >
+  A stealthy AI/tech startup named **NexusVibe** recently went offline overnight, and its elusive founder has vanished. Rumors are swirling that they were either breached or leaked proprietary source code before shutting down.
+
+  Word on the underground forum is that recovery credentials to their internal developer dashboard are hidden in plain sight across their public digital footprint. Can you piece together the breadcrumbs, access their developer portal, and retrieve the company's ultimate secret?
+
+  ---
+  **Target Service / Developer Portal:** [http://flagfallctf.duckdns.org:5014](http://flagfallctf.duckdns.org:5014)  
+  **Public Intelligence Dossier:** [http://flagfallctf.duckdns.org:5014/archive](http://flagfallctf.duckdns.org:5014/archive) (or search for `@nexusvibe_tech`)
+value: 150
+type: standard
+state: visible
+
+flags:
+  - "flagfall{N3xuS_V1b3_0s1n7_m4573r}"
+  - "flag{N3xuS_V1b3_0s1n7_m4573r}"
+  - "CTF{N3xuS_V1b3_0s1n7_m4573r}"
+
+tags:
+  - "osint"
+  - "recon"
+  - "social-engineering"
+
+hints:
+  - content: "Check the public footprint of NexusVibe on social media (@nexusvibe_tech) or visit the archived dossier link at the bottom of the portal."
+    cost: 0
+  - content: "Inspect Post #5 on their feed. Look closely at the caption and infographic details regarding the founding year and their internal password policy."
+    cost: 20
+  - content: "Username is `founder@nexusvibe.ai`. The password policy states `vibe_<founding_year>!`. Since the company was founded in 2024, the recovery key is `vibe_2024!`."
+    cost: 40
+
+files: []

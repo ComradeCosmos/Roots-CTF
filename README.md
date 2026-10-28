@@ -14,11 +14,12 @@ FlagFall weaves an overarching historical narrative spanning the development of 
 - **SQL Injection Challenge Service**: `http://flagfallctf.duckdns.org:5008`
 - **IDOR Target Services**: `http://flagfallctf.duckdns.org:5009`, `:5010`, `:5011`
 - **Privilege Escalation Services**: `http://flagfallctf.duckdns.org:5012`, `:5013`
+- **OSINT Target Service**: `http://flagfallctf.duckdns.org:5014`
 - **Flag Format**: `flagfall{<flag_content>}`
 
 ---
 
-## 📊 Challenge Matrix (22 Challenges • 3,175 Total Points)
+## 📊 Challenge Matrix (23 Challenges • 3,325 Total Points)
 
 | # | Category | Challenge Name | Points | Type / Delivery | Technique / Description |
 |:---:|:---|:---|:---:|:---|:---|
@@ -44,6 +45,7 @@ FlagFall weaves an overarching historical narrative spanning the development of 
 | **20** | IDOR | **The Blueprint Vault** | 150 | Live Web Service (`:5011`) | File download parameter tampering to extract confidential schematics |
 | **21** | Privilege Escalation | **High Council Sanctum** | 150 | Live Web Service (`:5012`) | Base64 cookie tampering & role forgery (`session_token`) |
 | **22** | Privilege Escalation | **Vault Authorization Node** | 175 | Live Web Service (`:5013`) | JWT `alg: "none"` signature bypass (`jwt_session`) |
+| **23** | OSINT | **The Nexus Breakout (NexusVibe OSINT)** | 150 | Live Web Service (`:5014`) | Reconnaissance across startup social footprint (@nexusvibe_tech) to recover root credentials |
 
 ---
 
