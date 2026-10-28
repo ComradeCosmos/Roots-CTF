@@ -4,6 +4,23 @@ const PORT = process.env.PORT || 5013;
 
 app.use(express.json());
 
+// Helper functions for base64url encoding/decoding (compatible across all Node versions)
+function base64urlDecode(str) {
+    if (!str) return '';
+    let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (base64.length % 4) {
+        base64 += '=';
+    }
+    return Buffer.from(base64, 'base64').toString('utf-8');
+}
+
+function base64urlEncode(str) {
+    return Buffer.from(str, 'utf-8').toString('base64')
+        .replace(/=/g, '')
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_');
+}
+
 // Helper function to extract cookie from request
 function getCookie(req, name) {
     const rawCookies = req.headers.cookie;
@@ -18,8 +35,8 @@ app.get('/', (req, res) => {
 
     // Default Token for new visitors (Header: {"alg":"HS256","typ":"JWT"}, Payload: {"user":"Settler_104","role":"Citizen"})
     if (!jwtToken) {
-        const defaultHeader = Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString('base64url');
-        const defaultPayload = Buffer.from(JSON.stringify({ user: "Settler_104", role: "Citizen" })).toString('base64url');
+        const defaultHeader = base64urlEncode(JSON.stringify({ alg: "HS256", typ: "JWT" }));
+        const defaultPayload = base64urlEncode(JSON.stringify({ user: "Settler_104", role: "Citizen" }));
         const dummySignature = "signature_hash_placeholder";
 
         jwtToken = `${defaultHeader}.${defaultPayload}.${dummySignature}`;
@@ -31,8 +48,8 @@ app.get('/', (req, res) => {
     try {
         const parts = jwtToken.split('.');
         if (parts.length >= 2) {
-            const header = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf-8'));
-            const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf-8'));
+            const header = JSON.parse(base64urlDecode(parts[0]));
+            const payload = JSON.parse(base64urlDecode(parts[1]));
 
             // VULNERABILITY: Blindly trusting the header's "alg" property!
             if (header.alg && header.alg.toLowerCase() === 'none') {
