@@ -1,8 +1,12 @@
 {
-  "name": "privilege-escalation-2",
+  "name": "vault-authorization-node",
   "version": "1.0.0",
+  "description": "Roots CTF - Vault Authorization Node (JWT Algorithm None Privilege Escalation)",
   "main": "privesc_stateless_json.js",
+  "scripts": {
+    "start": "node privesc_stateless_json.js"
+  },
   "dependencies": {
-    "express": "^4.18.2"
+    "express": "^4.19.2"
   }
 }

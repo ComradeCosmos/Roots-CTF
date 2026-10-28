@@ -1,6 +1,6 @@
 const express = require('express');
 const app = express();
-const PORT = 3005;
+const PORT = process.env.PORT || 5013;
 
 app.use(express.json());
 
@@ -35,12 +35,17 @@ app.get('/', (req, res) => {
             const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf-8'));
 
             // VULNERABILITY: Blindly trusting the header's "alg" property!
-            if (header.alg === 'none' || header.alg === 'NONE') {
+            if (header.alg && header.alg.toLowerCase() === 'none') {
                 // Accepts token with NO signature verification!
                 sessionData = payload;
             } else if (header.alg === 'HS256') {
-                // Standard verification path
-                sessionData = payload;
+                // Standard verification path: HS256 tokens are signed by the Council server.
+                // Modifying role to Archon under HS256 fails signature verification.
+                if (payload.role && (payload.role === 'Archon' || payload.role === 'Admin')) {
+                    sessionData = { user: payload.user || "Unknown", role: "Unverified_Citizen (Invalid HS256 Signature)" };
+                } else {
+                    sessionData = payload;
+                }
             }
         }
     } catch (e) {
@@ -55,7 +60,7 @@ app.get('/', (req, res) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Era II: Vault Authorization Node</title>
+        <title>Vault Authorization Node</title>
         <style>
             * { box-sizing: border-box; }
             body { 
@@ -71,7 +76,7 @@ app.get('/', (req, res) => {
                 overflow: hidden;
             }
 
-            /* ERA II BLUEPRINT GRID BACKGROUND */
+            /* BLUEPRINT GRID BACKGROUND */
             .bg-blueprint {
                 position: absolute;
                 inset: 0;
@@ -212,7 +217,7 @@ app.get('/', (req, res) => {
 
         <!-- MAIN CARD -->
         <div class="card">
-            <span class="badge">🏛️ Era II Governance Network</span>
+            <span class="badge">🏛️ Governance Network</span>
             <h2>Vault Authorization Node</h2>
 
             <div class="story-box">
@@ -228,7 +233,7 @@ app.get('/', (req, res) => {
             ${isArchon ? `
                 <div class="flag-box">
                     🔓 ARCHON CLEARANCE VERIFIED<br><br>
-                    FLAG: CTF{jwt_n0n3_4lg0r1thm_fl4w_2026}
+                    FLAG: flagfall{jwt_n0n3_4lg0r1thm_fl4w_2026}
                 </div>
             ` : `
                 <div class="lock-box">

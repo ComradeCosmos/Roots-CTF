@@ -1,8 +1,12 @@
 {
-  "name": "privilege-escalation-1",
+  "name": "high-council-sanctum",
   "version": "1.0.0",
+  "description": "Roots CTF - High Council Sanctum (Base64 Cookie Privilege Escalation)",
   "main": "privesc_one.js",
+  "scripts": {
+    "start": "node privesc_one.js"
+  },
   "dependencies": {
-    "express": "^4.18.2"
+    "express": "^4.19.2"
   }
 }

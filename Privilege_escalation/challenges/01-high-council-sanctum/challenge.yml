@@ -1,0 +1,31 @@
+name: "High Council Sanctum"
+author: "Roots CTF"
+category: "Privilege Escalation"
+description: >
+  The High Council Sanctum controls the governance directives and civic decrees for the entire civilization. Access to the Inner Chamber is restricted strictly to high-ranking officials holding Archon status.
+
+  Civic terminals evaluate permissions directly from client session state stored in a `session_token` cookie. Inspect your browser's session token, tamper with your assigned role to achieve Archon elevation, and claim the directive flag.
+
+  ---
+  **Target Service:** [http://flagfallctf.duckdns.org:5012](http://flagfallctf.duckdns.org:5012)
+value: 150
+type: standard
+state: visible
+
+flags:
+  - "flagfall{b4s3n_c00k13_t4mp3r1ng_p3rv1l3g3_2026}"
+  - "flag{b4s3n_c00k13_t4mp3r1ng_p3rv1l3g3_2026}"
+  - "CTF{b4s3n_c00k13_t4mp3r1ng_p3rv1l3g3_2026}"
+
+tags:
+  - "web"
+  - "privilege-escalation"
+  - "cookie-tampering"
+
+hints:
+  - content: "Open your browser's Developer Tools (Application / Storage tab) and inspect the `session_token` cookie assigned to your session."
+    cost: 0
+  - content: "The cookie is a Base64-encoded JSON string (`{\"user\":\"Settler_104\",\"role\":\"Citizen\"}`). Decode it, alter the `role` attribute to `'Archon'`, encode it back to Base64, update your browser cookie, and refresh the page."
+    cost: 20
+
+files: []
