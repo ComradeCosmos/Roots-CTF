@@ -1,4 +1,4 @@
-# 🏛️ Civilization: AI-Resistant CTFd Cryptography Suite
+# 🏛️ FlagFall: Civilization — Cryptography Suite
 
 > **A Battle-Tested, Story-Driven Cryptography Track for CTFd**  
 > *Engineered to be **Easy for Human Beginners** (5–10 lines of clean Python) while being **Uncrackable by Direct AI / Zero-Shot LLM Prompting**.*  
@@ -41,14 +41,14 @@ Each challenge represents a distinct, standalone moment in human history where p
 
 | Ep | Challenge Name | Crypto Primitive | Anti-AI Mechanism | Points | Target Flag |
 |:---:|---|---|---|:---:|---|
-| **01** | Civilization: The Firekeeper's Bone | Alternating Shift over Base-37 | Non-standard prime alphabet + alternating direction | 50 | `flagfall{c43s4r_w0uld_b3_c0nfus3d}` |
-| **02** | Civilization: The Diplomat's Oath | Autokey Dynamic Cipher | Dynamic keystream fed by sequential plaintext | 100 | `flagfall{autokey_defeats_ai_prompting}` |
-| **03** | Civilization: The Granary Ledger | Affine over Prime Modulus 37 | Modulo 37 prime field with digits & underscores | 100 | `flagfall{m0dul4r_4r1thm3t1c_1s_sup3r10r}` |
-| **04** | Civilization: The Sentry's Clockwork | LCG PRNG Stream Cipher | Stateful recurrence relation over 8-bit seed | 150 | `flagfall{lcg_prng_st4t3_is_t00_sm4ll}` |
-| **05** | Civilization: The Transatlantic Cable | One-Time Pad Keystream Reuse | Un-Googled custom dialogue + known prefix crib | 150 | `flagfall{tw0_t1m3_p4d_c4n_n3v3r_b3_s4f3}` |
-| **06** | Civilization: The Vanguard Satellite | Diffie-Hellman + SHA-256 KDF | Discrete log in $GF(19997)$ + SHA-256 key derive | 200 | `flagfall{dh_d1scr3t3_l0g_brut3_f0rc3d}` |
-| **07** | Civilization: The Digital Gold Vault | RSA with Known Prime Sum | 512-bit quadratic factorization ($S = p + q$) | 200 | `flagfall{qu4dr4t1c_f0rmul4_br34ks_sum_rs4}` |
-| **08** | Civilization: The Connected World | 1-Round Nibble-SPN Block Cipher | Non-linear S-box + bitwise nibble permutation | 250 | `flagfall{spn_n1bbl3_sw4p_d3f34ts_llm}` |
+| **01** | The Firekeeper's Bone | Alternating Shift over Base-37 | Non-standard prime alphabet + alternating direction | 50 | `flagfall{c43s4r_w0uld_b3_c0nfus3d}` |
+| **02** | The Diplomat's Oath | Autokey Dynamic Cipher | Dynamic keystream fed by sequential plaintext | 100 | `flagfall{autokey_defeats_ai_prompting}` |
+| **03** | The Granary Ledger | Affine over Prime Modulus 37 | Modulo 37 prime field with digits & underscores | 150 | `flagfall{m0dul4r_4r1thm3t1c_1s_sup3r10r}` |
+| **04** | The Sentry's Clockwork | LCG PRNG Stream Cipher | Stateful recurrence relation over 8-bit seed | 150 | `flagfall{lcg_prng_st4t3_is_t00_sm4ll}` |
+| **05** | The Transatlantic Cable | One-Time Pad Keystream Reuse | Un-Googled custom dialogue + known prefix crib | 200 | `flagfall{tw0_t1m3_p4d_c4n_n3v3r_b3_s4f3}` |
+| **06** | The Vanguard Satellite | Diffie-Hellman + SHA-256 KDF | Discrete log in $GF(19997)$ + SHA-256 key derive | 200 | `flagfall{dh_d1scr3t3_l0g_brut3_f0rc3d}` |
+| **07** | The Digital Gold Vault | RSA with Known Prime Sum | 512-bit quadratic factorization ($S = p + q$) | 250 | `flagfall{qu4dr4t1c_f0rmul4_br34ks_sum_rs4}` |
+| **08** | The Connected World | 1-Round Nibble-SPN Block Cipher | Non-linear S-box + bitwise nibble permutation | 250 | `flagfall{spn_n1bbl3_sw4p_d3f34ts_llm}` |
 
 ---
 
@@ -56,7 +56,7 @@ Each challenge represents a distinct, standalone moment in human history where p
 
 This section provides the full mathematical specification for all challenges, detailing every variable, modulus, exponent, key, and formula.
 
-### Challenge 01: Civilization: The Firekeeper's Bone (Alternating Base-37 Shift)
+### Challenge 01: The Firekeeper's Bone (Alternating Base-37 Shift)
 - **Alphabet ($A$):** `abcdefghijklmnopqrstuvwxyz0123456789_`
 - **Alphabet Length / Modulus ($m$):** $37$ (Prime modulus)
 - **Positional Rules:**
@@ -70,7 +70,7 @@ This section provides the full mathematical specification for all challenges, de
 
 ---
 
-### Challenge 02: Civilization: The Diplomat's Oath (Autokey Cipher)
+### Challenge 02: The Diplomat's Oath (Autokey Cipher)
 - **Modulus ($m$):** $26$
 - **Primer Word ($K_{\text{primer}}$):** `"PARIS"` (Length: $L = 5$)
 - **Keystream Definition:**  
@@ -98,7 +98,7 @@ This section provides the full mathematical specification for all challenges, de
 
 ---
 
-### Challenge 04: Civilization: The Sentry's Clockwork (LCG Stream Cipher)
+### Challenge 04: The Sentry's Clockwork (LCG Stream Cipher)
 - **PRNG Multiplier ($a$):** $137$
 - **PRNG Increment ($c$):** $73$
 - **PRNG Modulus ($m$):** $256$
@@ -127,7 +127,7 @@ This section provides the full mathematical specification for all challenges, de
 
 ---
 
-### Challenge 06: Civilization: The Vanguard Satellite (Diffie-Hellman + SHA-256)
+### Challenge 06: The Vanguard Satellite (Diffie-Hellman + SHA-256)
 - **Prime Modulus ($p$):** $19997$
 - **Base Generator ($g$):** $5$
 - **Alice Public Key ($A$):** $2058$ ($g^a \pmod p$)
@@ -160,7 +160,7 @@ This section provides the full mathematical specification for all challenges, de
 
 ---
 
-### Challenge 08: Civilization: The Connected World (Nibble Permutation SPN)
+### Challenge 08: The Connected World (Nibble Permutation SPN)
 - **Round Key 0 ($K_0$):** `b"VanceSecretKey0!"` (16 bytes)
 - **Round Key 1 ($K_1$):** `b"MasterSyndicate1"` (16 bytes)
 - **Substitution Box ($S$):** Standard 256-byte AES S-Box table
@@ -226,7 +226,7 @@ Navigate to **Admin Panel** $\to$ **Config** $\to$ **Backup / Import** and impor
 
 ## 🔍 Complete Challenge Walkthroughs & Verified Solutions
 
-### Walkthrough 01: Civilization: The Firekeeper's Bone
+### Walkthrough 01: The Firekeeper's Bone
 ```python
 ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789_"
 c = "Ygxf3{pehxkqspkh8vyntf50h_qg1w}"
@@ -249,7 +249,7 @@ print("".join(plain))
 
 ---
 
-### Walkthrough 02: Civilization: The Diplomat's Oath
+### Walkthrough 02: The Diplomat's Oath
 ```python
 c = "Gofbk{rihhces_wspiyww_fm_pkgmxizbs}"
 primer = "PARIS"
@@ -299,7 +299,7 @@ for a in range(1, 37):
 
 ---
 
-### Walkthrough 04: Civilization: The Sentry's Clockwork
+### Walkthrough 04: The Sentry's Clockwork
 ```python
 c = bytes.fromhex("78accb794d0c9462b5f4bc0788387f1a0ea780eed12e3b8e564b2c1a45424455a61e")
 
@@ -328,7 +328,7 @@ print(keystream[:37].decode())
 
 ---
 
-### Walkthrough 06: Civilization: The Vanguard Satellite
+### Walkthrough 06: The Vanguard Satellite
 ```python
 import hashlib
 
@@ -368,7 +368,7 @@ print(m.to_bytes((m.bit_length() + 7) // 8, "big").decode())
 
 ---
 
-### Walkthrough 08: Civilization: The Connected World
+### Walkthrough 08: The Connected World
 ```python
 from chall import SBOX, ROUND_KEY_0, ROUND_KEY_1
 

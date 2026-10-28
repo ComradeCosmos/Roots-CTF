@@ -18,7 +18,7 @@ FlagFall weaves an overarching historical narrative spanning the development of 
 
 ---
 
-## 📊 Challenge Matrix (22 Challenges • 2,925 Total Points)
+## 📊 Challenge Matrix (22 Challenges • 3,175 Total Points)
 
 | # | Category | Challenge Name | Points | Type / Delivery | Technique / Description |
 |:---:|:---|:---|:---:|:---|:---|

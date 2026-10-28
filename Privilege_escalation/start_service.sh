@@ -9,3 +9,4 @@ PORT=5013 node "$DIR/challenge2/privesc_stateless_json.js" &
 
 echo "[+] Privilege Escalation Challenges running on ports 5012, 5013"
 wait
+

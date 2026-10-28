@@ -59,3 +59,4 @@ To import or sync these challenges with CTFd:
 ```bash
 python setup_ctfd.py
 ```
+
