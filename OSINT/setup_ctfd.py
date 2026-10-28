@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
 Importer script for OSINT Challenges into CTFd
-Uses CTFd models and application context to directly populate database.
+Uses CTFd models and application context to directly populate database and file attachments.
 """
 import os
 import sys
+import hashlib
+import shutil
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 candidate_paths = [
@@ -18,7 +20,7 @@ for p in candidate_paths:
 
 try:
     from CTFd import create_app
-    from CTFd.models import db, Challenges, Flags, Hints, Tags
+    from CTFd.models import db, Challenges, Flags, Hints, Tags, ChallengeFiles
 except ImportError:
     print("[-] Error: Unable to import CTFd. Make sure this script is run within CTFd environment.")
     sys.exit(1)
@@ -55,12 +57,51 @@ CHALLENGES = [
                 "cost": 25
             }
         ]
+    },
+    {
+        "name": "The Royal Hearth (Geo-OSINT)",
+        "category": "OSINT",
+        "description": (
+            "An anonymous whistleblower transmitted a single ground-level reconnaissance snapshot capturing a covert meeting spot outside an academic enclave. "
+            "Before transmission, field censors redacted the prominent sign above the main entrance.\n\n"
+            "Your task is to identify the location using surrounding environmental visual clues—including the local vehicle model, adjacent vendor signs, and surrounding construction landmarks. "
+            "What is the full name of the redacted establishment?\n\n"
+            "---\n"
+            "**Flag Format:** `flagfall{establishment_name}` (all lowercase, words separated by underscores, e.g. `flagfall{shahi_sigdi}`)\n\n"
+            "**Attachment:** Download `evidence.png` below."
+        ),
+        "value": 100,
+        "type": "standard",
+        "state": "visible",
+        "flags": [
+            "flagfall{shahi_sigdi}",
+            "flagfall{shahi}",
+            "flagfall{Shahi_Sigdi}",
+            "flag{shahi_sigdi}",
+            "flagfall{shahi_sigdi_restaurant}"
+        ],
+        "tags": ["osint", "geolocation", "geoguessr"],
+        "hints": [
+            {
+                "content": "Examine the three-wheeler in the foreground and the vendor sign ('JADEJA\\'S') on the far left. Which state and city are known for this style of transport and cuisine?",
+                "cost": 10
+            },
+            {
+                "content": "The location is near a prominent technological university in Gandhinagar, Gujarat along the PDPU / Raysan corridor.",
+                "cost": 25
+            }
+        ],
+        "file": os.path.join(SCRIPT_DIR, "challenges", "02-the-royal-hearth", "evidence.png")
     }
 ]
 
 def setup_challenges():
     app = create_app()
     with app.app_context():
+        # Locate uploads directory
+        uploads_base = os.path.join(app.root_path, "uploads")
+        os.makedirs(uploads_base, exist_ok=True)
+
         for ch_data in CHALLENGES:
             print(f"[*] Processing: {ch_data['name']}")
             chal = Challenges.query.filter_by(name=ch_data["name"]).first()
@@ -123,7 +164,33 @@ def setup_challenges():
                     print(f"    [+] Adding tag: {t}")
             db.session.commit()
 
-        print("\n[+] OSINT challenge hints successfully updated in CTFd!")
+            # File Attachment (if specified)
+            if "file" in ch_data and os.path.exists(ch_data["file"]):
+                fname = os.path.basename(ch_data["file"])
+                with open(ch_data["file"], "rb") as fp:
+                    content_bytes = fp.read()
+                file_sha1 = hashlib.sha1(content_bytes).hexdigest()
+                folder_hash = hashlib.md5(content_bytes).hexdigest()
+
+                existing_cf = ChallengeFiles.query.filter_by(challenge_id=chal.id).first()
+                if not existing_cf:
+                    target_dir = os.path.join(uploads_base, folder_hash)
+                    os.makedirs(target_dir, exist_ok=True)
+                    shutil.copyfile(ch_data["file"], os.path.join(target_dir, fname))
+                    db_loc = f"{folder_hash}/{fname}"
+                    cf = ChallengeFiles(
+                        challenge_id=chal.id,
+                        location=db_loc,
+                        type="challenge",
+                        sha1sum=file_sha1
+                    )
+                    db.session.add(cf)
+                    db.session.commit()
+                    print(f"    [+] Attached file: {fname} -> {db_loc}")
+                else:
+                    print(f"    [*] File already attached: {existing_cf.location}")
+
+        print("\n[+] OSINT challenges successfully synchronized in CTFd!")
 
 if __name__ == "__main__":
     setup_challenges()
