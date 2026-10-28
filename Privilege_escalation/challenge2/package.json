@@ -1,0 +1,8 @@
+{
+  "name": "privilege-escalation-2",
+  "version": "1.0.0",
+  "main": "privesc_stateless_json.js",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
