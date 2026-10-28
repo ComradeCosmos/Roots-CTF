@@ -29,12 +29,12 @@ CHALLENGES = [
         "category": "OSINT",
         "description": (
             "A stealthy AI/tech startup named **NexusVibe** recently went offline overnight, and its elusive founder has vanished. "
-            "Rumors are swirling that they were either breached or leaked proprietary source code before shutting down.\n\n"
-            "Word on the underground forum is that recovery credentials to their internal developer dashboard are hidden in plain sight "
-            "across their public digital footprint. Can you piece together the breadcrumbs, access their developer portal, and retrieve the company's ultimate secret?\n\n"
+            "Rumors are swirling across underground channels that their developer recovery scheme was accidentally exposed through their public digital footprint.\n\n"
+            "Word on the underground forum is that the recovery credentials to their internal developer dashboard are hidden across their public social media presence. "
+            "Can you piece together the breadcrumbs, track down their official Instagram page, and breach the developer portal to retrieve the company's ultimate secret?\n\n"
             "---\n"
             "**Target Service / Developer Portal:** [http://flagfallctf.duckdns.org:5014](http://flagfallctf.duckdns.org:5014)\n"
-            "**Public Intelligence Dossier:** [http://flagfallctf.duckdns.org:5014/archive](http://flagfallctf.duckdns.org:5014/archive) (or check `@nexusvibe_tech`)"
+            "*(Reconnaissance Note: Inspect the portal carefully for hints and trails pointing toward the startup's public social footprint.)*"
         ),
         "value": 150,
         "type": "standard",
@@ -47,15 +47,15 @@ CHALLENGES = [
         "tags": ["osint", "recon", "social-engineering"],
         "hints": [
             {
-                "content": "Check the public footprint of NexusVibe on social media (@nexusvibe_tech) or visit the archived dossier link at the bottom of the portal.",
+                "content": "Check the developer portal source code, robots.txt, or security contact files for company handle clues.",
                 "cost": 0
             },
             {
-                "content": "Inspect Post #5 on their feed. Look closely at the caption and infographic details regarding the founding year and their internal password policy.",
+                "content": "Search for NexusVibe's official handle on Instagram matching their registered apex domain name.",
                 "cost": 20
             },
             {
-                "content": "Username is `founder@nexusvibe.ai`. The password policy states `vibe_<founding_year>!`. Since the company was founded in 2024, the recovery key is `vibe_2024!`.",
+                "content": "Inspect Post #5 on their Instagram page (@nexusvibe.ai). Note the founding year and recovery password policy.",
                 "cost": 40
             }
         ]
@@ -101,7 +101,7 @@ def setup_challenges():
                     print(f"    [+] Setting flag: {f_val}")
             db.session.commit()
 
-            # Hints
+            # Hints: update/add
             for h in ch_data.get("hints", []):
                 existing_hint = Hints.query.filter_by(challenge_id=chal.id, content=h["content"]).first()
                 if not existing_hint:
@@ -126,7 +126,7 @@ def setup_challenges():
                     print(f"    [+] Adding tag: {t}")
             db.session.commit()
 
-        print("\n[+] OSINT challenges successfully imported into CTFd!")
+        print("\n[+] OSINT challenges successfully synchronized in CTFd!")
 
 if __name__ == "__main__":
     setup_challenges()

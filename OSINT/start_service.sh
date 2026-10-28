@@ -9,3 +9,4 @@ if [ ! -d "node_modules" ]; then
     npm install --production
 fi
 PORT=5014 node server.js
+
