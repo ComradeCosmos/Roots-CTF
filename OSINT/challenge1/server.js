@@ -9,11 +9,11 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
-// Simple session map
+// Simple session map for simplicity (or stateless cookie)
 const SESSIONS = new Set();
 
-const VALID_USERS = ['founder@nexusvibe.ai', 'admin_nexus', 'founder', 'admin', 'nexusvibe.ai'];
-const VALID_PASSWORDS = ['vibe_2024!', 'vibe_2026!', 'vibe_2025!'];
+const VALID_USERS = ['founder@nexusvibe.ai', 'admin_nexus'];
+const VALID_PASSWORDS = ['vibe_2024!', 'vibe_2026!'];
 const FLAG = 'flagfall{N3xuS_V1b3_0s1n7_m4573r}';
 
 // Cookie helper
@@ -30,36 +30,10 @@ function parseCookies(req) {
 }
 
 // -------------------------------------------------------------
-// OSINT DISCOVERY ENDPOINTS (Breadcrumbs)
-// -------------------------------------------------------------
-
-// robots.txt with subtle reconnaissance clue
-app.get('/robots.txt', (req, res) => {
-    res.type('text/plain');
-    res.send(`User-agent: *
-Disallow: /dashboard
-Disallow: /api/
-# Internal Security Policy: Corporate social announcements published exclusively on Instagram (@nexusvibe.ai).
-# Do not leak emergency recovery passcodes in public post media or captions.
-`);
-});
-
-// security.txt
-app.get(['/.well-known/security.txt', '/security.txt'], (req, res) => {
-    res.type('text/plain');
-    res.send(`Contact: mailto:founder@nexusvibe.ai
-Expires: 2027-01-01T00:00:00.000Z
-Preferred-Languages: en
-Canonical: http://flagfallctf.duckdns.org:5014/.well-known/security.txt
-# Public Intelligence Note: Official startup updates & founder timeline available on Instagram: @nexusvibe.ai
-`);
-});
-
-// -------------------------------------------------------------
 // ROUTES
 // -------------------------------------------------------------
 
-// 1. Developer Portal Login Page (No direct link!)
+// 1. Developer Portal Login Page
 app.get('/', (req, res) => {
     const cookies = parseCookies(req);
     if (cookies.nexus_session && SESSIONS.has(cookies.nexus_session)) {
@@ -71,10 +45,7 @@ app.get('/', (req, res) => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="NexusVibe AI Team (nexusvibe.ai)">
-    <meta name="description" content="NexusVibe Neural Core Developer Gateway - Recovery Access">
     <title>NexusVibe // Neural Core Developer Gateway</title>
-    <!-- [RECON HINT]: Searching for company breadcrumbs? Check our official corporate social channels matching our apex domain. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -211,17 +182,23 @@ app.get('/', (req, res) => {
             font-size: 0.85rem;
             color: var(--text-muted);
         }
-        .recon-hint {
+        .footer a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .footer a:hover { text-decoration: underline; }
+        .dossier-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             margin-top: 16px;
             padding: 8px 16px;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px dashed var(--border);
             border-radius: 8px;
-            font-size: 0.78rem;
-            color: var(--text-muted);
+            font-size: 0.8rem;
         }
     </style>
 </head>
@@ -251,17 +228,15 @@ app.get('/', (req, res) => {
 
         <div class="footer">
             <p>NexusVibe Autonomous Systems Inc. &bull; Core Vault v2.4</p>
-            <div class="recon-hint">
-                <i class="fa-solid fa-satellite-dish" style="color: var(--accent-cyan);"></i>
-                <span>Open-Source Intelligence: Official corporate timeline & milestones are published across public social networks.</span>
+            <div class="dossier-pill">
+                <i class="fa-brands fa-instagram" style="color: #ec4899;"></i>
+                <span>Public Digital Footprint:</span>
+                <a href="/archive">Inspect Archived Social Dossier</a>
             </div>
         </div>
     </div>
 
     <script>
-        // Developers: Remember that emergency maintenance credentials must follow the public founding policy
-        console.log("%c[NEXUSVIBE OSINT NOTICE]%c Official corporate announcements are archived across public social media platforms.", "color: #06b6d4; font-weight: bold;", "color: #94a3b8;");
-
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const errBox = document.getElementById('errorBox');
@@ -302,10 +277,8 @@ app.post('/api/login', (req, res) => {
     }
 
     const cleanUser = username.trim().toLowerCase();
-    const cleanPass = password.trim();
-
     const isUserValid = VALID_USERS.includes(cleanUser);
-    const isPassValid = VALID_PASSWORDS.includes(cleanPass);
+    const isPassValid = VALID_PASSWORDS.includes(password.trim());
 
     if (isUserValid && isPassValid) {
         const token = 'nv_token_' + Math.random().toString(36).substr(2) + Date.now();
@@ -514,14 +487,14 @@ app.get('/dashboard', (req, res) => {
     res.send(html);
 });
 
-// 4. Standalone OSINT Social Dossier (Stealth fallback matching @nexusvibe.ai)
+// 4. Standalone OSINT Social Dossier / Instagram Mock
 app.get('/archive', (req, res) => {
     const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexusVibe Official (@nexusvibe.ai) • Social Footprint Dossier</title>
+    <title>NexusVibe Official (@nexusvibe_tech) • Social Footprint Dossier</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -753,7 +726,7 @@ app.get('/archive', (req, res) => {
     <div class="nav-bar">
         <div class="nav-title">
             <i class="fa-brands fa-instagram" style="color: #ec4899;"></i>
-            <span>nexusvibe.ai</span>
+            <span>nexusvibe_tech</span>
             <span class="osint-tag">OSINT ARCHIVE TARGET</span>
         </div>
         <a href="/" style="color: #06b6d4; text-decoration: none; font-size: 0.9rem; font-family: 'Space Grotesk', sans-serif;">
@@ -768,7 +741,7 @@ app.get('/archive', (req, res) => {
             </div>
             <div class="profile-info">
                 <div class="profile-handle">
-                    <span>nexusvibe.ai</span>
+                    <span>nexusvibe_tech</span>
                     <i class="fa-solid fa-circle-check badge-verified" title="Verified Tech Account"></i>
                 </div>
                 <div class="stats-row">
@@ -830,7 +803,7 @@ app.get('/archive', (req, res) => {
                     <div class="modal-header">
                         <img src="/public/images/nexusvibe_avatar.png" alt="Avatar" class="modal-avatar">
                         <div>
-                            <strong style="font-size: 0.95rem;">nexusvibe.ai</strong>
+                            <strong style="font-size: 0.95rem;">nexusvibe_tech</strong>
                             <div style="font-size: 0.75rem; color: #a8a8a8;">Original Creator</div>
                         </div>
                     </div>
@@ -912,3 +885,4 @@ app.get('/logout', (req, res) => {
 app.listen(PORT, '0.0.0.0', () => {
     console.log(`[+] NexusVibe Developer Portal listening on port ${PORT}`);
 });
+

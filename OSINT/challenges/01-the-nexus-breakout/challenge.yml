@@ -24,11 +24,9 @@ tags:
   - "social-engineering"
 
 hints:
-  - content: "Check the developer portal source code, robots.txt, or security contact files for company handle clues."
-    cost: 0
-  - content: "Search for NexusVibe's official handle on Instagram matching their registered apex domain name."
-    cost: 20
-  - content: "Inspect Post #5 on their Instagram page (@nexusvibe.ai). Note the founding year and recovery password policy."
-    cost: 40
+  - content: "Visit the official NexusVibe Instagram page (@nexusvibe.ai)."
+    cost: 10
+  - content: "Inspect the posts on the Instagram feed—the flag / credentials are hidden in one of the posts."
+    cost: 25
 
 files: []

@@ -47,16 +47,12 @@ CHALLENGES = [
         "tags": ["osint", "recon", "social-engineering"],
         "hints": [
             {
-                "content": "Check the developer portal source code, robots.txt, or security contact files for company handle clues.",
-                "cost": 0
+                "content": "Visit the official NexusVibe Instagram page (@nexusvibe.ai).",
+                "cost": 10
             },
             {
-                "content": "Search for NexusVibe's official handle on Instagram matching their registered apex domain name.",
-                "cost": 20
-            },
-            {
-                "content": "Inspect Post #5 on their Instagram page (@nexusvibe.ai). Note the founding year and recovery password policy.",
-                "cost": 40
+                "content": "Inspect the posts on the Instagram feed—the flag / credentials are hidden in one of the posts.",
+                "cost": 25
             }
         ]
     }
@@ -101,17 +97,17 @@ def setup_challenges():
                     print(f"    [+] Setting flag: {f_val}")
             db.session.commit()
 
-            # Hints: update/add
+            # Refresh Hints
+            Hints.query.filter_by(challenge_id=chal.id).delete()
+            db.session.commit()
             for h in ch_data.get("hints", []):
-                existing_hint = Hints.query.filter_by(challenge_id=chal.id, content=h["content"]).first()
-                if not existing_hint:
-                    hint = Hints(
-                        challenge_id=chal.id,
-                        content=h["content"],
-                        cost=h.get("cost", 0)
-                    )
-                    db.session.add(hint)
-                    print(f"    [+] Adding hint: {h['content'][:40]}... ({h.get('cost', 0)} pts)")
+                hint = Hints(
+                    challenge_id=chal.id,
+                    content=h["content"],
+                    cost=h.get("cost", 0)
+                )
+                db.session.add(hint)
+                print(f"    [+] Adding hint: {h['content'][:50]}... ({h.get('cost', 0)} pts)")
             db.session.commit()
 
             # Tags
@@ -126,7 +122,7 @@ def setup_challenges():
                     print(f"    [+] Adding tag: {t}")
             db.session.commit()
 
-        print("\n[+] OSINT challenges successfully synchronized in CTFd!")
+        print("\n[+] OSINT challenge hints successfully updated in CTFd!")
 
 if __name__ == "__main__":
     setup_challenges()
