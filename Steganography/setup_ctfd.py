@@ -103,7 +103,7 @@ STEG_CHALLENGES = [
         "flags": ["flagfall{secrets_of_the_pharaoh}", "flag{secrets_of_the_pharaoh}"],
         "hints": [
             {"content": "Use tools like exiftool, strings, or a Python script to inspect all headers and metadata of image_4.jpeg.", "cost": 0},
-            {"content": "Look for a 56-character hexadecimal sequence: 666c61677b... Decode from hex to ASCII to reveal the flag.", "cost": 15}
+            {"content": "Look for a 64-character hexadecimal sequence: 666c616766... Decode from hex to ASCII to reveal the flag.", "cost": 15}
         ],
         "dir": "04-pharaohs-code",
         "file": "image_4.jpeg"
@@ -144,7 +144,7 @@ def run_import():
             # Ensure no unwanted tags
             Tags.query.filter_by(challenge_id=chall.id).delete()
 
-            # Replace with exact flags (only 1 flag per challenge)
+            # Flags
             Flags.query.filter_by(challenge_id=chall.id).delete()
             for f_text in data["flags"]:
                 print(f"    [+] Setting flag: {f_text}")
@@ -152,18 +152,17 @@ def run_import():
                 db.session.add(flag_obj)
             db.session.commit()
 
-            # Hints
-            existing_hint_texts = [h.content for h in Hints.query.filter_by(challenge_id=chall.id).all()]
+            # Hints (replace to keep up to date)
+            Hints.query.filter_by(challenge_id=chall.id).delete()
             for h_info in data["hints"]:
-                if h_info["content"] not in existing_hint_texts:
-                    print(f"    [+] Adding hint: {h_info['content'][:40]}... ({h_info['cost']} pts)")
-                    hint_obj = Hints(
-                        challenge_id=chall.id,
-                        content=h_info["content"],
-                        cost=h_info["cost"],
-                        type="standard"
-                    )
-                    db.session.add(hint_obj)
+                print(f"    [+] Setting hint: {h_info['content'][:40]}... ({h_info['cost']} pts)")
+                hint_obj = Hints(
+                    challenge_id=chall.id,
+                    content=h_info["content"],
+                    cost=h_info["cost"],
+                    type="standard"
+                )
+                db.session.add(hint_obj)
             db.session.commit()
 
             # File Attachment
@@ -174,8 +173,14 @@ def run_import():
                 file_sha1 = hashlib.sha1(content_bytes).hexdigest()
 
                 existing_cf = ChallengeFiles.query.filter_by(challenge_id=chall.id).first()
-                if existing_cf and not existing_cf.location.endswith("/" + data["file"]):
-                    print(f"    [*] Removing old attachment: {existing_cf.location}")
+                if existing_cf and (existing_cf.sha1sum != file_sha1 or not existing_cf.location.endswith("/" + data["file"])):
+                    print(f"    [*] Replacing outdated attachment: {existing_cf.location}")
+                    old_path = os.path.join(uploads_base, existing_cf.location)
+                    if os.path.exists(old_path):
+                        try:
+                            os.remove(old_path)
+                        except Exception:
+                            pass
                     db.session.delete(existing_cf)
                     db.session.commit()
                     existing_cf = None
@@ -196,9 +201,9 @@ def run_import():
                     )
                     db.session.add(cf)
                     db.session.commit()
-                    print(f"    [+] Attached file: {data['file']} -> {db_location}")
+                    print(f"    [+] Attached updated file: {data['file']} -> {db_location}")
                 else:
-                    print(f"    [*] File already attached: {existing_cf.location}")
+                    print(f"    [*] File already up-to-date: {existing_cf.location}")
 
         print("\n[+] All Steganography challenges successfully imported into CTFd!")
 

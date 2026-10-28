@@ -18,7 +18,7 @@ def solve():
     for match in hex_pattern.finditer(data):
         try:
             decoded = bytes.fromhex(match.group().decode("ascii")).decode("utf-8")
-            if "flag{" in decoded:
+            if "flagfall{" in decoded or "flag{" in decoded:
                 print(f"[+] Found Hex: {match.group().decode('ascii')}")
                 print(f"[+] Decoded Flag: {decoded}")
                 return decoded

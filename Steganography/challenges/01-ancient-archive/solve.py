@@ -14,7 +14,7 @@ def solve():
         data = f.read()
 
     # Search for flag pattern
-    flags = re.findall(rb"flag\{[^\}]+\}", data)
+    flags = re.findall(rb"flagfall\{[^\}]+\}|flag\{[^\}]+\}", data)
     if flags:
         print(f"[+] Flag found: {flags[0].decode()}")
         return flags[0].decode()

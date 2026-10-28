@@ -27,7 +27,7 @@ tags: []
 hints:
   - content: "Use tools like exiftool, strings, or a Python script to inspect all headers and metadata of image_4.jpeg."
     cost: 0
-  - content: "Look for a 56-character hexadecimal sequence: 666c61677b... Decode from hex to ASCII to reveal the flag."
+  - content: "Look for a 64-character hexadecimal sequence: 666c616766... Decode from hex to ASCII to reveal the flag."
     cost: 15
 
 files:

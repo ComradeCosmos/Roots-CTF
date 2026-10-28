@@ -15,9 +15,14 @@ def solve():
     steghide_bin = shutil.which("steghide")
     if not steghide_bin:
         # Check custom scratch tools path
-        alt_path = os.path.abspath(os.path.join(script_dir, "..", "..", "..", "tools", "steghide", "steghide", "steghide.exe"))
-        if os.path.exists(alt_path):
-            steghide_bin = alt_path
+        alt_paths = [
+            os.path.abspath(os.path.join(script_dir, "..", "..", "..", "tools", "steghide", "steghide", "steghide.exe")),
+            os.path.abspath(os.path.join(script_dir, "..", "..", "..", "..", "tools", "steghide", "steghide", "steghide.exe")),
+        ]
+        for p in alt_paths:
+            if os.path.exists(p):
+                steghide_bin = p
+                break
 
     if not steghide_bin:
         print("[-] steghide not found. Please install steghide.")
@@ -30,6 +35,8 @@ def solve():
         with open(out_file, "r", errors="ignore") as f:
             flag = f.read().strip()
         print(f"[+] Flag recovered: {flag}")
+        if os.path.exists(out_file):
+            os.remove(out_file)
         return flag
     else:
         print(f"[-] Extraction failed: {proc.stderr or proc.stdout}")
