@@ -48,6 +48,8 @@ FlagFall weaves an overarching historical narrative spanning the development of 
 | **23** | OSINT | **The Nexus Breakout** | 150 | Live Web Service (`:5014`) | Reconnaissance across startup social footprint (@nexusvibe.ai) to recover root credentials |
 | **24** | OSINT | **The Royal Hearth** | 100 | Downloadable Artifact | Geolocation and environmental visual intelligence to identify a blurred establishment |
 | **25** | OSINT | **The Phantom Commit** | 100 | GitHub Reconnaissance (Yashasvi1202/OSINT) | Git commit history reconnaissance and code diff inspection to uncover residual secrets |
+| **26** | Forensics | **Hidden in the Access Logs** | 100 | Downloadable Artifact | Log carving & hex reconstruction of anomalous HTTP request paths |
+| **27** | Forensics | **ZIP Over the Wire** | 150 | Downloadable Artifact | Wireshark PCAP HTTP object export & ZIP artifact carving |
 
 ---
 

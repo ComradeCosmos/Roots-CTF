@@ -28,3 +28,4 @@ hints:
     cost: 10
   - content: "Check the commit history of the repository and view the diff of the early commits to spot the leaked flag."
     cost: 25
+

@@ -1,0 +1,37 @@
+name: "ZIP Over the Wire"
+author: "Roots CTF"
+category: "Forensics"
+description: >
+  A routine network capture was collected from an enclave workstation. The capture contains a large amount of ordinary network traffic, background services, multiple HTTP transactions, and noise.
+
+  Somewhere within the captured packet stream, an operative downloaded a compressed archive containing critical evidence before severing the link.
+
+  Inspect the network traffic, locate the suspicious transaction, reconstruct or extract the downloaded archive, and recover the flag inside.
+
+  ---
+
+  **Attachment:** Download `zip_download_forensics_flooded.pcap` below.
+value: 150
+type: standard
+state: visible
+
+flags:
+  - "flagfall{z1p_ov3r_n3tw0rk_c@ptur3}"
+  - "flag{z1p_ov3r_n3tw0rk_c@ptur3}"
+
+tags:
+  - "forensics"
+  - "pcap"
+  - "wireshark"
+  - "network"
+
+hints:
+  - content: "The capture is noisy by design. Filter for HTTP traffic to eliminate background network chatter."
+    cost: 10
+  - content: "Look for an HTTP request whose URI ends with 'backup.zip'."
+    cost: 15
+  - content: "Extract or export the downloaded ZIP file from the server's HTTP response stream and inspect flag.txt."
+    cost: 25
+
+files:
+  - "zip_download_forensics_flooded.pcap"
