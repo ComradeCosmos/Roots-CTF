@@ -66,6 +66,29 @@ FORENSICS_CHALLENGES = [
         ],
         "dir": "02-zip-over-the-wire",
         "file": "zip_download_forensics_flooded.pcap"
+    },
+    {
+        "name": "The Silent Script",
+        "category": "Forensics",
+        "value": 100,
+        "type": "standard",
+        "state": "visible",
+        "description": (
+            "<p>An analyst recovered a PowerShell diagnostic script from a compromised workstation. While the script executes and prints a routine status message, its source code contains suspicious encoded strings assembled across multiple internal variables.</p>"
+            "<p>Inspect the script logic, understand the reconstruction routine, and extract the hidden flag.</p>"
+            "<hr><strong>Attachment:</strong> Download <code>silent_script.ps1</code> below."
+        ),
+        "flags": [
+            "flagfall{decode_the_script}"
+        ],
+        "tags": ["forensics", "powershell", "reverse-engineering", "script-analysis"],
+        "hints": [
+            {"content": "Look for a string assembled from multiple variables, then identify the PowerShell/.NET method used to convert it into readable text.", "cost": 10},
+            {"content": "$partA and $partB are combined into a single Base64 string. The other flagfall-like strings ($oldMarker, $backupNote) are decoys.", "cost": 15},
+            {"content": "Concatenate $partA and $partB in the order used by the script, then decode from Base64.", "cost": 25}
+        ],
+        "dir": "03-ps-script-reverse",
+        "file": "silent_script.ps1"
     }
 ]
 
