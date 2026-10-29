@@ -70,7 +70,7 @@ FORENSICS_CHALLENGES = [
     {
         "name": "The Silent Script",
         "category": "Forensics",
-        "value": 100,
+        "value": 250,
         "type": "standard",
         "state": "visible",
         "description": (

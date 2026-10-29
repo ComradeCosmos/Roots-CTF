@@ -2,8 +2,9 @@ name: The Silent Script
 author: Roots CTF
 category: Forensics
 description: 'An analyst recovered a PowerShell diagnostic script from a compromised
-  workstation. While the script executes and prints a routine status message, its source
-  code contains suspicious encoded strings assembled across multiple internal variables.
+  workstation. While the script executes and prints a routine status message, its
+  source code contains suspicious encoded strings assembled across multiple internal
+  variables.
 
   Inspect the script logic, understand the reconstruction routine, and extract the
   hidden flag.
@@ -13,7 +14,7 @@ description: 'An analyst recovered a PowerShell diagnostic script from a comprom
   **Attachment:** Download `silent_script.ps1` below.
 
   '
-value: 100
+value: 250
 type: standard
 state: visible
 flags:
@@ -24,8 +25,8 @@ tags:
 - reverse-engineering
 - script-analysis
 hints:
-- content: Look for a string assembled from multiple variables, then identify the PowerShell/.NET
-    method used to convert it into readable text.
+- content: Look for a string assembled from multiple variables, then identify the
+    PowerShell/.NET method used to convert it into readable text.
   cost: 10
 - content: $partA and $partB are combined into a single Base64 string. The other flagfall-like
     strings ($oldMarker, $backupNote) are decoys.

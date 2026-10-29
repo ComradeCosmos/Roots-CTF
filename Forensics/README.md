@@ -4,13 +4,13 @@ This directory contains the **Digital Forensics** challenge category for the Fla
 
 ---
 
-## 📋 Challenges Overview (3 Challenges • 350 Total Points)
+## 📋 Challenges Overview (3 Challenges • 500 Total Points)
 
 | # | Challenge Name | Difficulty / Points | Technique | Flag |
 |:---:|---|:---:|---|---|
 | **01** | **Hidden in the Access Logs** | Easy (100 pts) | Log carving & hex reconstruction of anomalous HTTP request paths | `flagfall{1nsp3ct1ng_th3_l0gs}` |
 | **02** | **ZIP Over the Wire** | Easy–Medium (150 pts) | Wireshark PCAP HTTP object export & ZIP artifact carving | `flagfall{z1p_ov3r_n3tw0rk_c@ptur3}` |
-| **03** | **The Silent Script** | Easy–Medium (100 pts) | PowerShell script reversing, variable reassembly & Base64 decoding | `flagfall{decode_the_script}` |
+| **03** | **The Silent Script** | Medium (250 pts) | PowerShell script reversing, variable reassembly & Base64 decoding | `flagfall{decode_the_script}` |
 
 ---
 
@@ -56,7 +56,7 @@ Forensics/
 - **Flag:** `flagfall{z1p_ov3r_n3tw0rk_c@ptur3}`
 
 ### 3. The Silent Script
-- **Points:** 100
+- **Points:** 250
 - **Category:** Forensics
 - **Artifact:** `silent_script.ps1`
 - **Objective:** Analyze the recovered PowerShell diagnostic script, disregard decoy markers, identify contributing variables (`$partA` and `$partB`), concatenate them in the order executed by the script, and Base64-decode the reconstructed string to recover the flag.
