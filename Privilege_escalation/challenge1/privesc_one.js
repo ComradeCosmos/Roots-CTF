@@ -38,8 +38,13 @@ app.get('/', (req, res) => {
         // Handle invalid/malformed base64 strings gracefully
     }
 
-    const isArchon = sessionData.role === "Archon" || sessionData.role === "Council";
+    // const isArchon = sessionData.role === "Archon" || sessionData.role === "Council";
 
+    // Safely convert to string and strip any accidental trailing/leading spaces
+    const userRole = (sessionData.role || '').toString().trim();
+
+    const isArchon = userRole === "Archon" || userRole === "Council";
+    
     res.send(`
     <!DOCTYPE html>
     <html lang="en">
