@@ -1,38 +1,40 @@
-name: "The Hidden Door"
-author: "Roots CTF"
-category: "Steganography"
-description: >
-  ### Historical Story: The Merchant's Secret
+name: The Hidden Door
+author: Roots CTF
+category: Steganography
+description: '### Historical Story: The Merchant''s Secret
 
-  An ancient merchant once kept valuable records of imports, exports, debts, and royal transactions. Before mysteriously disappearing, the merchant concealed a secret within his archive.
+  An ancient merchant once kept valuable records of imports, exports, debts, and royal
+  transactions. Before mysteriously disappearing, the merchant concealed a secret
+  within his archive.
 
-  A mysterious image of an ancient stone door has been recovered. It is believed to contain hidden information protected by a password.
+  A mysterious image of an ancient stone door has been recovered. It is believed to
+  contain hidden information protected by a password.
 
   The merchant left behind a cryptic clue:
 
-  > *"A door is often built into me. I stand between you and what lies within, guarding secrets behind my surface."*
+  > *"A door is often built into me. I stand between you and what lies within, guarding
+  secrets behind my surface."*
 
-  Inspect the image, uncover the hidden password, and extract the secret message concealed within.
+  Inspect the image, uncover the hidden password, and extract the secret message concealed
+  within.
 
   Can you unlock the door and recover the flag?
 
-  ---
-  **Attachment:** Download `image_2.jpeg` below.
+  --- **Attachment:** Download `image_2.jpeg` below.
+
+  '
 value: 100
 type: standard
 state: visible
-
 flags:
-  - "flagfall{secrets_behind_the_wall}"
-  - "flag{secrets_behind_the_wall}"
-
+- flagfall{secrets_behind_the_wall}
 tags: []
-
 hints:
-  - content: "Solve the merchant's riddle to deduce the passphrase: What architectural structure is a door built into?"
-    cost: 0
-  - content: "The passphrase is 'wall'. Use steghide to extract the embedded file: steghide extract -sf image_2.jpeg -p wall"
-    cost: 15
-
+- content: 'Solve the merchant''s riddle to deduce the passphrase: What architectural
+    structure is a door built into?'
+  cost: 0
+- content: 'The passphrase is ''wall''. Use steghide to extract the embedded file:
+    steghide extract -sf image_2.jpeg -p wall'
+  cost: 15
 files:
-  - "image_2.jpeg"
+- image_2.jpeg

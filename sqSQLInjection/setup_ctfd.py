@@ -34,9 +34,7 @@ SQLI_CHALLENGES = [
             "<p><strong>Target Service:</strong> <a href=\"http://flagfallctf.duckdns.org:5008\" target=\"_blank\"><code>http://flagfallctf.duckdns.org:5008</code></a></p>"
         ),
         "flags": [
-            "flagfall{sql1_un54f3_qu3ry_byp4ss_2026}",
-            "flag{sql1_un54f3_qu3ry_byp4ss_2026}",
-            "CTF{sql1_un54f3_qu3ry_byp4ss_2026}"
+            "flagfall{sql1_un54f3_qu3ry_byp4ss_2026}"
         ],
         "tags": ["web", "sql-injection"],
         "hints": [
@@ -92,7 +90,7 @@ def setup_challenges():
             db.session.commit()
             for f_text in data["flags"]:
                 print(f"    [+] Setting flag: {f_text}")
-                flag_obj = Flags(challenge_id=chall.id, content=f_text, type="static")
+                flag_obj = Flags(challenge_id=chall.id, content=f_text, type="static", data="case_insensitive")
                 db.session.add(flag_obj)
             db.session.commit()
 

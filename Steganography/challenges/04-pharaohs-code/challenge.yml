@@ -1,34 +1,36 @@
-name: "The Pharaoh's Code"
-author: "Roots CTF"
-category: "Steganography"
-description: >
-  ### Historical Story: The Scribe's Ancient Cipher
+name: The Pharaoh's Code
+author: Roots CTF
+category: Steganography
+description: '### Historical Story: The Scribe''s Ancient Cipher
 
-  An ancient Egyptian scribe concealed a secret message to protect it from being lost to time. Centuries later, an image of an ancient artifact was discovered among the remains of a forgotten archive.
+  An ancient Egyptian scribe concealed a secret message to protect it from being lost
+  to time. Centuries later, an image of an ancient artifact was discovered among the
+  remains of a forgotten archive.
 
-  At first glance, the image appears to be an ordinary historical artifact. However, its metadata contains a hidden hexadecimal code holding the key to the Pharaoh's secret.
+  At first glance, the image appears to be an ordinary historical artifact. However,
+  its metadata contains a hidden hexadecimal code holding the key to the Pharaoh''s
+  secret.
 
-  Examine the image's metadata, locate the hexadecimal code, and convert it into readable text to uncover the hidden message.
+  Examine the image''s metadata, locate the hexadecimal code, and convert it into
+  readable text to uncover the hidden message.
 
-  Can you decipher the Pharaoh's code and recover the flag?
+  Can you decipher the Pharaoh''s code and recover the flag?
 
-  ---
-  **Attachment:** Download `image_4.jpeg` below.
+  --- **Attachment:** Download `image_4.jpeg` below.
+
+  '
 value: 100
 type: standard
 state: visible
-
 flags:
-  - "flagfall{secrets_of_the_pharaoh}"
-  - "flag{secrets_of_the_pharaoh}"
-
+- flagfall{secrets_of_the_pharaoh}
 tags: []
-
 hints:
-  - content: "Use tools like exiftool, strings, or a Python script to inspect all headers and metadata of image_4.jpeg."
-    cost: 0
-  - content: "Look for a 64-character hexadecimal sequence: 666c616766... Decode from hex to ASCII to reveal the flag."
-    cost: 15
-
+- content: Use tools like exiftool, strings, or a Python script to inspect all headers
+    and metadata of image_4.jpeg.
+  cost: 0
+- content: 'Look for a 64-character hexadecimal sequence: 666c616766... Decode from
+    hex to ASCII to reveal the flag.'
+  cost: 15
 files:
-  - "image_4.jpeg"
+- image_4.jpeg

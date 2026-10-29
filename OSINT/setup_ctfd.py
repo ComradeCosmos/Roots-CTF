@@ -39,9 +39,7 @@ CHALLENGES = [
         "type": "standard",
         "state": "visible",
         "flags": [
-            "flagfall{N3xuS_V1b3_0s1n7_m4573r}",
-            "flag{N3xuS_V1b3_0s1n7_m4573r}",
-            "CTF{N3xuS_V1b3_0s1n7_m4573r}"
+            "flagfall{N3xuS_V1b3_0s1n7_m4573r}"
         ],
         "tags": ["osint", "recon", "social-engineering"],
         "hints": [
@@ -68,11 +66,7 @@ CHALLENGES = [
         "type": "standard",
         "state": "visible",
         "flags": [
-            "flagfall{shahi_sigdi}",
-            "flagfall{shahi}",
-            "flagfall{Shahi_Sigdi}",
-            "flag{shahi_sigdi}",
-            "flagfall{shahi_sigdi_restaurant}"
+            "flagfall{shahi_sigdi}"
         ],
         "tags": ["osint", "geolocation", "geoguessr", "food"],
         "hints": [
@@ -103,8 +97,7 @@ CHALLENGES = [
         "type": "standard",
         "state": "visible",
         "flags": [
-            "flagfall{F0UNd_THE_FL@G_GFhvfywdvGDyajnr}",
-            "flag{F0UNd_THE_FL@G_GFhvfywdvGDyajnr}"
+            "flagfall{F0UNd_THE_FL@G_GFhvfywdvGDyajnr}"
         ],
         "tags": ["osint", "git", "github", "reconnaissance"],
         "hints": [
@@ -156,7 +149,8 @@ def setup_challenges():
                     flg = Flags(
                         challenge_id=chal.id,
                         type="static",
-                        content=f_val
+                        content=f_val,
+                        data="case_insensitive"
                     )
                     db.session.add(flg)
                     print(f"    [+] Setting flag: {f_val}")

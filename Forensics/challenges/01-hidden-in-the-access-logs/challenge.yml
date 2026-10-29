@@ -1,37 +1,40 @@
-name: "Hidden in the Access Logs"
-author: "Roots CTF"
-category: "Forensics"
-description: >
-  A suspicious pattern was discovered in an Apache HTTP server access log during a routine security investigation across the kingdom's central archives. At first glance, the log appears to contain ordinary web traffic, including routine page requests, API calls, and failed HTTP requests.
+name: Hidden in the Access Logs
+author: Roots CTF
+category: Forensics
+description: 'A suspicious pattern was discovered in an Apache HTTP server access
+  log during a routine security investigation across the kingdom''s central archives.
+  At first glance, the log appears to contain ordinary web traffic, including routine
+  page requests, API calls, and failed HTTP requests.
 
-  However, some requests contain more than meets the eye. Hidden within anomalous request paths are fragmented hexadecimal clues left behind by an intruder.
+  However, some requests contain more than meets the eye. Hidden within anomalous
+  request paths are fragmented hexadecimal clues left behind by an intruder.
 
-  Analyze the provided access log, isolate the suspicious requests, reconstruct the encoded sequence, and uncover the hidden destination to retrieve the flag.
+  Analyze the provided access log, isolate the suspicious requests, reconstruct the
+  encoded sequence, and uncover the hidden destination to retrieve the flag.
 
   ---
 
   **Attachment:** Download `apache_access_ctf.log` below.
+
+  '
 value: 100
 type: standard
 state: visible
-
 flags:
-  - "flagfall{1nsp3ct1ng_th3_l0gs}"
-  - "flag{1nsp3ct1ng_th3_l0gs}"
-
+- flagfall{1nsp3ct1ng_th3_l0gs}
 tags:
-  - "forensics"
-  - "log-analysis"
-  - "apache"
-  - "hex"
-
+- forensics
+- log-analysis
+- apache
+- hex
 hints:
-  - content: "Look for requests that appear unusual compared to ordinary website routes."
-    cost: 10
-  - content: "Some URL paths contain hexadecimal characters. Pay attention to their timestamps and request order."
-    cost: 15
-  - content: "Combine the hexadecimal fragments in chronological order and decode the resulting bytes as ASCII to reveal a link."
-    cost: 25
-
+- content: Look for requests that appear unusual compared to ordinary website routes.
+  cost: 10
+- content: Some URL paths contain hexadecimal characters. Pay attention to their timestamps
+    and request order.
+  cost: 15
+- content: Combine the hexadecimal fragments in chronological order and decode the
+    resulting bytes as ASCII to reveal a link.
+  cost: 25
 files:
-  - "apache_access_ctf.log"
+- apache_access_ctf.log

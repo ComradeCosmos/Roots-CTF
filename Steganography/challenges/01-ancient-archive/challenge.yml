@@ -1,34 +1,36 @@
-name: "Secrets of the Ancient Archive"
-author: "Roots CTF"
-category: "Steganography"
-description: >
-  ### Historical Story: The Royal Archive
+name: Secrets of the Ancient Archive
+author: Roots CTF
+category: Steganography
+description: '### Historical Story: The Royal Archive
 
-  An ancient civilization left behind mysterious marks, inscriptions, and manuscripts that may contain secrets from the past. Historians believe that an important message was concealed within the royal archive.
+  An ancient civilization left behind mysterious marks, inscriptions, and manuscripts
+  that may contain secrets from the past. Historians believe that an important message
+  was concealed within the royal archive.
 
-  A suspicious image has recently been discovered among the archived records. Although it appears to be an ordinary image, it may contain information that was never meant to be seen.
+  A suspicious image has recently been discovered among the archived records. Although
+  it appears to be an ordinary image, it may contain information that was never meant
+  to be seen.
 
-  Examine the image carefully, uncover the hidden message, and reveal the secret of the ancient archive.
+  Examine the image carefully, uncover the hidden message, and reveal the secret of
+  the ancient archive.
 
   **Your objective:** Find the hidden message and recover the flag.
 
-  ---
-  **Attachment:** Download `image_1.jpeg` below.
+  --- **Attachment:** Download `image_1.jpeg` below.
+
+  '
 value: 50
 type: standard
 state: visible
-
 flags:
-  - "flagfall{secrets_of_the_first_scribes}"
-  - "flag{secrets_of_the_first_scribes}"
-
+- flagfall{secrets_of_the_first_scribes}
 tags: []
-
 hints:
-  - content: "Examine the file structure or search for printable strings near the end of the file."
-    cost: 0
-  - content: "In JPEG files, image data ends with the marker 0xFF 0xD9. Any bytes appended after this delimiter are preserved without altering visual appearance."
-    cost: 10
-
+- content: Examine the file structure or search for printable strings near the end
+    of the file.
+  cost: 0
+- content: In JPEG files, image data ends with the marker 0xFF 0xD9. Any bytes appended
+    after this delimiter are preserved without altering visual appearance.
+  cost: 10
 files:
-  - "image_1.jpeg"
+- image_1.jpeg

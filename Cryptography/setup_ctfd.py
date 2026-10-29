@@ -333,7 +333,7 @@ def deploy(ctfd_url, token):
                 "challenge_id": chall_id,
                 "content": fl,
                 "type": "static",
-                "data": ""
+                "data": "case_insensitive"
             }
             make_request(f"{ctfd_url.rstrip('/')}/api/v1/flags", token, method="POST", data=flag_payload)
             print(f"    Added Flag: {fl}")

@@ -39,9 +39,7 @@ CHALLENGES = [
         "type": "standard",
         "state": "visible",
         "flags": [
-            "flagfall{b4s3n_c00k13_t4mp3r1ng_p3rv1l3g3_2026}",
-            "flag{b4s3n_c00k13_t4mp3r1ng_p3rv1l3g3_2026}",
-            "CTF{b4s3n_c00k13_t4mp3r1ng_p3rv1l3g3_2026}"
+            "flagfall{b4s3n_c00k13_t4mp3r1ng_p3rv1l3g3_2026}"
         ],
         "tags": ["web", "privilege-escalation", "cookie-tampering"],
         "hints": [
@@ -71,9 +69,7 @@ CHALLENGES = [
         "type": "standard",
         "state": "visible",
         "flags": [
-            "flagfall{jwt_n0n3_4lg0r1thm_fl4w_2026}",
-            "flag{jwt_n0n3_4lg0r1thm_fl4w_2026}",
-            "CTF{jwt_n0n3_4lg0r1thm_fl4w_2026}"
+            "flagfall{jwt_n0n3_4lg0r1thm_fl4w_2026}"
         ],
         "tags": ["web", "privilege-escalation", "jwt", "crypto"],
         "hints": [
@@ -122,7 +118,8 @@ def setup_challenges():
                     flg = Flags(
                         challenge_id=chal.id,
                         type="static",
-                        content=f_val
+                        content=f_val,
+                        data="case_insensitive"
                     )
                     db.session.add(flg)
                     print(f"    [+] Setting flag: {f_val}")

@@ -1,31 +1,33 @@
-name: "The Land Registry"
-author: "Roots CTF"
-category: "IDOR"
-description: >
-  The settlement's expansion required an official registry to catalog parcel ownership and territory claims. Standard settler registrations are automatically assigned public clearance, but administrative land grants under Council Authority remain reserved for governance officials.
+name: The Land Registry
+author: Roots CTF
+category: IDOR
+description: 'The settlement''s expansion required an official registry to catalog
+  parcel ownership and territory claims. Standard settler registrations are automatically
+  assigned public clearance, but administrative land grants under Council Authority
+  remain reserved for governance officials.
 
-  Submit a land claim and exploit the object assignment flaw in the registration endpoint (`/api/claim-plot`) to elevate your territory claim to Council Authority and retrieve the flag.
+  Submit a land claim and exploit the object assignment flaw in the registration endpoint
+  (`/api/claim-plot`) to elevate your territory claim to Council Authority and retrieve
+  the flag.
 
-  ---
-  **Target Service:** [http://flagfallctf.duckdns.org:5009](http://flagfallctf.duckdns.org:5009)
+  --- **Target Service:** [http://flagfallctf.duckdns.org:5009](http://flagfallctf.duckdns.org:5009)
+
+  '
 value: 100
 type: standard
 state: visible
-
 flags:
-  - "flagfall{m4ss_4ss1gnm3nt_c0unc1l_cl41m_2026}"
-  - "flag{m4ss_4ss1gnm3nt_c0unc1l_cl41m_2026}"
-  - "CTF{m4ss_4ss1gnm3nt_c0unc1l_cl41m_2026}"
-
+- flagfall{m4ss_4ss1gnm3nt_c0unc1l_cl41m_2026}
 tags:
-  - "web"
-  - "idor"
-  - "mass-assignment"
-
+- web
+- idor
+- mass-assignment
 hints:
-  - content: "Inspect how the client submits plot requests to `/api/claim-plot` using your browser's Developer Tools (Network tab)."
-    cost: 0
-  - content: "The backend directly merges incoming JSON properties into the plot record using Object.assign. Try including an `accessLevel` property set to `'Council'` in your JSON payload."
-    cost: 20
-
+- content: Inspect how the client submits plot requests to `/api/claim-plot` using
+    your browser's Developer Tools (Network tab).
+  cost: 0
+- content: The backend directly merges incoming JSON properties into the plot record
+    using Object.assign. Try including an `accessLevel` property set to `'Council'`
+    in your JSON payload.
+  cost: 20
 files: []

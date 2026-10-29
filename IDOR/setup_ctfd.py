@@ -34,9 +34,7 @@ IDOR_CHALLENGES = [
             "<p><strong>Target Service:</strong> <a href=\"http://flagfallctf.duckdns.org:5009\" target=\"_blank\"><code>http://flagfallctf.duckdns.org:5009</code></a></p>"
         ),
         "flags": [
-            "flagfall{m4ss_4ss1gnm3nt_c0unc1l_cl41m_2026}",
-            "flag{m4ss_4ss1gnm3nt_c0unc1l_cl41m_2026}",
-            "CTF{m4ss_4ss1gnm3nt_c0unc1l_cl41m_2026}"
+            "flagfall{m4ss_4ss1gnm3nt_c0unc1l_cl41m_2026}"
         ],
         "tags": ["web", "idor", "mass-assignment"],
         "hints": [
@@ -63,9 +61,7 @@ IDOR_CHALLENGES = [
             "<p><strong>Target Service:</strong> <a href=\"http://flagfallctf.duckdns.org:5010\" target=\"_blank\"><code>http://flagfallctf.duckdns.org:5010</code></a></p>"
         ),
         "flags": [
-            "flagfall{uu1d_l34k_j5_r3c0n_2026}",
-            "flag{uu1d_l34k_j5_r3c0n_2026}",
-            "CTF{uu1d_l34k_j5_r3c0n_2026}"
+            "flagfall{uu1d_l34k_j5_r3c0n_2026}"
         ],
         "tags": ["web", "idor", "recon"],
         "hints": [
@@ -92,9 +88,7 @@ IDOR_CHALLENGES = [
             "<p><strong>Target Service:</strong> <a href=\"http://flagfallctf.duckdns.org:5011\" target=\"_blank\"><code>http://flagfallctf.duckdns.org:5011</code></a></p>"
         ),
         "flags": [
-            "flagfall{d1r3ct0ry_tr4v3rs4l_f1l3_l34k_2026}",
-            "flag{d1r3ct0ry_tr4v3rs4l_f1l3_l34k_2026}",
-            "CTF{d1r3ct0ry_tr4v3rs4l_f1l3_l34k_2026}"
+            "flagfall{d1r3ct0ry_tr4v3rs4l_f1l3_l34k_2026}"
         ],
         "tags": ["web", "idor", "path-traversal"],
         "hints": [
@@ -150,7 +144,7 @@ def setup_challenges():
             db.session.commit()
             for f_text in data["flags"]:
                 print(f"    [+] Setting flag: {f_text}")
-                flag_obj = Flags(challenge_id=chall.id, content=f_text, type="static")
+                flag_obj = Flags(challenge_id=chall.id, content=f_text, type="static", data="case_insensitive")
                 db.session.add(flag_obj)
             db.session.commit()
 

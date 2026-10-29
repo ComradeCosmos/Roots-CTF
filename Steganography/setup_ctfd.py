@@ -31,7 +31,7 @@ STEG_CHALLENGES = [
             "<p><strong>Your objective:</strong> Find the hidden message and recover the flag.</p>"
             "<hr><strong>Attachment:</strong> Download <code>image_1.jpeg</code> below."
         ),
-        "flags": ["flagfall{secrets_of_the_first_scribes}", "flag{secrets_of_the_first_scribes}"],
+        "flags": ["flagfall{secrets_of_the_first_scribes}"],
         "hints": [
             {"content": "Examine the file structure or search for printable strings near the end of the file.", "cost": 0},
             {"content": "In JPEG files, image data ends with the marker 0xFF 0xD9. Any bytes appended after this delimiter are preserved without altering visual appearance.", "cost": 10}
@@ -55,7 +55,7 @@ STEG_CHALLENGES = [
             "<p>Can you unlock the door and recover the flag?</p>"
             "<hr><strong>Attachment:</strong> Download <code>image_2.jpeg</code> below."
         ),
-        "flags": ["flagfall{secrets_behind_the_wall}", "flag{secrets_behind_the_wall}"],
+        "flags": ["flagfall{secrets_behind_the_wall}"],
         "hints": [
             {"content": "Solve the merchant's riddle to deduce the passphrase: What architectural structure is a door built into?", "cost": 0},
             {"content": "The passphrase is 'wall'. Use steghide to extract the embedded file: steghide extract -sf image_2.jpeg -p wall", "cost": 15}
@@ -78,7 +78,7 @@ STEG_CHALLENGES = [
             "<p><strong>Your objective:</strong> Follow the clues, identify the traitor, and submit the flag.</p>"
             "<hr><strong>Attachment:</strong> Download <code>image_3.bmp</code> below."
         ),
-        "flags": ["flagfall{archivist}", "flag{archivist}"],
+        "flags": ["flagfall{archivist}"],
         "hints": [
             {"content": "Examine the parchment, wax seals, and administrative signatures closely.", "cost": 0},
             {"content": "The four key roles are Archivist, Guard, Treasurer, Administrator. Identify which title matches the unauthorized access.", "cost": 15}
@@ -100,7 +100,7 @@ STEG_CHALLENGES = [
             "<p>Can you decipher the Pharaoh's code and recover the flag?</p>"
             "<hr><strong>Attachment:</strong> Download <code>image_4.jpeg</code> below."
         ),
-        "flags": ["flagfall{secrets_of_the_pharaoh}", "flag{secrets_of_the_pharaoh}"],
+        "flags": ["flagfall{secrets_of_the_pharaoh}"],
         "hints": [
             {"content": "Use tools like exiftool, strings, or a Python script to inspect all headers and metadata of image_4.jpeg.", "cost": 0},
             {"content": "Look for a 64-character hexadecimal sequence: 666c616766... Decode from hex to ASCII to reveal the flag.", "cost": 15}
@@ -148,7 +148,7 @@ def run_import():
             Flags.query.filter_by(challenge_id=chall.id).delete()
             for f_text in data["flags"]:
                 print(f"    [+] Setting flag: {f_text}")
-                flag_obj = Flags(challenge_id=chall.id, content=f_text, type="static")
+                flag_obj = Flags(challenge_id=chall.id, content=f_text, type="static", data="case_insensitive")
                 db.session.add(flag_obj)
             db.session.commit()
 

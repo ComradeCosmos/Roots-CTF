@@ -32,8 +32,7 @@ FORENSICS_CHALLENGES = [
             "<hr><strong>Attachment:</strong> Download <code>apache_access_ctf.log</code> below."
         ),
         "flags": [
-            "flagfall{1nsp3ct1ng_th3_l0gs}",
-            "flag{1nsp3ct1ng_th3_l0gs}"
+            "flagfall{1nsp3ct1ng_th3_l0gs}"
         ],
         "tags": ["forensics", "log-analysis", "apache", "hex"],
         "hints": [
@@ -57,8 +56,7 @@ FORENSICS_CHALLENGES = [
             "<hr><strong>Attachment:</strong> Download <code>zip_download_forensics_flooded.pcap</code> below."
         ),
         "flags": [
-            "flagfall{z1p_ov3r_n3tw0rk_c@ptur3}",
-            "flag{z1p_ov3r_n3tw0rk_c@ptur3}"
+            "flagfall{z1p_ov3r_n3tw0rk_c@ptur3}"
         ],
         "tags": ["forensics", "pcap", "wireshark", "network"],
         "hints": [
@@ -112,7 +110,7 @@ def run_import():
             Flags.query.filter_by(challenge_id=chall.id).delete()
             for f_text in data["flags"]:
                 print(f"    [+] Setting flag: {f_text}")
-                flag_obj = Flags(challenge_id=chall.id, content=f_text, type="static")
+                flag_obj = Flags(challenge_id=chall.id, content=f_text, type="static", data="case_insensitive")
                 db.session.add(flag_obj)
             db.session.commit()
 
@@ -173,3 +171,4 @@ def run_import():
 
 if __name__ == "__main__":
     run_import()
+

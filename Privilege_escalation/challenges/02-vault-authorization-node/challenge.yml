@@ -1,33 +1,35 @@
-name: "Vault Authorization Node"
-author: "Roots CTF"
-category: "Privilege Escalation"
-description: >
-  The Vault Authorization Node coordinates authentication across civilization research enclaves. Rather than keeping centralized session state, the gateway relies on stateless three-part JSON Web Tokens stored in the `jwt_session` cookie.
+name: Vault Authorization Node
+author: Roots CTF
+category: Privilege Escalation
+description: 'The Vault Authorization Node coordinates authentication across civilization
+  research enclaves. Rather than keeping centralized session state, the gateway relies
+  on stateless three-part JSON Web Tokens stored in the `jwt_session` cookie.
 
-  Standard tokens are cryptographically signed with the internal Council secret, but the gateway's token parser blindly follows instructions declared within the token header itself. Exploit the classic algorithm confusion vulnerability to forge an unsigned Archon authorization token and unlock the vault directives.
+  Standard tokens are cryptographically signed with the internal Council secret, but
+  the gateway''s token parser blindly follows instructions declared within the token
+  header itself. Exploit the classic algorithm confusion vulnerability to forge an
+  unsigned Archon authorization token and unlock the vault directives.
 
-  ---
-  **Target Service:** [http://flagfallctf.duckdns.org:5013](http://flagfallctf.duckdns.org:5013)
+  --- **Target Service:** [http://flagfallctf.duckdns.org:5013](http://flagfallctf.duckdns.org:5013)
+
+  '
 value: 175
 type: standard
 state: visible
-
 flags:
-  - "flagfall{jwt_n0n3_4lg0r1thm_fl4w_2026}"
-  - "flag{jwt_n0n3_4lg0r1thm_fl4w_2026}"
-  - "CTF{jwt_n0n3_4lg0r1thm_fl4w_2026}"
-
+- flagfall{jwt_n0n3_4lg0r1thm_fl4w_2026}
 tags:
-  - "web"
-  - "privilege-escalation"
-  - "jwt"
-  - "crypto"
-
+- web
+- privilege-escalation
+- jwt
+- crypto
 hints:
-  - content: "Inspect the `jwt_session` cookie in your browser's Developer Tools. Notice it is structured as three Base64URL-encoded segments (`header.payload.signature`)."
-    cost: 0
-  - content: "The server trusts the `alg` field in the header. If `alg` is set to `none`, signature verification is skipped! Change the header to `{\"alg\":\"none\",\"typ\":\"JWT\"}`, change the payload role to `'Archon'`, and send the token without a signature (`<header>.<payload>.`)."
-    cost: 25
-
+- content: Inspect the `jwt_session` cookie in your browser's Developer Tools. Notice
+    it is structured as three Base64URL-encoded segments (`header.payload.signature`).
+  cost: 0
+- content: The server trusts the `alg` field in the header. If `alg` is set to `none`,
+    signature verification is skipped! Change the header to `{"alg":"none","typ":"JWT"}`,
+    change the payload role to `'Archon'`, and send the token without a signature
+    (`<header>.<payload>.`).
+  cost: 25
 files: []
-

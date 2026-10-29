@@ -70,3 +70,4 @@ To import and sync all Forensics challenges directly into CTFd:
 ```bash
 python setup_ctfd.py
 ```
+

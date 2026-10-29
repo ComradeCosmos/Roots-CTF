@@ -1,30 +1,23 @@
-name: "The Obvious Door"
-author: "Roots CTF"
-category: "Brute Forcing"
-description: >
-
-  The first trust systems required administrators to manage records and ledgers. The settlement's leaders concealed their private ledger behind a door, but they relied on the most predictable administrative directory name possible.
-
-  Your objective is to find the administration panel. No automated tools are required — consider common administrative directory conventions.
-
-  ---
-  **Target Service:** [http://flagfallctf.duckdns.org:5004](http://flagfallctf.duckdns.org:5004)
+name: The Obvious Door
+author: Roots CTF
+category: Brute Forcing
+description: "\nThe first trust systems required administrators to manage records\
+  \ and ledgers. The settlement's leaders concealed their private ledger behind a\
+  \ door, but they relied on the most predictable administrative directory name possible.\n\
+  Your objective is to find the administration panel. No automated tools are required\
+  \ \u2014 consider common administrative directory conventions.\n--- **Target Service:**\
+  \ [http://flagfallctf.duckdns.org:5004](http://flagfallctf.duckdns.org:5004)\n"
 value: 75
 type: standard
 state: visible
-
 flags:
-  - "flagfall{the_obvious_door_unlocked}"
-  - "flag{the_obvious_door_unlocked}"
-
+- flagfall{the_obvious_door_unlocked}
 tags:
-  - "web"
-  - "brute-force"
-
+- web
+- brute-force
 hints:
-  - content: "Think about what path an administrator would use to log into a web service."
-    cost: 0
-  - content: "Navigate directly to /admin in your browser to uncover the panel."
-    cost: 15
-
+- content: Think about what path an administrator would use to log into a web service.
+  cost: 0
+- content: Navigate directly to /admin in your browser to uncover the panel.
+  cost: 15
 files: []

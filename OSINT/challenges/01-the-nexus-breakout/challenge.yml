@@ -1,28 +1,30 @@
-name: "The Nexus Breakout"
-author: "Roots CTF"
-category: "OSINT"
-description: >
-  A stealthy AI/tech startup named **NexusVibe** recently went offline overnight, and its elusive founder has vanished. Rumors are swirling across underground channels that their developer recovery scheme was accidentally exposed through their public digital footprint.
+name: The Nexus Breakout
+author: Roots CTF
+category: OSINT
+description: 'A stealthy AI/tech startup named **NexusVibe** recently went offline
+  overnight, and its elusive founder has vanished. Rumors are swirling across underground
+  channels that their developer recovery scheme was accidentally exposed through their
+  public digital footprint.
 
-  Word on the underground forum is that the recovery credentials to their internal developer dashboard are hidden across their public social media presence. Can you piece together the breadcrumbs, track down their official Instagram page, and breach the developer portal to retrieve the company's ultimate secret?
+  Word on the underground forum is that the recovery credentials to their internal
+  developer dashboard are hidden across their public social media presence. Can you
+  piece together the breadcrumbs, track down their official Instagram page, and breach
+  the developer portal to retrieve the company''s ultimate secret?
+
+  '
 value: 150
 type: standard
 state: visible
-
 flags:
-  - "flagfall{N3xuS_V1b3_0s1n7_m4573r}"
-  - "flag{N3xuS_V1b3_0s1n7_m4573r}"
-  - "CTF{N3xuS_V1b3_0s1n7_m4573r}"
-
+- flagfall{N3xuS_V1b3_0s1n7_m4573r}
 tags:
-  - "osint"
-  - "recon"
-  - "social-engineering"
-
+- osint
+- recon
+- social-engineering
 hints:
-  - content: "Visit the official NexusVibe Instagram page (@nexusvibe.ai)."
-    cost: 10
-  - content: "Inspect the posts on the Instagram feed—the flag / credentials are hidden in one of the posts."
-    cost: 25
-
+- content: Visit the official NexusVibe Instagram page (@nexusvibe.ai).
+  cost: 10
+- content: "Inspect the posts on the Instagram feed\u2014the flag / credentials are\
+    \ hidden in one of the posts."
+  cost: 25
 files: []
