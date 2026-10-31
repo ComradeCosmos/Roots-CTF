@@ -3,7 +3,42 @@ import os
 import sys
 import time
 import weakref
-from distutils.version import StrictVersion
+import urllib.parse
+try:
+    from distutils.version import StrictVersion
+except ImportError:
+    try:
+        from setuptools._distutils.version import StrictVersion
+    except ImportError:
+        class StrictVersion:
+            def __init__(self, vstring=None):
+                self.version = tuple(int(x) if x.isdigit() else x for x in (vstring or "0.0.0").split("."))
+            def __ge__(self, other): return self.version >= getattr(other, "version", (0,))
+            def __gt__(self, other): return self.version > getattr(other, "version", (0,))
+            def __le__(self, other): return self.version <= getattr(other, "version", (0,))
+            def __lt__(self, other): return self.version < getattr(other, "version", (0,))
+            def __eq__(self, other): return self.version == getattr(other, "version", (0,))
+            def __str__(self): return ".".join(str(x) for x in self.version)
+
+import flask
+try:
+    from werkzeug.local import LocalStack
+    from werkzeug.utils import cached_property
+    import werkzeug.urls
+
+    if not hasattr(flask, "_app_ctx_stack"):
+        flask._app_ctx_stack = LocalStack()
+    if not hasattr(flask, "_request_ctx_stack"):
+        flask._request_ctx_stack = LocalStack()
+    if hasattr(flask, "helpers") and not hasattr(flask.helpers, "locked_cached_property"):
+        flask.helpers.locked_cached_property = cached_property
+
+    if not hasattr(werkzeug.urls, "url_quote"): werkzeug.urls.url_quote = urllib.parse.quote
+    if not hasattr(werkzeug.urls, "url_unquote"): werkzeug.urls.url_unquote = urllib.parse.unquote
+    if not hasattr(werkzeug.urls, "url_encode"): werkzeug.urls.url_encode = urllib.parse.urlencode
+    if not hasattr(werkzeug.urls, "url_decode"): werkzeug.urls.url_decode = urllib.parse.parse_qs
+except Exception:
+    pass
 
 import jinja2
 from flask import Flask, Request
@@ -73,6 +108,10 @@ class CTFdFlask(Flask):
     def run_id(self):
         # use RUN_ID if exists, otherwise fall back to time_based_run_in
         return self.config.get("RUN_ID") or self.time_based_run_id
+
+    @property
+    def session_cookie_name(self):
+        return self.config.get("SESSION_COOKIE_NAME", "session")
 
     def create_jinja_environment(self):
         """Overridden jinja environment constructor"""

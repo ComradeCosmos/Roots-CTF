@@ -1,27 +1,41 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <div class="jumbotron">
+  <div class="expedition-hero py-4 mb-4 border-bottom border-dark-subtle">
     <div class="container">
-      <h1>
-        {% trans %}Scoreboard{% endtrans %}
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <div class="expedition-badge">
+          <i class="fas fa-trophy me-1 text-bronze"></i>
+          <span>FLAGFALL // EXPEDITION ROSTER</span>
+        </div>
+        <div class="text-monospace small text-muted">
+          <i class="fas fa-satellite-dish me-1 text-green"></i>LIVE TELEMETRY // SYNCHRONIZED
+        </div>
+      </div>
+      <h1 class="expedition-title text-ivory mb-2">
+        Ranked Expedition Register
       </h1>
+      <p class="expedition-subtitle text-parchment-muted mb-0">
+        Tracking the progress of all explorer parties across the ancient sectors. Waypoints traversed and clues recovered dictate competitive standing.
+      </p>
     </div>
   </div>
-  <div class="container">
+
+  <div class="container pb-5">
     {% include "components/errors.html" %}
 
-    <div id="score-graph" class="align-items-center" :class="{'d-flex': show, 'd-none': !show}" x-data="ScoreboardDetail" x-ref="scoregraph" @bracket-change.window="activeBracket=$event.detail; update();">
-      <div class="col-md-12 text-center">
-        <i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
+    <div id="score-graph" class="align-items-center p-3 rounded mb-4 expedition-card" :class="{'d-flex': show, 'd-none': !show}" x-data="ScoreboardDetail" x-ref="scoregraph" @bracket-change.window="activeBracket=$event.detail; update();">
+      <div class="col-md-12 text-center py-4">
+        <i class="fas fa-circle-notch fa-spin fa-2x fa-fw text-bronze"></i>
+        <div class="text-monospace small text-muted mt-2">CALCULATING EXPEDITION TRAJECTORIES...</div>
       </div>
     </div>
 
     <div id="scoreboard" class="row" x-data="ScoreboardList">
       <template x-if="brackets.length && standings.length">
         <div class="col-md-12 py-3">
-          <nav class="nav nav-pills nav-fill">
-            <button :class="{'nav-link': true, 'active': !activeBracket}" @click="activeBracket=null">{% trans %}All{% endtrans %}</button>
+          <nav class="nav nav-pills nav-fill expedition-bracket-nav">
+            <button :class="{'nav-link': true, 'active': !activeBracket}" @click="activeBracket=null">{% trans %}All Explorer Divisions{% endtrans %}</button>
             <template x-for="bracket in brackets">
               <button :class="{'nav-link': true, 'active': activeBracket == bracket.id}" x-text="bracket.name" @click="activeBracket=bracket.id"></button>
             </template>
@@ -30,34 +44,53 @@
       </template>
 
       <div class="col-md-12" x-show="standings.length">
-        <table class="table table-striped align-middle">
-          <thead>
-          <tr>
-            <th style="width: 10px">{% trans %}Place{% endtrans %}</th>
-            <th class="text-start ps-3">{{ get_mode_as_word(capitalize=True) }}</th>
-            <th>{% trans %}Score{% endtrans %}</th>
-          </tr>
-          </thead>
+        <div class="table-responsive expedition-card p-3 rounded">
+          <table class="table table-hover align-middle mb-0 expedition-table">
+            <thead>
+            <tr>
+              <th style="width: 70px" class="text-center text-monospace">{% trans %}RANK{% endtrans %}</th>
+              <th class="text-start ps-3 text-monospace">{{ get_mode_as_word(capitalize=True) | upper }}</th>
+              <th class="text-end pe-4 text-monospace">{% trans %}DISCOVERY SCORE{% endtrans %}</th>
+            </tr>
+            </thead>
 
-          <tbody>
-            <template x-for="(standing, index) in standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true)">
-              <tr>
-                <th scope="row" class="text-center" x-text="index + 1"></th>
-                <td class="text-start">
-                  <a :href="standing.account_url" x-text="standing.name"></a>
-                  <template x-if="standing.bracket_name">
-                    <span class="badge bg-secondary ms-2" x-text="standing.bracket_name"></span>
-                  </template>
-                </td>
-                <td x-text="standing.score"></td>
-              </tr>
-            </template>
-          </tbody>
-        </table>
+            <tbody>
+              <template x-for="(standing, index) in standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true)">
+                <tr class="standing-row">
+                  <th scope="row" class="text-center text-monospace">
+                    <template x-if="index === 0">
+                      <span class="badge bg-bronze text-dark fw-bold"><i class="fas fa-crown me-1"></i>1</span>
+                    </template>
+                    <template x-if="index === 1">
+                      <span class="badge bg-stone text-ivory border border-secondary fw-bold">2</span>
+                    </template>
+                    <template x-if="index === 2">
+                      <span class="badge bg-stone text-copper border border-secondary fw-bold">3</span>
+                    </template>
+                    <template x-if="index > 2">
+                      <span class="text-muted" x-text="index + 1"></span>
+                    </template>
+                  </th>
+                  <td class="text-start ps-3">
+                    <a :href="standing.account_url" x-text="standing.name" class="expedition-party-link fw-semibold"></a>
+                    <template x-if="standing.bracket_name">
+                      <span class="badge bg-stone text-bronze border border-bronze-subtle ms-2 small" x-text="standing.bracket_name"></span>
+                    </template>
+                  </td>
+                  <td class="text-end pe-4 text-monospace fw-bold text-bronze" x-text="standing.score + ' PTS'"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div class="col-md-12" x-show="! standings.length">
-        <h3 class="text-center text-muted">{% trans %}Scoreboard is empty{% endtrans %}</h3>
+        <div class="expedition-card p-5 text-center rounded">
+          <i class="fas fa-compass fa-3x text-bronze mb-3 opacity-50"></i>
+          <h4 class="text-ivory mb-2">{% trans %}No Expedition Records Logged Yet{% endtrans %}</h4>
+          <p class="text-muted small mb-0">The expedition has begun. The first explorer party to verify a discovery will claim the vanguard position.</p>
+        </div>
       </div>
     </div>
   </div>

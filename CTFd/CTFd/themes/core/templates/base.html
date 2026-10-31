@@ -49,12 +49,13 @@
 
 {% include "components/snackbar.html" %}
 
-<footer class="footer">
-  <div class="container text-center">
-    <a href="https://ctfd.io" class="text-secondary">
-      <small class="text-muted">
-        {% trans %}Powered by CTFd{% endtrans %}
-      </small>
+<footer class="footer py-4 mt-5 border-top border-dark-subtle">
+  <div class="container text-center text-monospace small">
+    <div class="mb-1 text-parchment-muted">
+      <i class="fas fa-compass me-1 text-bronze"></i>FLAGFALL: CIVILIZATION &bull; THE LOST EXPEDITION
+    </div>
+    <a href="https://ctfd.io" class="text-muted text-decoration-none">
+      <small>{% trans %}Powered by CTFd{% endtrans %}</small>
     </a>
   </div>
 </footer>

@@ -17,6 +17,24 @@ if args.disable_gevent:
 
     monkey.patch_all()
 
+# Compatibility Shims
+import flask
+import urllib.parse
+try:
+    from werkzeug.local import LocalStack
+    from werkzeug.utils import cached_property
+    import werkzeug.urls
+    if not hasattr(flask, "_app_ctx_stack"): flask._app_ctx_stack = LocalStack()
+    if not hasattr(flask, "_request_ctx_stack"): flask._request_ctx_stack = LocalStack()
+    if hasattr(flask, "helpers") and not hasattr(flask.helpers, "locked_cached_property"):
+        flask.helpers.locked_cached_property = cached_property
+    if not hasattr(werkzeug.urls, "url_quote"): werkzeug.urls.url_quote = urllib.parse.quote
+    if not hasattr(werkzeug.urls, "url_unquote"): werkzeug.urls.url_unquote = urllib.parse.unquote
+    if not hasattr(werkzeug.urls, "url_encode"): werkzeug.urls.url_encode = urllib.parse.urlencode
+    if not hasattr(werkzeug.urls, "url_decode"): werkzeug.urls.url_decode = urllib.parse.parse_qs
+except Exception:
+    pass
+
 # Import not at top of file to allow gevent to monkey patch uninterrupted
 from CTFd import create_app
 
@@ -40,4 +58,4 @@ if args.profile:
     toolbar.init_app(app)
     print(" * Flask profiling running at http://127.0.0.1:4000/flask-profiler/")
 
-app.run(debug=True, threaded=True, host="127.0.0.1", port=args.port)
+app.run(debug=True, threaded=True, host="0.0.0.0", port=args.port)

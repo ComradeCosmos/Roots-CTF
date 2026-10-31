@@ -1,14 +1,23 @@
 <div :class="getStyles()" role="document" x-data="Challenge" x-init='id = {{ challenge.id }}; max_attempts = {{ max_attempts }}; attempts = {{ attempts }}; ratingValue = {{ (rating.get('value') if rating else None) | tojson }}; ratingReview = {{ (rating.get('review', '') if rating else None) | tojson }};'>
-  <div class="modal-content">
+  <div class="modal-content expedition-dossier-modal">
     <div class="modal-body py-4 px-4 px-sm-5">
 
-      <div>
-        <button type="button" class="btn-close float-end" data-bs-dismiss="modal" aria-label="Close"></button>
+      <!-- Dossier Header Bar -->
+      <div class="dossier-top-bar d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom border-dark-subtle">
+        <div class="d-flex align-items-center gap-2">
+          <span class="expedition-stamp text-monospace small text-bronze">
+            <i class="fas fa-folder-open me-1"></i>EXPEDITION DOSSIER // CLUE #{{ challenge.id }}
+          </span>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
 
-        <ul class="nav nav-tabs">
+      <!-- Navigation Tabs -->
+      <div class="mb-3">
+        <ul class="nav nav-tabs expedition-tabs">
           <li class="nav-item">
             <button class="nav-link active" data-bs-target="#challenge" @click="showChallenge()">
-              {% trans %}Challenge{% endtrans %}
+              <i class="fas fa-scroll me-1"></i>{% trans %}Challenge{% endtrans %}
             </button>
           </li>
 
@@ -16,6 +25,7 @@
             {% if Configs.view_self_submissions %}
             <li class="nav-item">
               <button class="nav-link challenge-submissions" data-bs-target="#submissions" @click="showSubmissions()">
+                <i class="fas fa-history me-1"></i>
                 {% if solves != None %}
                   Submissions
                 {% endif %}
@@ -27,7 +37,7 @@
           {% block solution %}
             <li class="nav-item" x-show="getSolutionId()">
               <button class="nav-link challenge-solution" data-bs-target="#solution" @click="showSolution()">
-                {% trans %}Solution{% endtrans %}
+                <i class="fas fa-lightbulb me-1"></i>{% trans %}Solution{% endtrans %}
               </button>
             </li>
           {% endblock %}
@@ -36,7 +46,8 @@
             {% if solves != None %}
             <li class="nav-item">
               <button class="nav-link challenge-solves" data-bs-target="#solves" @click="showSolves()">
-                  {{ ngettext("%(num)d Solve", "%(num)d Solves", solves) }}
+                <i class="fas fa-users me-1"></i>
+                {{ ngettext("%(num)d Solve", "%(num)d Solves", solves) }}
               </button>
             </li>
             {% endif %}
@@ -44,157 +55,194 @@
         </ul>
       </div>
 
+      <!-- Tab Content Area -->
       <div>
         <div class="tab-content">
           <div role="tabpanel" class="tab-pane fade show active" id="challenge">
-            <h2 class="challenge-name text-center pt-3">
-              {{ challenge.name }}
-            </h2>
-            <h3 class="challenge-value text-center">
-              {{ challenge.value }}
-            </h3>
-
-
-            {% if tags %}
-              <div class="challenge-tags text-center pt-2 pb-3">
-                {% block tags %}
-                  {% for tag in tags %}
-                    <span class="challenge-tag badge bg-info">{{ tag }}</span>
-                  {% endfor %}
-                {% endblock %}
-              </div>
-            {% endif %}
-
-            <small class="challenge-attribution text-center text-muted">
-              {% block attribution %}{{ challenge.byline }}{% endblock %}
-            </small>
-
-            {% if Configs.challenge_ratings == "public" %}
-            <small class="challenge-ratings text-center text-muted d-block">
-              {% block ratings %}
-                {% if ratings %}
-                  <span><i class="fa-solid fa-thumbs-up"></i> {{ ratings.up }}</span>
-                  <span class="text-center px-2">
-                    {% if ratings.count %}
-                    ({{ ((ratings.up / (ratings.count)) * 100) | int }}% liked)
-                    {% endif %}
-                  </span>
-                  <span><i class="fa-solid fa-thumbs-down"></i> {{ ratings.down }}</span>
-                {% endif %}
-              {% endblock %}
-            </small>
-            {% endif %}
-
-            <span class="challenge-desc">{% block description %}{{ challenge.html }}{% endblock %}</span>
-
-            {% if challenge.connection_info %}
-              <div class="mb-2">
-                <span class="challenge-connection-info">
-                  {% block connection_info %}
-                    {% set conn = challenge.connection_info %}
-                    {% if not conn %}
-                    {% elif conn.startswith("http") %}
-                      {{ conn | urlize(target="_blank") }}
-                    {% else %}
-                      <code>{{ conn }}</code>
-                    {% endif %}
-                  {% endblock %}
+            
+            <!-- Document Header -->
+            <div class="dossier-header text-center pt-2 pb-3 mb-3">
+              <div class="dossier-point-seal mb-2">
+                <span class="badge bg-bronze text-dark fw-bold px-3 py-1 text-monospace">
+                  <i class="fas fa-award me-1"></i>{{ challenge.value }} POINTS
                 </span>
               </div>
-            {% endif %}
+              <h2 class="challenge-name text-ivory mb-2">
+                {{ challenge.name }}
+              </h2>
 
-            {% if hints %}
-              <div class="challenge-hints hint-row row">
-                <div class="col-12 mb-3">
-                {% for hint in hints | sort(attribute="cost") %}
-                  <div x-data="Hint" x-init="id = {{ hint.id }}">
-                    {% if hint.content %}
-                    <details>
-                      <summary>{% trans %}View Hint{% endtrans %}{% if hint.title %}: {{ hint.title }}{% endif %}</summary>
-                      <div>{{ hint.html | safe }}</div>
-                    </details>
-                    {% else %}
-                    <details @toggle="showHint(event)">
-                      {% if hint.title %}
-                      <summary>{{ hint.title }} (Cost: {{ hint.cost }} point{{ hint.cost|pluralize }})</summary>
-                      {% else %}
-                      <summary>Unlock Hint for {{ hint.cost }} point{{ hint.cost|pluralize }}</summary>
+              {% if tags %}
+                <div class="challenge-tags text-center pt-1 pb-2">
+                  {% block tags %}
+                    {% for tag in tags %}
+                      <span class="challenge-tag badge bg-stone text-bronze border border-bronze-subtle me-1">{{ tag }}</span>
+                    {% endfor %}
+                  {% endblock %}
+                </div>
+              {% endif %}
+
+              <small class="challenge-attribution text-center text-muted d-block font-italic">
+                {% block attribution %}{{ challenge.byline }}{% endblock %}
+              </small>
+
+              {% if Configs.challenge_ratings == "public" %}
+              <small class="challenge-ratings text-center text-muted d-block mt-1">
+                {% block ratings %}
+                  {% if ratings %}
+                    <span><i class="fa-solid fa-thumbs-up text-bronze"></i> {{ ratings.up }}</span>
+                    <span class="text-center px-2">
+                      {% if ratings.count %}
+                      ({{ ((ratings.up / (ratings.count)) * 100) | int }}% approved)
                       {% endif %}
-                      <div x-html="html"></div>
-                    </details>
-                    {% endif %}
-                  </div>
-                {% endfor %}
+                    </span>
+                    <span><i class="fa-solid fa-thumbs-down text-muted"></i> {{ ratings.down }}</span>
+                  {% endif %}
+                {% endblock %}
+              </small>
+              {% endif %}
+            </div>
+
+            <!-- Archaeological Document Body / Description -->
+            <div class="dossier-body p-3 rounded mb-3">
+              <span class="challenge-desc">{% block description %}{{ challenge.html }}{% endblock %}</span>
+            </div>
+
+            <!-- Target Connection Info (Presented as Research Node Coordinates) -->
+            {% if challenge.connection_info %}
+              <div class="expedition-node-card p-3 rounded mb-3">
+                <div class="node-label text-monospace small text-copper mb-1">
+                  <i class="fas fa-network-wired me-1"></i>RESEARCH NODE // ACTIVE COORDINATES:
+                </div>
+                <div class="node-body text-monospace">
+                  <span class="challenge-connection-info">
+                    {% block connection_info %}
+                      {% set conn = challenge.connection_info %}
+                      {% if not conn %}
+                      {% elif conn.startswith("http") %}
+                        {{ conn | urlize(target="_blank") }}
+                      {% else %}
+                        <code>{{ conn }}</code>
+                      {% endif %}
+                    {% endblock %}
+                  </span>
                 </div>
               </div>
             {% endif %}
 
-            {% if files %}
-              <div class="row challenge-files text-center pb-3">
-                {% for file in files %}
-                  <div class="col-md-4 col-sm-4 col-xs-12 file-button-wrapper d-block">
-                    {% set segments = file.split('/') %}
-                    {% set token = file.split('?') | last %}
-                    {% if token %}
-                      {% set filename = segments | last | replace("?" + token, "") %}
-                    {% else %}
-                      {% set filename = segments | last %}
-                    {% endif %}
-                    <a
-                        class="btn btn-info btn-file mb-1 d-inline-block px-2 w-100 text-truncate"
-                        href="{{ file }}"
-                        title="{{ filename }}"
-                    >
-                      <i class="fas fa-download"></i>
-                      <small>
-                        {{ filename }}
-                      </small>
-                    </a>
+            <!-- Hints Section (Sealed Expedition Notes) -->
+            {% if hints %}
+              <div class="challenge-hints hint-row row mb-3">
+                <div class="col-12">
+                  <div class="section-sub-label text-monospace small text-bronze mb-2">
+                    <i class="fas fa-feather-alt me-1"></i>SEALED EXPEDITION NOTES:
                   </div>
-                {% endfor %}
+                  {% for hint in hints | sort(attribute="cost") %}
+                    <div x-data="Hint" x-init="id = {{ hint.id }}" class="mb-2">
+                      {% if hint.content %}
+                      <details class="expedition-hint-box p-2 rounded">
+                        <summary class="text-ivory"><i class="fas fa-envelope-open-text me-2 text-green"></i>{% trans %}View Note{% endtrans %}{% if hint.title %}: {{ hint.title }}{% endif %}</summary>
+                        <div class="hint-unlocked-content p-2 mt-2 border-top border-dark-subtle">{{ hint.html | safe }}</div>
+                      </details>
+                      {% else %}
+                      <details @toggle="showHint(event)" class="expedition-hint-box p-2 rounded">
+                        <summary class="text-parchment-muted">
+                          <i class="fas fa-lock me-2 text-bronze"></i>
+                          {% if hint.title %}
+                          {{ hint.title }} (Cost: {{ hint.cost }} point{{ hint.cost|pluralize }})
+                          {% else %}
+                          Unseal Note for {{ hint.cost }} point{{ hint.cost|pluralize }}
+                          {% endif %}
+                        </summary>
+                        <div x-html="html" class="hint-unlocked-content p-2 mt-2 border-top border-dark-subtle"></div>
+                      </details>
+                      {% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
               </div>
             {% endif %}
 
+            <!-- File Attachments (Recovered Evidence Artifacts) -->
+            {% if files %}
+              <div class="challenge-files-section mb-3">
+                <div class="section-sub-label text-monospace small text-bronze mb-2">
+                  <i class="fas fa-archive me-1"></i>RECOVERED EVIDENCE ARTIFACTS:
+                </div>
+                <div class="row g-2">
+                  {% for file in files %}
+                    <div class="col-md-6 col-sm-12 file-button-wrapper">
+                      {% set segments = file.split('/') %}
+                      {% set token = file.split('?') | last %}
+                      {% if token %}
+                        {% set filename = segments | last | replace("?" + token, "") %}
+                      {% else %}
+                        {% set filename = segments | last %}
+                      {% endif %}
+                      <a
+                          class="btn btn-dark expedition-file-btn d-flex align-items-center justify-content-between px-3 py-2 w-100 text-truncate"
+                          href="{{ file }}"
+                          title="{{ filename }}"
+                      >
+                        <span class="text-truncate d-flex align-items-center gap-2">
+                          <i class="fas fa-file-code text-bronze"></i>
+                          <small class="text-ivory text-truncate">{{ filename }}</small>
+                        </span>
+                        <i class="fas fa-download text-muted ms-2"></i>
+                      </a>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+
+            <!-- Attempts Counter -->
             <template x-if="max_attempts > 0">
-              <p class="text-center">
+              <p class="text-center text-monospace small text-muted my-2">
+                <i class="fas fa-shield-alt me-1 text-bronze"></i>
                 <span x-text="attempts"></span>/<span x-text="max_attempts"></span> {% trans c=max_attempts %}attempt{% pluralize %}attempts{% endtrans %}
               </p>
             </template>
 
-            <div class="row submit-row">
-              <div class="col-12 col-sm-8">
-                {% block input %}
-                  <input
-                      id="challenge-id" class="challenge-id" type="hidden"
-                      value="{{ challenge.id }}"
-                  >
-                  <input
-                      id="challenge-input" class="challenge-input form-control"
-                      type="text" name="submission"
-                      @keyup.enter="submitChallenge()"
-                      placeholder="{% trans %}Flag{% endtrans %}" x-model="submission"
-                  >
-                {% endblock %}
+            <!-- Clue Verification / Flag Submission -->
+            <div class="expedition-submit-box p-3 rounded mt-3">
+              <div class="section-sub-label text-monospace small text-parchment-muted mb-2">
+                <i class="fas fa-key me-1 text-bronze"></i>VERIFY DISCOVERY // EXPEDITION KEY:
               </div>
+              <div class="row g-2 submit-row align-items-center">
+                <div class="col-12 col-sm-8">
+                  {% block input %}
+                    <input
+                        id="challenge-id" class="challenge-id" type="hidden"
+                        value="{{ challenge.id }}"
+                    >
+                    <input
+                        id="challenge-input" class="challenge-input form-control expedition-input"
+                        type="text" name="submission"
+                        @keyup.enter="submitChallenge()"
+                        placeholder="flagfall{...}" x-model="submission"
+                    >
+                  {% endblock %}
+                </div>
 
-              <div class="col-12 col-sm-4 mt-3 mt-sm-0 key-submit">
-                {% block submit %}
-                  <button
-                      id="challenge-submit"
-                      class="challenge-submit btn btn-outline-secondary w-100 h-100" type="submit"
-                      @click.debounce.500ms="submitChallenge()"
-                  >
-                    {% trans %}Submit{% endtrans %}
-                  </button>
-                {% endblock %}
+                <div class="col-12 col-sm-4 key-submit">
+                  {% block submit %}
+                    <button
+                        id="challenge-submit"
+                        class="challenge-submit btn btn-bronze w-100" type="submit"
+                        @click.debounce.500ms="submitChallenge()"
+                    >
+                      <i class="fas fa-check me-1"></i>{% trans %}VERIFY DISCOVERY{% endtrans %}
+                    </button>
+                  {% endblock %}
+                </div>
               </div>
             </div>
 
+            <!-- Feedback Notification Row -->
             <div class="row notification-row">
               <div class="col-12">
                 <template x-if="response">
-                  {# This alert is re-used for all alerts, so it's important not to make it dismissible #}
-                  <div class="alert text-center w-100 mt-3"
+                  <div class="alert text-center w-100 mt-3 expedition-alert"
                       :class="{
                         'alert-success': response.data.status == 'correct',
                         'alert-info': response.data.status == 'already_solved',
@@ -205,8 +253,8 @@
                     <strong x-text="response.data.message"></strong>
                     <div x-show="(response.data.status == 'correct' || response.data.status == 'already_solved')">
                       <div x-show="getNextId()">
-                        <button @click="nextChallenge()" class="btn btn-info mt-3">
-                          {% trans %}Next Challenge{% endtrans %}
+                        <button @click="nextChallenge()" class="btn btn-outline-success mt-3">
+                          <i class="fas fa-arrow-right me-1"></i>{% trans %}Next Challenge{% endtrans %}
                         </button>
                       </div>
 
@@ -255,7 +303,7 @@
                           </div>
                           <div class="mt-3">
                             <textarea 
-                              class="form-control" 
+                              class="form-control expedition-input" 
                               rows="2" 
                               x-model="ratingReview"
                               placeholder="{% trans %}Write a review (optional){% endtrans %}"
@@ -265,7 +313,7 @@
                           <div class="mt-3">
                             <button 
                               @click="submitRating()"
-                              class="btn btn-primary"
+                              class="btn btn-bronze"
                               :disabled="!selectedRating"
                             >
                               {% trans %}Submit{% endtrans %}
@@ -282,12 +330,14 @@
                 </template>
               </div>
             </div>
+
           </div>
 
+          <!-- Submissions Tab -->
           <div role="tabpanel" class="tab-pane fade" id="submissions">
             <div class="row">
               <div class="col-md-12">
-                <table class="table table-striped align-middle text-center">
+                <table class="table table-striped align-middle text-center expedition-table">
                   <thead>
                   <tr>
                     <th>{% trans %}Submission{% endtrans %}</th>
@@ -300,7 +350,7 @@
                     <tr>
                       <td x-data="{ truncate: true }">
                         <code x-text="truncate ? '*'.repeat(submission.provided.length) : submission.provided"></code>
-                        <button class="btn btn-link p-0 pl-1" @click="truncate = !truncate">
+                        <button class="btn btn-link p-0 pl-1 text-bronze" @click="truncate = !truncate">
                           <i :class="truncate ? 'fas fa-eye' : 'fas fa-eye-slash'"></i>
                         </button>
                       </td>
@@ -314,13 +364,14 @@
             </div>
           </div>
 
+          <!-- Solves Tab -->
           <div role="tabpanel" class="tab-pane fade" id="solves">
             <div class="row">
               <div class="col-md-12">
-                <table class="table table-striped align-middle text-center">
+                <table class="table table-striped align-middle text-center expedition-table">
                   <thead>
                   <tr>
-                    <th>{% trans %}Name{% endtrans %}</th>
+                    <th>{% trans %}Explorer / Party{% endtrans %}</th>
                     <th>{% trans %}Date{% endtrans %}</th>
                   </tr>
                   </thead>
@@ -328,9 +379,9 @@
                   <template x-for="solve in solves">
                     <tr>
                       <td>
-                        <a :href="solve.account_url" x-text="solve.name"></a>
+                        <a :href="solve.account_url" x-text="solve.name" class="text-bronze"></a>
                       </td>
-                      <td x-text="solve.date"></td>
+                      <td x-text="solve.date" class="text-muted small"></td>
                     </tr>
                   </template>
                   </tbody>
@@ -339,12 +390,13 @@
             </div>
           </div>
 
+          <!-- Solution Tab -->
           <div role="tabpanel" class="tab-pane fade" id="solution">
             <div class="row">
               <div class="col-md-12">
                 <div class="challenge-solution-content pt-3">
                   <template x-if="solution">
-                    <div x-html="solution" style="white-space: pre-wrap;">
+                    <div x-html="solution" style="white-space: pre-wrap;" class="p-3 bg-stone rounded border border-dark-subtle text-ivory">
                     </div>
                   </template>
                 </div>

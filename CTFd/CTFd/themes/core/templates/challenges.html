@@ -1,15 +1,146 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <div class="jumbotron">
+  <!-- ========================================================
+       EXPEDITION HEADER & THE LOST ROUTE MAP
+       ======================================================== -->
+  <div class="expedition-hero py-4 mb-4 border-bottom border-dark-subtle">
     <div class="container">
-      <h1>
-        {% trans %}Challenges{% endtrans %}
-      </h1>
+      <!-- Expedition Metadata Chips -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="expedition-badge">
+          <i class="fas fa-compass me-1 text-bronze"></i>
+          <span>FLAGFALL // THE LOST EXPEDITION</span>
+        </div>
+        <div class="d-flex flex-wrap gap-2 text-monospace small">
+          <span class="expedition-meta-chip"><i class="fas fa-scroll me-1 text-bronze"></i>EXPEDITION RECORD: FF-01</span>
+          <span class="expedition-meta-chip"><i class="fas fa-door-open me-1 text-green"></i>ARCHIVE STATUS: OPEN</span>
+          <span class="expedition-meta-chip"><i class="fas fa-map-marked-alt me-1 text-copper"></i>OBJECTIVE: TRACE THE LOST ROUTE</span>
+        </div>
+      </div>
+
+      <!-- Narrative Heading -->
+      <div class="row align-items-center mb-4">
+        <div class="col-lg-8">
+          <h1 class="expedition-title text-ivory mb-2">
+            The Path to the Forgotten Treasure
+          </h1>
+          <p class="expedition-subtitle text-parchment-muted mb-0">
+            An ancient route lies buried beneath centuries of forgotten knowledge. Recover the clues, decipher the records, and help reveal the path to what was lost.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+          <div class="expedition-coordinates text-monospace small text-muted">
+            <span class="d-block"><i class="fas fa-crosshairs me-1 text-bronze"></i>GRID COORD: 32°18'44"N 72°40'12"E</span>
+            <span class="d-block"><i class="fas fa-hourglass-half me-1 text-bronze"></i>ERA: CIVILIZATION CONVERGENCE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restrained Illustrated Cartographic Expedition Map -->
+      <div class="expedition-map-container p-3 rounded position-relative">
+        <div class="map-header d-flex justify-content-between align-items-center mb-2 px-1">
+          <span class="text-uppercase text-monospace small text-bronze tracking-wide">
+            <i class="fas fa-drafting-compass me-1"></i> CARTOGRAPHIC SURVEY // REGIONAL SECTOR RECONSTRUCTION
+          </span>
+          <span class="text-monospace small text-muted d-none d-sm-inline">
+            SCALE: 1:24,000 ARCHIVAL PROJECTION
+          </span>
+        </div>
+
+        <div class="expedition-map-canvas">
+          <svg viewBox="0 0 1000 220" class="w-100 expedition-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Cartographic Water / Grid Pattern -->
+              <pattern id="archGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(166, 124, 69, 0.07)" stroke-width="0.8" />
+                <circle cx="0" cy="0" r="1" fill="rgba(166, 124, 69, 0.15)" />
+              </pattern>
+              <!-- Route Gradient -->
+              <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6F9877" stop-opacity="0.8" />
+                <stop offset="35%" stop-color="#A67C45" stop-opacity="0.9" />
+                <stop offset="70%" stop-color="#B46F4D" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#D8C8A7" stop-opacity="1" />
+              </linearGradient>
+            </defs>
+
+            <!-- Background Grid & Contours -->
+            <rect width="1000" height="220" fill="url(#archGrid)" />
+
+            <!-- Ancient Topographical Elevation Contours -->
+            <path d="M 20 180 Q 180 130 320 170 T 640 160 T 980 190" fill="none" stroke="rgba(216, 200, 167, 0.05)" stroke-width="1.2" stroke-dasharray="3,3" />
+            <path d="M 40 90 Q 200 40 380 75 T 720 50 T 960 80" fill="none" stroke="rgba(216, 200, 167, 0.05)" stroke-width="1.2" stroke-dasharray="3,3" />
+            <path d="M 0 130 Q 250 160 500 120 T 1000 140" fill="none" stroke="rgba(166, 124, 69, 0.08)" stroke-width="1" />
+
+            <!-- River / Waterline -->
+            <path d="M 120 220 C 180 170, 240 140, 270 90 S 330 30, 360 0" fill="none" stroke="rgba(111, 152, 119, 0.18)" stroke-width="3" stroke-linecap="round" />
+
+            <!-- The Expedition Trail (Dashed Ancient Route) -->
+            <path d="M 90 120 C 200 70, 280 165, 410 115 S 620 65, 740 125 S 860 80, 915 110" 
+                  fill="none" stroke="url(#routeGradient)" stroke-width="2.5" stroke-dasharray="6,5" stroke-linecap="round" />
+
+            <!-- Waypoint 1: Starting Outpost (Roots) -->
+            <g transform="translate(90, 120)" class="map-node">
+              <circle r="16" fill="rgba(27, 29, 31, 0.85)" stroke="#6F9877" stroke-width="1.5" />
+              <circle r="6" fill="#6F9877" />
+              <text y="-24" text-anchor="middle" class="map-node-label">STARTING SETTLEMENT</text>
+              <text y="30" text-anchor="middle" class="map-node-sub">ERA I // THE ROOTS</text>
+            </g>
+
+            <!-- Waypoint 2: The Forgotten Archives -->
+            <g transform="translate(290, 140)" class="map-node">
+              <circle r="14" fill="rgba(27, 29, 31, 0.85)" stroke="#A67C45" stroke-width="1.5" />
+              <polygon points="0,-6 6,4 -6,4" fill="#A67C45" />
+              <text y="-22" text-anchor="middle" class="map-node-label">FORGOTTEN ARCHIVE</text>
+              <text y="28" text-anchor="middle" class="map-node-sub">CLAY & BONE TABLETS</text>
+            </g>
+
+            <!-- Waypoint 3: Abandoned Waypoint Gates -->
+            <g transform="translate(500, 95)" class="map-node">
+              <circle r="14" fill="rgba(27, 29, 31, 0.85)" stroke="#B46F4D" stroke-width="1.5" />
+              <rect x="-4" y="-4" width="8" height="8" fill="#B46F4D" />
+              <text y="-22" text-anchor="middle" class="map-node-label">ABANDONED GATES</text>
+              <text y="28" text-anchor="middle" class="map-node-sub">DISCOVERY PASSAGES</text>
+            </g>
+
+            <!-- Waypoint 4: High Council Sanctum -->
+            <g transform="translate(710, 115)" class="map-node">
+              <circle r="14" fill="rgba(27, 29, 31, 0.85)" stroke="#A67C45" stroke-width="1.5" />
+              <circle r="5" fill="#A67C45" />
+              <text y="-22" text-anchor="middle" class="map-node-label">COUNCIL SANCTUM</text>
+              <text y="28" text-anchor="middle" class="map-node-sub">RESTRICTED SEALS</text>
+            </g>
+
+            <!-- Waypoint 5: The Lost Treasure Vault -->
+            <g transform="translate(915, 110)" class="map-node destination-node">
+              <circle r="22" fill="none" stroke="#D8C8A7" stroke-width="1" stroke-dasharray="2,2" class="spin-slow" />
+              <circle r="17" fill="rgba(27, 29, 31, 0.95)" stroke="#D8C8A7" stroke-width="2" />
+              <!-- Star / Compass Rose Center -->
+              <polygon points="0,-9 2.5,-3 8.5,-3 3.5,1 5.5,7 0,3.5 -5.5,7 -3.5,1 -8.5,-3 -2.5,-3" fill="#D8C8A7" />
+              <text y="-28" text-anchor="middle" class="map-node-label text-gold-glow">LOST TREASURE VAULT</text>
+              <text y="34" text-anchor="middle" class="map-node-sub text-gold">FINAL DISCOVERY</text>
+            </g>
+
+            <!-- Cartographic Compass Rose (Top Left Corner) -->
+            <g transform="translate(940, 42) scale(0.65)" opacity="0.6">
+              <circle r="22" fill="none" stroke="rgba(166, 124, 69, 0.4)" stroke-width="1" />
+              <polygon points="0,-20 5,-5 0,0 -5,-5" fill="#D8C8A7" />
+              <polygon points="0,20 5,5 0,0 -5,5" fill="rgba(166, 124, 69, 0.4)" />
+              <polygon points="-20,0 -5,5 0,0 -5,-5" fill="rgba(166, 124, 69, 0.4)" />
+              <polygon points="20,0 5,5 0,0 5,-5" fill="rgba(166, 124, 69, 0.4)" />
+              <text y="-24" font-family="'Cinzel', serif" font-size="10" fill="#D8C8A7" text-anchor="middle">N</text>
+            </g>
+          </svg>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="container">
+  <!-- ========================================================
+       CHALLENGE CATALOGUE & ARCHIVE REGIONS
+       ======================================================== -->
+  <div class="container pb-5">
     <div class="row">
       <div class="col-md-12">
         {% include "components/errors.html" %}
@@ -21,48 +152,88 @@
       @load-challenges.window="loadChallenges()" 
       @load-challenge.window="loadChallenge($event.detail)"
     >
+      <!-- Modal Container -->
       <div
-          x-ref="challengeWindow" id="challenge-window" class="modal fade" tabindex="-1" role="dialog" x-data=""
+          x-ref="challengeWindow" id="challenge-window" class="modal fade expedition-modal" tabindex="-1" role="dialog" x-data=""
           x-html="$store.challenge.data.view"
       ></div>
 
+      <!-- Loading State -->
       <div x-show="!loaded">
-        <div class="min-vh-50 d-flex align-items-center">
-          <div class="text-center w-100">
-            <i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
-          </div>
+        <div class="min-vh-50 d-flex flex-column align-items-center justify-content-center py-5">
+          <div class="spinner-border text-bronze mb-3" role="status" style="width: 3rem; height: 3rem;"></div>
+          <span class="text-monospace small text-parchment-muted tracking-wide">
+            DECIPHERING EXPEDITION RECORDS // LOADING ARCHIVE...
+          </span>
         </div>
       </div>
 
+      <!-- Loaded Challenge Catalogue -->
       <div x-show="loaded">
         <template x-for="(category, idx) in getCategories()" :key="idx">
-          <div class="pt-5">
-            <div class="category-header mb-3">
-              <h3 x-text="category"></h3>
+          <div class="expedition-category-section pt-4 mb-4">
+            
+            <!-- Category Header as Expedition Region -->
+            <div class="category-header mb-3 pb-2 border-bottom border-dark-subtle d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="category-marker text-bronze"><i class="fas fa-layer-group"></i></span>
+                <h3 class="category-title mb-0 text-ivory" x-text="category"></h3>
+              </div>
+              <div class="category-meta text-monospace small text-muted">
+                <span class="badge bg-stone text-bronze border border-bronze-subtle">
+                  <span x-text="getChallenges(category).length"></span> DISCOVERIES IN SECTOR
+                </span>
+              </div>
             </div>
 
-            <div class="category-challenges d-flex flex-column">
-              <div class="challenges-row row">
+            <!-- Challenge Cards Grid -->
+            <div class="category-challenges">
+              <div class="challenges-row row g-3">
                 <template x-for="(c, idx) in getChallenges(category)" :key="c.id">
-                  <div class="col-sm-6 col-md-4 col-lg-3 my-3">
+                  <div class="col-sm-6 col-md-4 col-lg-3">
                     <button
-                        class="challenge-button btn btn-dark w-100 h-100"
+                        class="challenge-button expedition-card w-100 text-start p-0 position-relative"
                         :class="[
                           c.solved_by_me ? 'challenge-solved' : '',
                           ...c.tags.map((tag) => `tag-${tag.value.replace(/ /g, '-')}`),
                         ];"
                         :value="c.id" @click="loadChallenge(c.id)"
                     >
+                      <div class="card-inner p-3 d-flex flex-column justify-content-between h-100">
+                        <!-- Top Metadata Row -->
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                          <span class="record-code text-monospace small" x-text="'CLUE #' + c.id"></span>
+                          <template x-if="c.solved_by_me">
+                            <span class="badge bg-expedition-green text-dark fw-bold small">
+                              <i class="fas fa-check-circle me-1"></i>RECOVERED
+                            </span>
+                          </template>
+                          <template x-if="!c.solved_by_me">
+                            <span class="badge bg-stone text-muted small border border-secondary-subtle">
+                              <i class="fas fa-key me-1"></i>SEALED
+                            </span>
+                          </template>
+                        </div>
 
-                      <div class="challenge-inner my-3">
-                        <p x-text="c.name"></p>
-                        <span x-text="c.value"></span>
+                        <!-- Challenge Name -->
+                        <div class="challenge-name-wrap my-2">
+                          <h5 class="challenge-title text-ivory mb-0" x-text="c.name"></h5>
+                        </div>
+
+                        <!-- Card Footer -->
+                        <div class="card-footer-row pt-2 mt-2 border-top border-dark-subtle d-flex justify-content-between align-items-center">
+                          <span class="point-badge text-monospace" x-text="c.value + ' PTS'"></span>
+                          <span class="inspect-cue small text-muted">
+                            <i class="fas fa-chevron-right text-bronze"></i>
+                          </span>
+                        </div>
                       </div>
                     </button>
                   </div>
                 </template>
               </div>
             </div>
+
           </div>
         </template>
       </div>

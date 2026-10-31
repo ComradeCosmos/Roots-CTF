@@ -1,27 +1,48 @@
 {% extends "base.html" %}
 
 {% block content %}
-	<div class="jumbotron">
+	<div class="expedition-hero py-4 mb-4 border-bottom border-dark-subtle">
 		<div class="container">
-			<h1>
-				{% trans %}Notifications{% endtrans %}
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <div class="expedition-badge">
+          <i class="fas fa-bullhorn me-1 text-bronze"></i>
+          <span>FLAGFALL // EXPEDITION DISPATCHES</span>
+        </div>
+        <div class="text-monospace small text-muted">
+          <i class="fas fa-broadcast-tower me-1 text-bronze"></i>CENTRAL TRANSMISSION LOG
+        </div>
+      </div>
+			<h1 class="expedition-title text-ivory mb-2">
+				Chronological Field Log
 			</h1>
+      <p class="expedition-subtitle text-parchment-muted mb-0">
+        Official communiqués, historical advisories, and sector updates transmitted by expedition directors.
+      </p>
 		</div>
 	</div>
-	<div class="container">
+
+	<div class="container pb-5">
 		{% if not notifications %}
-		<h2 class="text-center">
-			{% trans %}There are no notifications yet{% endtrans %}
-		</h2>
+    <div class="expedition-card p-5 text-center rounded">
+      <i class="fas fa-feather-alt fa-3x text-bronze mb-3 opacity-50"></i>
+      <h4 class="text-ivory mb-2">{% trans %}No Field Dispatches Logged{% endtrans %}</h4>
+      <p class="text-muted small mb-0">The frequency is silent. Any urgent sector advisories or clue discoveries will be logged here.</p>
+    </div>
 		{% endif %}
+
 		{% for notification in notifications %}
-		<div class="card bg-body-tertiary mb-4">
-			<div class="card-body">
-				<h3 class="card-title">{{ notification.title }}</h3>
-				<blockquote class="blockquote mb-0">
-					<p>{{ notification.html }}</p>
-					<small class="text-muted"><span data-time="{{ notification.date | isoformat }}"></span></small>
-				</blockquote>
+		<div class="expedition-card dispatch-card mb-4 rounded p-4">
+			<div class="d-flex justify-content-between align-items-start mb-2 border-bottom border-dark-subtle pb-2">
+				<h3 class="card-title text-ivory mb-0 fs-5 d-flex align-items-center gap-2">
+          <i class="fas fa-scroll text-bronze"></i>
+          {{ notification.title }}
+        </h3>
+        <span class="text-monospace small text-muted">
+          <i class="far fa-clock me-1 text-bronze"></i><span data-time="{{ notification.date | isoformat }}"></span>
+        </span>
+			</div>
+			<div class="dispatch-content pt-2 text-parchment">
+				<p class="mb-0">{{ notification.html }}</p>
 			</div>
 		</div>
 		{% endfor %}
@@ -31,4 +52,3 @@
 {% block scripts %}
   {{ Assets.js("assets/js/notifications.js") }}
 {% endblock %}
-
