@@ -23,3 +23,6 @@ Thumbs.db
 *.swp
 *.bak
 .ctfd_secret_key
+
+# Local flags and secrets
+.env
