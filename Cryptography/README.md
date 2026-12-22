@@ -220,7 +220,7 @@ ctf challenge sync
 ---
 
 ### Method 4: Bulk CSV Import
-Navigate to **Admin Panel** → **Config** → **Backup / Import** and import [`ctfd_challenges.csv`](file:///C:/Users/alkes/.gemini/antigravity-ide/scratch/ctfd-crypto-challenges/ctfd_challenges.csv).
+Navigate to **Admin Panel** → **Config** → **Backup / Import** and import [`ctfd_challenges.csv`](ctfd_challenges.csv).
 
 ---
 

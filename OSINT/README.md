@@ -46,7 +46,7 @@ flowchart TD
 
 ## 📱 Social Footprint Setup (Instagram / Social Profile)
 
-For organizers wanting to run this challenge on live Instagram, the pre-rendered 800x800 graphical assets are provided in [`assets/`](file:///c:/Users/alkes/.gemini/antigravity-ide/scratch/Roots-CTF/OSINT/assets).
+For organizers wanting to run this challenge on live Instagram, the pre-rendered 800x800 graphical assets are provided in `assets/`.
 
 ### Profile Setup:
 - **Handle:** `@nexusvibe_tech` (or `@nexusvibe_official`)
@@ -56,21 +56,21 @@ For organizers wanting to run this challenge on live Instagram, the pre-rendered
   NexusVibe Official // Building the future of autonomous intelligence. [Status: OFFLINE]
   🔗 https://flagfallctf.duckdns.org:5014
   ```
-- **Profile Picture:** [`assets/nexusvibe_avatar.png`](file:///c:/Users/alkes/.gemini/antigravity-ide/scratch/Roots-CTF/OSINT/assets/nexusvibe_avatar.png)
+- **Profile Picture:** `assets/nexusvibe_avatar.png`
 - **Following:** 5 relevant AI/tech accounts (e.g. `@openai`, `@anthropic`, `@deepmind`, `@github`, `@ycombinator`).
 
 ### Post Grid Setup (5 Posts):
 All post graphics are generated in `assets/`:
 
-1. **Post 1:** [`assets/post1_launch.png`](file:///c:/Users/alkes/.gemini/antigravity-ide/scratch/Roots-CTF/OSINT/assets/post1_launch.png)
+1. **Post 1:** `assets/post1_launch.png`
    - *Caption:* `Excited to announce the public reveal of NexusVibe! 🚀 We are pioneering autonomous intelligence nodes to redefine low-latency agent orchestration. #NexusVibe #AI #TechLaunch #StartupLife`
-2. **Post 2:** [`assets/post2_tech.png`](file:///c:/Users/alkes/.gemini/antigravity-ide/scratch/Roots-CTF/OSINT/assets/post2_tech.png)
+2. **Post 2:** `assets/post2_tech.png`
    - *Caption:* `Under the hood of the Neural Bridge v1.0. ⚡ 4,000+ commits this quarter and sub-2ms round-trip latency across our multi-region nodes. #Infrastructure #SystemsEngineering #Golang #Rust`
-3. **Post 3:** [`assets/post3_funding.png`](file:///c:/Users/alkes/.gemini/antigravity-ide/scratch/Roots-CTF/OSINT/assets/post3_funding.png)
+3. **Post 3:** `assets/post3_funding.png`
    - *Caption:* `Thrilled to close our $4.2M Seed Round led by Apex Frontiers! 💼 Grateful to our partners who share our belief in decentralized machine cognitive architectures. #VentureCapital #SeedRound #Startups`
-4. **Post 4:** [`assets/post4_portal.png`](file:///c:/Users/alkes/.gemini/antigravity-ide/scratch/Roots-CTF/OSINT/assets/post4_portal.png)
+4. **Post 4:** `assets/post4_portal.png`
    - *Caption:* `The internal developer portal is now online for all certified personnel. Remember to route your telemetry through the central gateway. Security first! 🛡️ #DeveloperExperience #CloudNative #DevSecOps`
-5. **Post 5 (The Key Clue):** [`assets/post5_founder_note.png`](file:///c:/Users/alkes/.gemini/antigravity-ide/scratch/Roots-CTF/OSINT/assets/post5_founder_note.png)
+5. **Post 5 (The Key Clue):** `assets/post5_founder_note.png`
    - *Caption:*
      ```text
      Throwback to Day 1 when NexusVibe was founded in October 2024! 🎂 What started as a late-night whiteboard session turned into an autonomous intelligence revolution. 💡
