@@ -74,7 +74,6 @@ CTFd/static/uploads
 # CTFd/uploads (tracked so custom logos and challenge attachments are preserved)
 .data/
 .ctfd_secret_key
-!.ctfd_secret_key
 *.db
 !CTFd/ctfd.db
 *.log
